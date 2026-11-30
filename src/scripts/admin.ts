@@ -498,7 +498,13 @@ function conectarPublicar() {
 // ---- Estadísticas de visitas (las guarda y resume la función /api/estadisticas) ----
 type Lista = [string, number][];
 type Est = { online: number; dias: { fecha: string; vistas: number; visitantes: number; repiten: number }[] } & Record<'paginas' | 'origenes' | 'paises' | 'dispositivos' | 'navegadores' | 'sistemas', Lista>;
-const ESTADISTICAS_CADA = 30000;
+/** Los datos se piden como mucho una vez al día por periodo y dispositivo; el resto del día salen de la copia guardada. */
+const EST_GUARDADO = 'daniro-est-';
+type EstGuardada = { dia: string; hora: number; datos: Est };
+const hoyLocal = () => new Date().toLocaleDateString('en-CA');
+const leerGuardada = (dias: string): EstGuardada | null => {
+  try { const g = JSON.parse(localStorage.getItem(EST_GUARDADO + dias) || 'null'); return g?.dia === hoyLocal() && g.datos ? g : null; } catch { return null; }
+};
 const num = new Intl.NumberFormat('es-ES');
 const nombrePais = (() => { try { const d = new Intl.DisplayNames(['es'], { type: 'region' }); return (c: string) => (c === '??' ? 'Desconocido' : d.of(c) ?? c); } catch { return (c: string) => c; } })();
 const diaCorto = (f: string) => new Date(`${f}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
@@ -508,34 +514,42 @@ let ultimaEst: Est | null = null;
 
 function conectarEstadisticas() {
   $('[data-est-dias]').addEventListener('change', () => cargarEstadisticas());
-  // Se actualiza sola mientras la pestaña está abierta y a la vista
-  window.setInterval(() => { if (!document.hidden && !$('[data-est]').hidden) cargarEstadisticas(); }, ESTADISTICAS_CADA);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('[data-est]').hidden) cargarEstadisticas(); });
+  $('[data-est-actualizar]').addEventListener('click', () => cargarEstadisticas(true));
   let ancho = 0;
   new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== ancho) { ancho = w; if (ultimaEst) pintarGrafica(ultimaEst); } }).observe($('[data-est-grafica]'));
 }
 
 let cargandoEst = false;
-async function cargarEstadisticas() {
+async function cargarEstadisticas(forzar = false) {
   if (cargandoEst) return;
-  cargandoEst = true;
+  const dias = $<HTMLSelectElement>('[data-est-dias]').value;
   const err = $('[data-est-error]');
+  const pintar = (g: EstGuardada) => {
+    ultimaEst = g.datos;
+    err.hidden = true;
+    pintarEstadisticas(g.datos, g.hora);
+    $('[data-est-meta]').textContent = `Datos de hoy a las ${new Date(g.hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}. Se piden una vez al día.`;
+  };
+  const guardada = forzar ? null : leerGuardada(dias);
+  if (guardada) { pintar(guardada); return; }
+  cargandoEst = true;
+  const boton = $<HTMLButtonElement>('[data-est-actualizar]');
+  boton.disabled = true;
   try {
     const token = await auth().currentUser?.getIdToken();
-    const r = await fetch(`/api/estadisticas?dias=${$<HTMLSelectElement>('[data-est-dias]').value}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+    const r = await fetch(`/api/estadisticas?dias=${dias}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || `Error ${r.status}`);
-    ultimaEst = j as Est;
-    err.hidden = true;
-    pintarEstadisticas(ultimaEst);
-    $('[data-est-meta]').textContent = `Actualizado a las ${new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}. Se actualiza sola cada 30 segundos.`;
+    const g: EstGuardada = { dia: hoyLocal(), hora: Date.now(), datos: j as Est };
+    try { localStorage.setItem(EST_GUARDADO + dias, JSON.stringify(g)); } catch { /* sin almacenamiento: se pedirá otra vez la próxima vez */ }
+    pintar(g);
   } catch (e) {
     err.textContent = `No se pudieron cargar las estadísticas: ${(e as Error).message}`;
     err.hidden = false;
-  } finally { cargandoEst = false; }
+  } finally { cargandoEst = false; boton.disabled = false; }
 }
 
-function pintarEstadisticas(d: Est) {
+function pintarEstadisticas(d: Est, hora = Date.now()) {
   const visitantes = d.dias.reduce((n, x) => n + x.visitantes, 0);
   const vistas = d.dias.reduce((n, x) => n + x.vistas, 0);
   const repiten = d.dias.reduce((n, x) => n + x.repiten, 0);
@@ -544,7 +558,8 @@ function pintarEstadisticas(d: Est) {
   $('[data-est-ppv]').textContent = visitantes ? (vistas / visitantes).toLocaleString('es-ES', { maximumFractionDigits: 1 }) : '–';
   $('[data-est-rebote]').textContent = visitantes ? `${Math.round(((visitantes - repiten) / visitantes) * 100)} %` : '–';
   mostrar('[data-est-online]', true);
-  $('[data-est-online-txt]').textContent = d.online === 1 ? '1 persona en la web ahora' : `${num.format(d.online)} personas en la web ahora`;
+  const a = new Date(hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  $('[data-est-online-txt]').textContent = d.online === 1 ? `1 persona en la web a las ${a}` : `${num.format(d.online)} personas en la web a las ${a}`;
   pintarGrafica(d);
   const nombres: Record<string, (s: string) => string> = { paginas: nombrePagina, paises: nombrePais };
   root.querySelectorAll<HTMLElement>('[data-est-l]').forEach((ol) => {

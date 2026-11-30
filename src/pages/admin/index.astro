@@ -114,7 +114,8 @@ const cats = categorias.filter((c) => c.slug !== 'encargos').map((c) => ({ slug:
             </select>
           </label>
           <span class="est-online" data-est-online hidden><span class="est-punto" aria-hidden="true"></span><span data-est-online-txt></span></span>
-          <span class="meta" data-est-meta>Se actualiza sola cada 30 segundos.</span>
+          <span class="meta" data-est-meta>Se piden una vez al día.</span>
+          <button type="button" class="btn btn--secondary btn--sm" data-est-actualizar>Actualizar ahora</button>
         </div>
         <p class="aviso" data-est-error hidden></p>
         <div class="est-kpis">
