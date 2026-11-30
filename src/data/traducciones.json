@@ -1337,6 +1337,50 @@
           "Boule de Noël Mewtwo"
         ]
       }
+    },
+    "copa-africa": {
+      "huella": "ewsyal",
+      "en": {
+        "nombre": "Africa Cup",
+        "descripcionCorta": "Replica of the Africa Cup of Nations in gold with a black base. 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Africa Cup of Nations trophy. In gold, with the globe and the map of Africa in relief, the crown of soccer balls, the ring with \"CAF,\" and the black base with the inscription \"Coupe d'Afrique des Nations.\" In 20 cm (€15) or 25 cm (€20).",
+        "alts": [
+          "Replica of the Africa Cup, front view with the map of Africa",
+          "Replica of the Africa Cup seen from the side, with the black base"
+        ]
+      },
+      "fr": {
+        "nombre": "Coupe d’Afrique",
+        "descripcionCorta": "Réplique de la Coupe d'Afrique des Nations en doré avec socle noir. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée de la Coupe d’Afrique des Nations. En doré, avec le globe terrestre et la carte de l’Afrique en relief, la couronne de ballons, l’anneau portant l’inscription « CAF » et le socle noir portant l’inscription « Coupe d’Afrique des Nations ». En 20 cm (15 €) ou 25 cm (20 €).",
+        "alts": [
+          "Réplique de la Coupe d’Afrique, vue de face avec la carte de l’Afrique",
+          "Réplique de la Coupe d’Afrique vue de côté, avec le socle noir"
+        ]
+      }
+    },
+    "copa-intertoto": {
+      "huella": "1pij1lc",
+      "en": {
+        "nombre": "Intertoto Cup",
+        "descripcionCorta": "Replica of the UEFA Intertoto Cup in silver with the golden ball. 20 or 25 cm.",
+        "descripcionLarga": "Replica of the UEFA Intertoto Cup trophy. Silver body with the text \"UEFA Intertoto Cup\" and the UEFA crest in color, topped with a gold ball with embossed numbers. In 20 cm (€20) or 25 cm (€25).",
+        "alts": [
+          "Replica of the Intertoto Cup, front view with the UEFA crest",
+          "Side view of the Intertoto Cup, with the golden ball",
+          "Intertoto Cup from behind"
+        ]
+      },
+      "fr": {
+        "nombre": "Coupe Intertoto",
+        "descripcionCorta": "Réplique de la Coupe Intertoto de l’UEFA en argent avec le ballon doré. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée de la Coupe Intertoto de l’UEFA. Corps en argent avec l’inscription « UEFA Intertoto Cup » et le logo de l’UEFA en couleur, surmonté d’un ballon doré avec des numéros en relief. En 20 cm (20 €) ou 25 cm (25 €).",
+        "alts": [
+          "Réplique de la Coupe Intertoto, vue de face avec l’écusson de l’UEFA",
+          "Coupe Intertoto vue de côté, avec le ballon doré",
+          "Coupe Intertoto par derrière"
+        ]
+      }
     }
   },
   "categorias": {
@@ -1669,6 +1713,14 @@
     "16 × 16 cm de base y 20 cm de alto": {
       "en": "16 × 16 cm base, 20 cm tall",
       "fr": "16 × 16 cm de base et 20 cm de hauteur"
+    },
+    "25 cm": {
+      "en": "25 cm",
+      "fr": "25 cm"
+    },
+    "20 o 25 cm de alto": {
+      "en": "20 or 25 cm high",
+      "fr": "20 ou 25 cm de haut"
     }
   }
 }

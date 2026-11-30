@@ -77,8 +77,8 @@
     "descripcionCorta": "Caja + 1 normal. Veteranos Balonmano de Sevilla, con soporte trasero con chip NFC.",
     "descripcionLarga": "Ejemplo de Funko personalizado: veteranos Balonmano de Sevilla, con soporte trasero con chip NFC. Composición: caja + 1 normal. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 55
+      "importe": 55,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -127,8 +127,8 @@
     "descripcionCorta": "Caja + 2 normales. Edición especial de boda.",
     "descripcionLarga": "Ejemplo de Funko personalizado: edición especial de boda. Composición: caja + 2 normales. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 85
+      "importe": 85,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -228,9 +228,9 @@
     "descripcionCorta": "Tu foto en relieve que se ilumina por dentro. 5 € la unidad.",
     "descripcionLarga": "Bola de Navidad impresa en 3D con la foto que nos mandes en relieve: apagada se ve blanca, con el relieve de la foto, y al encender la luz de dentro la imagen aparece con todos sus detalles. Alrededor lleva estrellas, lunares y copos de nieve, en el otro lado un árbol con «Feliz Navidad», y debajo de la foto puede ir un nombre. Tiene anilla para colgarla del árbol. Un regalo para estas fiestas con tu mascota, tu familia o quien tú quieras.",
     "precio": {
-      "unidad": "ud.",
+      "importe": 5,
       "tipo": "fijo",
-      "importe": 5
+      "unidad": "ud."
     },
     "variantes": [],
     "galeria": [
@@ -266,8 +266,8 @@
     "descripcionCorta": "Dispensador de sobres de azúcar o sacarina con el logo de tu negocio.",
     "descripcionLarga": "Caja dispensadora de sobres de azúcar o sacarina para bares, cafeterías y restaurantes. Por delante lleva el logo de tu negocio y una placa con el contenido (azúcar, sacarina…), y a los lados unas rejillas decorativas. Los sobres se cargan por arriba y bajan hasta la bandeja de abajo, de donde se cogen. La hacemos con tu logo y los colores de tu local.",
     "precio": {
-      "importe": 15,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 15
     },
     "variantes": [],
     "galeria": [
@@ -315,8 +315,8 @@
     "descripcionCorta": "16 cajones numerados para los huevos, con el nombre de tu aviario.",
     "descripcionLarga": "Cajonera de pared con 16 cajones numerados para separar y controlar los huevos de cada nido. Lleva el nombre de tu aviario en letras negras en relieve y una silueta de pájaro calada en el respaldo, con dos ranuras para colgarla. Arriba tiene una bandeja abierta para dejar notas o utensilios, y cada cajón sale entero tirando de su asa en media luna.",
     "precio": {
-      "importe": 60,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 60
     },
     "variantes": [],
     "galeria": [
@@ -415,8 +415,8 @@
     "descripcionCorta": "Casco de 10 cm de Fernando Alonso, azul y dorado con Citi y Cognizant.",
     "descripcionLarga": "Réplica de 10 cm del casco de Fernando Alonso en Aston Martin. Azul y dorado con Citi Private Bank arriba, Cognizant, el 14 y las franjas rojas y doradas, y la visera negra con Aston Martin y Peroni.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 10
+      "importe": 10,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -461,8 +461,8 @@
     "descripcionCorta": "Casco de 10 cm de Fernando Alonso con el diseño especial de Japón.",
     "descripcionLarga": "Réplica de 10 cm del casco especial de Fernando Alonso para Japón con Aston Martin. Blanco con pagodas, un torii y un samurái en negro, el sol rojo con el 14 a cada lado, Aramco, Cognizant y Citi. La visera lleva Aston Martin y Peroni 0.0, y por detrás su nombre y Bell.",
     "precio": {
-      "importe": 10,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 10
     },
     "variantes": [],
     "galeria": [
@@ -690,6 +690,56 @@
     "fechaAlta": "2025-05-25"
   },
   {
+    "slug": "copa-africa",
+    "nombre": "Copa de África",
+    "categoria": "copas",
+    "etiquetas": [
+      "trofeos",
+      "futbol"
+    ],
+    "descripcionCorta": "Réplica de la Copa Africana de Naciones en dorado con peana negra. En 20 o 25 cm.",
+    "descripcionLarga": "Réplica del trofeo de la Copa Africana de Naciones. En dorado, con el globo terráqueo y el mapa de África en relieve, la corona de balones, el anillo con «CAF» y la peana negra con la inscripción «Coupe d’Afrique des Nations». En 20 cm (15 €) o 25 cm (20 €).",
+    "precio": {
+      "tipo": "desde",
+      "importe": 15
+    },
+    "variantes": [
+      {
+        "nombre": "20 cm",
+        "precio": 15
+      },
+      {
+        "nombre": "25 cm",
+        "precio": 20
+      }
+    ],
+    "galeria": [
+      {
+        "archivo": "UpJO5NOWS7nJqCHqwGNO.jpg",
+        "alt": "Réplica de la Copa de África, vista frontal con el mapa de África"
+      },
+      {
+        "archivo": "GCXhBteabnJm01npNLq3.jpg",
+        "alt": "Réplica de la Copa de África vista de lado, con la peana negra"
+      }
+    ],
+    "materiales": [
+      "PLA"
+    ],
+    "colores": [
+      "Dorado",
+      "Negro"
+    ],
+    "dimensiones": "20 o 25 cm de alto",
+    "tiempoFabricacion": null,
+    "personalizacion": {
+      "disponible": false,
+      "notas": null
+    },
+    "destacado": false,
+    "fechaAlta": "2026-11-30"
+  },
+  {
     "slug": "copa-champions-league",
     "nombre": "Copa Champions League",
     "categoria": "copas",
@@ -700,8 +750,8 @@
     "descripcionCorta": "La «orejona» en plata, de 25 cm, con el escudo y la inscripción en relieve.",
     "descripcionLarga": "Réplica de la Copa de Europa, la «orejona», de 25 cm de alto. En plata, con sus asas grandes y la inscripción «Coupe des Clubs Champions Européens» y el logo de la UEFA en relieve. El regalo para el aficionado de tu equipo o el trofeo de un torneo entre amigos.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 20
+      "importe": 20,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -736,8 +786,8 @@
     "descripcionCorta": "Réplica de 25 cm del trofeo de la Conference League, en plata.",
     "descripcionLarga": "Réplica del trofeo de la UEFA Conference League de 25 cm de alto, en plata. Las varillas suben girando desde la base hasta la boca de la copa, con el logo de la UEFA en relieve y la inscripción en la base. Para la colección de un aficionado o como trofeo de un torneo entre amigos.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 20
+      "importe": 20,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -861,8 +911,8 @@
     "descripcionCorta": "Réplica de 20 cm de la Copa Intercontinental, en dorado.",
     "descripcionLarga": "Réplica de la Copa Intercontinental de 20 cm de alto, en dorado. El balón con el mapa del mundo en relieve descansa sobre varillas que bajan curvándose hasta una base cónica con la inscripción FIFA Club World Cup. Para la colección de un aficionado o como trofeo de un torneo entre amigos.",
     "precio": {
-      "importe": 15,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 15
     },
     "variantes": [],
     "galeria": [
@@ -891,6 +941,60 @@
     "fechaAlta": "2026-11-26"
   },
   {
+    "slug": "copa-intertoto",
+    "nombre": "Copa Intertoto",
+    "categoria": "copas",
+    "etiquetas": [
+      "trofeos",
+      "futbol"
+    ],
+    "descripcionCorta": "Réplica de la Copa Intertoto de la UEFA en plata con el balón dorado. En 20 o 25 cm.",
+    "descripcionLarga": "Réplica del trofeo de la Copa Intertoto de la UEFA. Cuerpo en plata con el texto «UEFA Intertoto Cup» y el escudo de la UEFA en color, rematado con un balón dorado con los números en relieve. En 20 cm (20 €) o 25 cm (25 €).",
+    "precio": {
+      "importe": 20,
+      "tipo": "desde"
+    },
+    "variantes": [
+      {
+        "nombre": "20 cm",
+        "precio": 20
+      },
+      {
+        "nombre": "25 cm",
+        "precio": 25
+      }
+    ],
+    "galeria": [
+      {
+        "archivo": "4S78soZRtRfGrIGev6ll.jpg",
+        "alt": "Réplica de la Copa Intertoto, vista frontal con el escudo de la UEFA"
+      },
+      {
+        "archivo": "vR6VRgunWOnMmoqFcYpg.jpg",
+        "alt": "Copa Intertoto vista de lado, con el balón dorado"
+      },
+      {
+        "archivo": "v1t8BXoSVOXd2zhDqRMd.jpg",
+        "alt": "Copa Intertoto por detrás"
+      }
+    ],
+    "materiales": [
+      "PLA"
+    ],
+    "colores": [
+      "Plata",
+      "Dorado"
+    ],
+    "dimensiones": "20 o 25 cm de alto",
+    "tiempoFabricacion": null,
+    "personalizacion": {
+      "disponible": false,
+      "notas": null
+    },
+    "destacado": false,
+    "fechaAlta": "2026-11-30"
+  },
+  {
     "slug": "copa-nations-league",
     "nombre": "Copa Nations League",
     "categoria": "copas",
@@ -901,8 +1005,8 @@
     "descripcionCorta": "Réplica de 25 cm del trofeo de la Nations League, en plata.",
     "descripcionLarga": "Réplica del trofeo de la UEFA Nations League de 25 cm de alto, en plata, con sus láminas superpuestas y el logo de la UEFA en relieve. Para la colección de un aficionado a la selección o como premio de un torneo.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 20
+      "importe": 20,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -942,8 +1046,8 @@
     "descripcionCorta": "Tu propia copa en 20 o 30 cm; el diseño lo concretamos contigo por WhatsApp.",
     "descripcionLarga": "Una copa diseñada a tu gusto e impresa en 3D. Elige el tamaño, 20 cm o 30 cm, y por WhatsApp concretamos contigo el diseño: la forma, los colores, el texto de la placa y el escudo o el logo. Para torneos entre amigos, peñas, colegios, empresas o como regalo.",
     "precio": {
-      "importe": 25,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 25
     },
     "variantes": [
       {
@@ -1027,8 +1131,8 @@
     "descripcionCorta": "Réplica de 20 cm de la Coupe des Coupes (Recopa de Europa), en plata con peana marrón.",
     "descripcionLarga": "Réplica de la Coupe des Coupes, el trofeo de la antigua Recopa de Europa, de 20 cm de alto. La copa es de plata, con la boca acanalada y dos asas curvas, y va sobre una peana marrón con la placa negra del nombre. Para la colección de un aficionado o como trofeo de un torneo entre amigos.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 15
+      "importe": 15,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -1069,8 +1173,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko con su gatito.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con su gatito. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 75
+      "importe": 75,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -1155,8 +1259,8 @@
     "descripcionCorta": "Caja + 2 normales. Limited Edition.",
     "descripcionLarga": "Ejemplo de Funko personalizado: limited Edition. Composición: caja + 2 normales. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 85,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 85
     },
     "variantes": [],
     "galeria": [
@@ -1201,8 +1305,8 @@
     "descripcionCorta": "Mono verde Aston Martin Aramco con casco Cognizant.",
     "descripcionLarga": "Figura de bloques de Fernando Alonso con el mono verde de Aston Martin Aramco y el casco Cognizant. La visera sube y baja. Solo se hace en 30 cm.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 40
+      "importe": 40,
+      "tipo": "fijo"
     },
     "variantes": [
       {
@@ -1329,8 +1433,8 @@
     "descripcionCorta": "Mono azul Renault con casco Hanjin / Team Spirit.",
     "descripcionLarga": "Figura de bloques de gran tamaño de Fernando Alonso con el mono azul de Renault de 2005 y el casco Hanjin / Team Spirit. La visera se levanta y el casco lleva la bandera de España.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 30
+      "importe": 30,
+      "tipo": "fijo"
     },
     "variantes": [
       {
@@ -1391,8 +1495,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko con mascota y caja personalizada.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con mascota y caja personalizada. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 75
+      "importe": 75,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -1476,8 +1580,8 @@
     "descripcionCorta": "Caja + 2 normales. Dos figuras trajeadas en una caja «Dessert Bar».",
     "descripcionLarga": "Ejemplo de Funko personalizado: dos figuras con traje, una con chaqueta de cuadros rojos y corbata azul y otra con traje verde y corbata rosa, en una caja a medida «Dessert Bar» con el número 11. Composición: caja + 2 normales. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 85,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 85
     },
     "variantes": [],
     "galeria": [
@@ -1552,8 +1656,8 @@
     "descripcionCorta": "Tu Funko con caja a medida. Elige cuántas figuras van dentro.",
     "descripcionLarga": "Un Funko hecho a partir de tus fotos, con su caja personalizada. El precio base incluye la caja y un Funko de tamaño normal; puedes añadir más figuras normales o pequeñas (mascotas, niños, objetos). La caja crece según las figuras que lleve.",
     "precio": {
-      "importe": 45,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 45
     },
     "variantes": [],
     "galeria": [
@@ -1643,8 +1747,8 @@
     "descripcionCorta": "Caja + 1 normal. Funko con gorro de Papá Noel y NFC en la parte trasera.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con gorro de Papá Noel y NFC en la parte trasera. Composición: caja + 1 normal. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 55,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 55
     },
     "variantes": [],
     "galeria": [
@@ -1689,8 +1793,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko personalizado con caja a medida.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko personalizado con caja a medida. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 75
+      "importe": 75,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2002,8 +2106,8 @@
     "descripcionCorta": "Mono rojo de Ducati con casco 93 y visera móvil.",
     "descripcionLarga": "Figura de bloques de Marc Márquez con el mono rojo del equipo Ducati de MotoGP. El casco lleva el 93 y la araña en la parte de arriba, y la visera negra se levanta para ver la cara.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 35
+      "importe": 35,
+      "tipo": "fijo"
     },
     "variantes": [
       {
@@ -2129,8 +2233,8 @@
     "descripcionCorta": "Ocho bolas para el árbol con la cara de un Pokémon cada una.",
     "descripcionLarga": "Pack de 8 bolas de Navidad impresas en 3D, cada una con la cara de un Pokémon en relieve: Pikachu, Charmander, Charizard, Squirtle, Bulbasaur, Gengar, Umbreon y Mewtwo. Cada bola va en el color de su Pokémon y lleva anilla para colgarla del árbol.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 24
+      "importe": 24,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2314,8 +2418,8 @@
     "descripcionCorta": "Un recuerdo único de cada compañero peludo. Precio por posavasos.",
     "descripcionLarga": "Posavasos con la ilustración a color de tu mascota y su nombre, con acabado brillante. Mándanos una foto y el nombre. Precio por unidad.",
     "precio": {
-      "tipo": "fijo",
       "importe": 5,
+      "tipo": "fijo",
       "unidad": "ud."
     },
     "variantes": [],
@@ -2368,8 +2472,8 @@
     "descripcionLarga": "Posavasos con diseño estilo vidriera de Gengar y Rayquaza, con un soporte inspirado en una Poké Ball. Precio por unidad.",
     "precio": {
       "importe": 2,
-      "tipo": "fijo",
-      "unidad": "ud."
+      "unidad": "ud.",
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2416,9 +2520,9 @@
     "descripcionCorta": "Diseños a medida para ocasiones especiales. Precio por posavasos.",
     "descripcionLarga": "Posavasos con un diseño a medida para cumpleaños, el día del padre o cualquier ocasión: un texto, un nombre o un dibujo. Precio por unidad.",
     "precio": {
-      "tipo": "fijo",
+      "unidad": "ud.",
       "importe": 5,
-      "unidad": "ud."
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
