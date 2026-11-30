@@ -1381,6 +1381,25 @@
           "Coupe Intertoto par derrière"
         ]
       }
+    },
+    "bola-navidad-pareja": {
+      "huella": "1yafkpy",
+      "en": {
+        "nombre": "Christmas bauble with a photo of a couple",
+        "descripcionCorta": "Light-up bauble with a photo of a couple and their names underneath.",
+        "descripcionLarga": "Christmas bauble with an embossed photo of a couple and their names underneath, surrounded by cut-out dots. With the light on, the photo appears in full detail; with the light off, it stays white.",
+        "alts": [
+          "Light-up Christmas bauble with a photo of a couple"
+        ]
+      },
+      "fr": {
+        "nombre": "Boule de Noël avec la photo d’un couple",
+        "descripcionCorta": "Boule lumineuse avec la photo d’un couple et leurs noms en dessous.",
+        "descripcionLarga": "Boule de Noël avec la photo d’un couple en relief et leurs noms en dessous, entourée de pois ajourés. Lorsque la lumière est allumée, la photo apparaît avec tous ses détails ; lorsqu’elle est éteinte, elle reste blanche.",
+        "alts": [
+          "Boule de Noël lumineuse avec la photo d’un couple"
+        ]
+      }
     }
   },
   "categorias": {
