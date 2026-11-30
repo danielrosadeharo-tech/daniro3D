@@ -120,107 +120,107 @@
       }
     },
     "copa-champions-league": {
-      "huella": "1wu6qv",
+      "huella": "1t9jqi6",
       "en": {
-        "nombre": "Champions League Trophy",
-        "descripcionCorta": "The \"big ears\" cup in silver, 25 cm tall, with the badge and inscription in relief.",
-        "descripcionLarga": "Replica of the European Cup, the famous \"big ears\" trophy, 25 cm tall. In silver, with its large handles and the inscription \"Coupe des Clubs Champions Européens\" and the UEFA logo in relief. The perfect gift for a fan of your team or a trophy for a tournament with friends.",
+        "nombre": "Champions League",
+        "descripcionCorta": "The \"Big-Eared Trophy\" in silver, with the crest and inscription in relief. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the European Cup, the \"Big Ears\". In silver, with its large handles and the inscription \"Coupe des Clubs Champions Européens\" and the embossed UEFA logo. The perfect gift for a fan of your team or the trophy for a tournament among friends. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
-          "Champions League Trophy replica, front view"
+          "Replica of the Champions League Trophy, front view"
         ]
       },
       "fr": {
-        "nombre": "Coupe de la Ligue des champions",
-        "descripcionCorta": "La « coupe aux grandes oreilles » en argent, 25 cm, avec l'écusson et l'inscription en relief.",
-        "descripcionLarga": "Réplique de la Coupe d'Europe, la célèbre « coupe aux grandes oreilles », de 25 cm de haut. Couleur argent, avec ses grandes anses, l'inscription « Coupe des Clubs Champions Européens » et le logo de l'UEFA en relief. Le cadeau idéal pour un supporter ou le trophée d'un tournoi entre amis.",
+        "nombre": "Coupe de la Ligue des Champions",
+        "descripcionCorta": "La « Grande Oreille » en argent, avec le blason et l’inscription en relief. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique de la Coupe d'Europe, « la Coupe aux grandes oreilles ». En argent, avec ses grandes poignées et l’inscription « Coupe des Clubs Champions Européens » et le logo de l’UEFA en relief. Le cadeau pour le supporter de votre équipe ou le trophée d’un tournoi entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
-          "Réplique de la Coupe de la Ligue des champions, vue de face"
+          "Réplique de la Coupe de la Ligue des Champions, vue de face"
         ]
       }
     },
     "copa-conference-league": {
-      "huella": "njtbnq",
+      "huella": "1i3d5od",
       "en": {
-        "nombre": "Conference League Trophy",
-        "descripcionCorta": "25 cm replica of the Conference League trophy, in silver.",
-        "descripcionLarga": "Replica of the UEFA Conference League trophy, 25 cm tall, in silver. The rods spiral up from the base to the rim of the cup, with the UEFA logo in relief and the inscription on the base. For a fan's collection or as a trophy for a tournament with friends.",
+        "nombre": "UEFA Europa Conference League",
+        "descripcionCorta": "Replica of the Conference League trophy, in silver. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the UEFA Conference League trophy, in silver. The rods spiral upward from the base to the mouth of the cup, with the UEFA logo embossed and the inscription on the base. For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
-          "Conference League Trophy, front view with the UEFA logo",
-          "Conference League Trophy, back view with the inscription on the base",
-          "Conference League Trophy in low light, front view"
+          "UEFA Conference League trophy, front view with the UEFA logo",
+          "UEFA Conference League trophy, rear view with inscription on the base",
+          "UEFA Conference League trophy in dim light, front view"
         ]
       },
       "fr": {
-        "nombre": "Coupe de la Ligue Europa Conférence",
-        "descripcionCorta": "Réplique de 25 cm du trophée de la Ligue Europa Conférence, en argent.",
-        "descripcionLarga": "Réplique du trophée de l'UEFA Europa Conference League de 25 cm de haut, couleur argent. Les tiges montent en spirale de la base jusqu'au col de la coupe, avec le logo de l'UEFA en relief et l'inscription sur la base. Pour la collection d'un supporter ou comme trophée d'un tournoi entre amis.",
+        "nombre": "Coupe de la Conference League",
+        "descripcionCorta": "Réplique du trophée de la Conference League, en argent. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée de l’UEFA Conference League, en argent. Les tiges montent en tournant de la base jusqu’au bord de la coupe, avec le logo de l’UEFA en relief et l’inscription sur la base. Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
-          "Coupe de la Ligue Europa Conférence, vue de face avec le logo de l'UEFA",
-          "Coupe de la Ligue Europa Conférence, vue de dos avec l'inscription sur la base",
-          "Coupe de la Ligue Europa Conférence en lumière tamisée, vue de face"
+          "Coupe de la Conference League, vue de face avec le logo de l’UEFA",
+          "Coupe de la Conference League, vue arrière avec l’inscription sur la base",
+          "Trophée de la Conference League avec un éclairage tamisé, vue de face"
         ]
       }
     },
     "copa-eurocopa": {
-      "huella": "12iighe",
+      "huella": "ivusc9",
       "en": {
-        "nombre": "European Championship Trophy",
-        "descripcionCorta": "25 cm replica of the Euro trophy, in silver.",
-        "descripcionLarga": "Replica of the UEFA European Championship trophy, 25 cm tall, in silver, with the braided handles, the plate on top and the UEFA badge and inscription in relief. To celebrate a national team title or as a trophy for a championship with friends.",
+        "nombre": "UEFA European Championship",
+        "descripcionCorta": "Replica of the Euro Cup trophy, in silver. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Euro Cup trophy, in silver, with braided handles, the top plate, the UEFA crest, and the embossed inscription. To commemorate a national team title or as a trophy for a friendly tournament. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
-          "European Championship Trophy replica, front view",
-          "European Championship Trophy replica, full view"
+          "Replica of the UEFA European Championship Trophy, front view",
+          "Replica of the UEFA European Championship Trophy, overview"
         ]
       },
       "fr": {
-        "nombre": "Coupe de l'Euro",
-        "descripcionCorta": "Réplique de 25 cm du trophée de l'Euro, en argent.",
-        "descripcionLarga": "Réplique du trophée du Championnat d'Europe de 25 cm de haut, couleur argent, avec les anses tressées, le plateau du dessus, l'écusson de l'UEFA et l'inscription en relief. Pour fêter un titre de l'équipe nationale ou comme trophée d'un championnat entre amis.",
+        "nombre": "Coupe d’Europe",
+        "descripcionCorta": "Réplique du trophée de l’Euro, en argent. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée de l’Euro, en argent, avec les poignées tressées, le plateau supérieur, l’écusson de l’UEFA et l’inscription en relief. Pour se souvenir d’un titre de l’équipe nationale ou comme trophée d’un championnat entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
-          "Réplique de la Coupe de l'Euro, vue de face",
-          "Réplique de la Coupe de l'Euro, vue d'ensemble"
+          "Réplique de la Coupe d’Europe, vue de face",
+          "Réplique de la Coupe d’Europe, vue d’ensemble"
         ]
       }
     },
     "copa-europa-league": {
-      "huella": "lc3n5k",
+      "huella": "e3bllv",
       "en": {
-        "nombre": "Europa League Trophy",
-        "descripcionCorta": "20 cm replica of the Europa League trophy, in silver with a gold base.",
-        "descripcionLarga": "Replica of the Europa League trophy, 20 cm tall. The body is silver, with the UEFA logo in relief and an openwork base with a gold ring. For a fan's shelf or to reward the winner of a tournament with friends.",
+        "nombre": "Europa League",
+        "descripcionCorta": "Replica of the Europa League trophy, in silver with a gold base. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Europa League Trophy. The body is silver, with the UEFA logo in relief and the openwork base with a gold ring. For a fan's shelf or to award the winner of a tournament among friends. In 20 cm (€16) or 25 cm (€21).",
         "alts": [
-          "Europa League Trophy replica, front view",
-          "Europa League Trophy replica, side view"
+          "Replica of the Europa League Trophy, front view",
+          "Replica of the Europa League Trophy, side view"
         ]
       },
       "fr": {
         "nombre": "Coupe de la Ligue Europa",
-        "descripcionCorta": "Réplique de 20 cm de la Ligue Europa, en argent avec une base dorée.",
-        "descripcionLarga": "Réplique de la Coupe de la Ligue Europa de 20 cm de haut. Le corps est argenté, avec le logo de l'UEFA en relief et une base ajourée avec un anneau doré. Pour l'étagère d'un supporter ou pour récompenser le vainqueur d'un tournoi entre amis.",
+        "descripcionCorta": "Réplique de l'Europa League, en argent avec une base dorée. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée de l’Europa League. Le corps est argenté, avec le logo de l’UEFA en relief et la base ajourée avec un anneau doré. Pour l’étagère d’un supporter ou pour récompenser le vainqueur d’un tournoi entre amis. En 20 cm (16 €) ou 25 cm (21 €).",
         "alts": [
-          "Réplique de la Coupe de la Ligue Europa, vue de face",
-          "Réplique de la Coupe de la Ligue Europa, vue de côté"
+          "Réplique de la Coupe de l’Europa League, vue de face",
+          "Réplique de la Coupe de l’Europa League, vue de côté"
         ]
       }
     },
     "copa-nations-league": {
-      "huella": "hptubm",
+      "huella": "170yux1",
       "en": {
-        "nombre": "Nations League Trophy",
-        "descripcionCorta": "25 cm replica of the Nations League trophy, in silver.",
-        "descripcionLarga": "Replica of the UEFA Nations League trophy, 25 cm tall, in silver, with its overlapping blades and the UEFA logo in relief. For the collection of a national team fan or as a tournament prize.",
+        "nombre": "Nations League Cup",
+        "descripcionCorta": "Replica of the Nations League trophy, in silver. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the UEFA Nations League trophy, in silver, with its overlapping layers and the embossed UEFA logo. For a national team fan's collection or as a tournament prize. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
-          "Nations League Trophy replica, front view",
-          "Nations League Trophy replica, back view"
+          "Replica of the Nations League Trophy, front view",
+          "Replica of the Nations League Trophy, back view"
         ]
       },
       "fr": {
-        "nombre": "Coupe de la Ligue des nations",
-        "descripcionCorta": "Réplique de 25 cm du trophée de la Ligue des nations, en argent.",
-        "descripcionLarga": "Réplique du trophée de l'UEFA Ligue des nations de 25 cm de haut, couleur argent, avec ses lames superposées et le logo de l'UEFA en relief. Pour la collection d'un supporter de l'équipe nationale ou comme prix d'un tournoi.",
+        "nombre": "Coupe de la Ligue des Nations",
+        "descripcionCorta": "Réplique du trophée de la Ligue des Nations, en argent. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée de l’UEFA Nations League, en argent, avec ses plaques superposées et le logo de l’UEFA en relief. Pour la collection d’un supporter de l’équipe nationale ou comme trophée d’un tournoi. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
-          "Réplique de la Coupe de la Ligue des nations, vue de face",
-          "Réplique de la Coupe de la Ligue des nations, vue de dos"
+          "Réplique de la Coupe de la Ligue des Nations, vue de face",
+          "Réplique de la Coupe de la Ligue des Nations, vue arrière"
         ]
       }
     },
@@ -935,20 +935,20 @@
       }
     },
     "trophee-des-champions": {
-      "huella": "17qvzp3",
+      "huella": "5jaxrq",
       "en": {
         "nombre": "Trophée des Champions",
-        "descripcionCorta": "20 cm replica of the French Super Cup trophy, in silver with a black base.",
-        "descripcionLarga": "Replica of the Trophée des Champions, the French Super Cup trophy, 20 cm tall. The cup is eight-sided and silver, with a ring on the neck, and sits on an octagonal black base with a gold nameplate. For a fan's collection or as a trophy for a tournament among friends.",
+        "descripcionCorta": "Replica of the French Super Cup trophy, in silver with a black base. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Trophée des Champions, the trophy for the French Super Cup. The cup is eight-sided, in silver, with a ring on the neck, and sits on an octagonal black base with a gold nameplate. For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
-          "Trophée des Champions from the front, with the gold plate",
-          "Trophée des Champions, three-quarter view"
+          "Trophée des Champions at the front, with the gold plaque",
+          "Trophée des Champions three-quarters"
         ]
       },
       "fr": {
         "nombre": "Trophée des Champions",
-        "descripcionCorta": "Réplique de 20 cm du trophée de la Supercoupe de France, en argent avec socle noir.",
-        "descripcionLarga": "Réplique du Trophée des Champions, le trophée de la Supercoupe de France, de 20 cm de haut. La coupe est à huit faces, en argent, avec un anneau au col, et repose sur un socle noir octogonal avec une plaque dorée portant le nom. Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis.",
+        "descripcionCorta": "Réplique du trophée de la Supercoupe de France, en argent avec socle noir. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du Trophée des Champions, le trophée de la Supercoupe de France. Le trophée est octogonal, en argent, avec un anneau au niveau du col, et repose sur un socle noir octogonal avec une plaque dorée portant le nom. Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
           "Trophée des Champions de face, avec la plaque dorée",
           "Trophée des Champions des trois-quarts"
@@ -1232,32 +1232,32 @@
       }
     },
     "copa-intercontinental": {
-      "huella": "q0o22v",
+      "huella": "12l2daw",
       "en": {
         "nombre": "Intercontinental Cup",
-        "descripcionCorta": "20 cm replica of the Intercontinental Cup, in gold.",
-        "descripcionLarga": "Replica of the Intercontinental Cup, 20 cm tall, in gold. The ball with the embossed world map rests on rods that curve down to a conical base with the inscription FIFA Club World Cup. For a fan's collection or as a trophy for a tournament among friends.",
+        "descripcionCorta": "Replica of the Intercontinental Cup, in gold. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Intercontinental Cup, in gold. The ball with the embossed world map rests on rods that curve down to a conical base with the inscription FIFA Club World Cup. For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
-          "Intercontinental Cup from the front, with the inscription on the base",
-          "Intercontinental Cup from behind"
+          "Intercontinental Cup on the front, with the inscription on the base",
+          "Intercontinental Cup on the back"
         ]
       },
       "fr": {
-        "nombre": "Coupe Intercontinentale",
-        "descripcionCorta": "Réplique de 20 cm de la Coupe Intercontinentale, en doré.",
-        "descripcionLarga": "Réplique de la Coupe Intercontinentale de 20 cm de haut, en doré. Le ballon avec la carte du monde en relief repose sur des tiges qui descendent en se courbant jusqu’à un socle conique portant l’inscription FIFA Club World Cup. Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis.",
+        "nombre": "Coupe intercontinentale",
+        "descripcionCorta": "Réplique de la Coupe Intercontinentale, en doré. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique de la Coupe Intercontinentale, en doré. Le ballon avec la carte du monde en relief repose sur des tiges qui descendent en se courbant jusqu’à une base conique portant l’inscription FIFA Club World Cup. Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
-          "Coupe Intercontinentale de face, avec l’inscription sur le socle",
-          "Coupe Intercontinentale de dos"
+          "Coupe Intercontinentale à l’avant, avec l’inscription sur la base",
+          "Coupe Intercontinentale au dos"
         ]
       }
     },
     "coupe-des-coupes": {
-      "huella": "h875wf",
+      "huella": "c5y2z2",
       "en": {
         "nombre": "Coupe des Coupes",
-        "descripcionCorta": "20 cm replica of the Coupe des Coupes (European Cup Winners' Cup), in silver with a brown base.",
-        "descripcionLarga": "Replica of the Coupe des Coupes, the trophy of the former European Cup Winners' Cup, 20 cm tall. The cup is silver, with a ribbed rim and two curved handles, and sits on a brown base with a black nameplate. For a fan's collection or as a trophy for a tournament among friends.",
+        "descripcionCorta": "Replica of the Coupe des Coupes (European Cup Winners' Cup), in silver with a brown base. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Coupe des Coupes, the trophy of the former European Cup Winners' Cup. The cup is silver, with a ribbed rim and two curved handles, and it sits on a brown base with a black nameplate. For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
           "Coupe des Coupes from the front, with the nameplate",
           "Coupe des Coupes from behind"
@@ -1265,32 +1265,32 @@
       },
       "fr": {
         "nombre": "Coupe des Coupes",
-        "descripcionCorta": "Réplique de 20 cm de la Coupe des Coupes (Coupe des vainqueurs de coupe), argentée avec socle marron.",
-        "descripcionLarga": "Réplique de la Coupe des Coupes, le trophée de l’ancienne Coupe d’Europe des vainqueurs de coupe, de 20 cm de haut. La coupe est argentée, avec un bord cannelé et deux anses incurvées, et repose sur un socle marron avec une plaque noire portant le nom. Pour la collection d’un passionné ou comme trophée d’un tournoi entre amis.",
+        "descripcionCorta": "Réplique de la Coupe des Coupes (Coupe d’Europe des vainqueurs de coupe), en argent avec socle marron. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique de la Coupe des Coupes, le trophée de l’ancienne Coupe des Coupes d’Europe. La coupe est en argent, avec un bord cannelé et deux anses incurvées, et repose sur un socle marron avec une plaque noire portant le nom. Pour la collection d’un passionné ou comme trophée d’un tournoi entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
           "Coupe des Coupes de face, avec la plaque du nom",
-          "Coupe des Coupes de dos"
+          "Coupe des Coupes par derrière"
         ]
       }
     },
     "coupe-de-france": {
-      "huella": "iqh3sq",
+      "huella": "13eoxud",
       "en": {
         "nombre": "Coupe de France",
-        "descripcionCorta": "20 cm replica of the Coupe de France, in silver.",
-        "descripcionLarga": "Replica of the Coupe de France, the trophy of the French Cup, 20 cm tall, in silver. It has a lid with an angel figurine on top, a band of reliefs, an engraved dedication on the front, and two long handles. For a fan's collection or as a trophy for a tournament among friends.",
+        "descripcionCorta": "Replica of the Coupe de France, in silver. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Coupe de France, the trophy of the French Cup, in silver. It has a lid with an angel figurine on top, a band of reliefs, an engraved dedication on the front, and two long handles. For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
-          "Coupe de France from the front, with the engraved dedication",
+          "Front of the Coupe de France, with the engraved dedication",
           "Coupe de France from behind"
         ]
       },
       "fr": {
         "nombre": "Coupe de France",
-        "descripcionCorta": "Réplique de 20 cm de la Coupe de France, argentée.",
-        "descripcionLarga": "Réplique de 20 cm de haut du trophée de la Coupe de France, argentée. Elle a un couvercle surmonté d’une figurine d’ange, une frise en relief, la dédicace gravée sur le devant et deux longues anses. Pour la collection d’un passionné ou comme trophée d’un tournoi entre amis.",
+        "descripcionCorta": "Réplique de la Coupe de France, en argent. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique de la Coupe de France, le trophée de la Coupe de France, en argent. Elle est dotée d’un couvercle surmonté d’une figurine d’ange, d’une frise en relief, d’une dédicace gravée sur le devant et de deux longues anses. Pour la collection d’un passionné ou comme trophée d’un tournoi entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
           "Coupe de France de face, avec la dédicace gravée",
-          "Coupe de France de dos"
+          "Coupe de France au dos"
         ]
       }
     },
