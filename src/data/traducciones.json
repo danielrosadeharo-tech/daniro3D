@@ -709,23 +709,23 @@
       }
     },
     "piston-cup": {
-      "huella": "746umo",
+      "huella": "l78qak",
       "en": {
-        "nombre": "Piston Cup trophy",
-        "descripcionCorta": "The Cars trophy in gold, with its wings and black base.",
-        "descripcionLarga": "Replica of the Piston Cup trophy from the film Cars: a gold cup with the name in relief, the wings on the sides, a piston-shaped stem and a black base. A perfect gift for Lightning McQueen fans, young and old.",
+        "nombre": "Piston Cup Trophy",
+        "descripcionCorta": "The Cars trophy in gold, with its wings and black base. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the Piston Cup trophy from the movie Cars: gold cup with the name embossed, wings on the sides, piston-shaped base, and black pedestal. A perfect gift for fans of Lightning McQueen, young and old. In 20 cm (€15) or 25 cm (€20).",
         "alts": [
           "Gold Piston Cup trophy, front view",
-          "Piston Cup trophy, back view"
+          "Piston Cup Trophy, rear view"
         ]
       },
       "fr": {
         "nombre": "Trophée Piston Cup",
-        "descripcionCorta": "Le trophée de Cars en doré, avec ses ailes et son socle noir.",
-        "descripcionLarga": "Réplique du trophée Piston Cup du film Cars : une coupe dorée avec le nom en relief, les ailes sur les côtés, un pied en forme de piston et un socle noir. Le cadeau parfait pour les fans de Flash McQueen, petits et grands.",
+        "descripcionCorta": "Le trophée de Cars en doré, avec ses ailes et son socle noir. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée Piston Cup du film Cars : coupe dorée avec le nom en relief, des ailes sur les côtés, un pied en forme de piston et un socle noir. Un cadeau parfait pour les fans de Flash McQueen, petits et grands. En 20 cm (15 €) ou 25 cm (20 €).",
         "alts": [
           "Trophée Piston Cup doré, vue de face",
-          "Trophée Piston Cup, vue de dos"
+          "Trophée Piston Cup, vue arrière"
         ]
       }
     },
