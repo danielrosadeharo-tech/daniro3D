@@ -1423,6 +1423,31 @@
           "Coupe du monde vue de derrière"
         ]
       }
+    },
+    "lego-pareja-cartel-nfc": {
+      "huella": "1jm1svu",
+      "en": {
+        "nombre": "Couple with NFC sign",
+        "descripcionCorta": "Two block figures of a couple and their matching NFC sign.",
+        "descripcionLarga": "An order for a couple: him in a white polo shirt and with a beard, her in a white top and jeans, made from their photos. It comes with an NFC sign with their names on a block base: hold your phone close and their link opens.",
+        "alts": [
+          "Block figures of the couple next to their NFC sign (names covered)",
+          "Block figure of him, wearing a white polo shirt, with a beard and jeans",
+          "Block figure of her, with black hair, a white top, and jeans",
+          "NFC sign \"Tap your phone\" on a block base (names covered)"
+        ]
+      },
+      "fr": {
+        "nombre": "Couple avec affiche NFC",
+        "descripcionCorta": "Deux figurines en blocs représentant un couple et leur affiche NFC assortie.",
+        "descripcionLarga": "Commande d’un couple : lui en polo blanc et avec une barbe, elle en top blanc et jean, réalisés à partir de leurs photos. Le tout est accompagné d’une affiche NFC portant leurs noms sur une base en blocs : approchez votre téléphone et leur lien s’ouvre.",
+        "alts": [
+          "Figurines en blocs du couple à côté de leur affiche NFC (noms masqués)",
+          "Figurine en blocs de lui, avec un polo blanc, une barbe et un jean",
+          "Figurine en blocs d’elle, avec des cheveux noirs, un haut blanc et un jean",
+          "Affiche NFC « Rapprochez votre téléphone » sur une base de blocs (noms masqués)"
+        ]
+      }
     }
   },
   "categorias": {
@@ -1763,6 +1788,10 @@
     "20 o 25 cm de alto": {
       "en": "20 or 25 cm high",
       "fr": "20 ou 25 cm de haut"
+    },
+    "Carne": {
+      "en": "Carne. The Spanish for \"flesh\"",
+      "fr": "Viande"
     }
   }
 }
