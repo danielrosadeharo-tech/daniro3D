@@ -1448,6 +1448,27 @@
           "Affiche NFC « Rapprochez votre téléphone » sur une base de blocs (noms masqués)"
         ]
       }
+    },
+    "coupe-de-la-ligue": {
+      "huella": "nl91cw",
+      "en": {
+        "nombre": "Coupe de la Ligue",
+        "descripcionCorta": "Replica of the Coupe de la Ligue, in gold. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the French Coupe de la Ligue. All in gold, with the cup of staggered rings on a hemisphere and \"Coupe de la Ligue\" embossed on the base. For a fan's shelf or to award the winner of a tournament among friends. In 20 cm (€16) or 25 cm (€21).",
+        "alts": [
+          "Gold replica of the Coupe de la Ligue, front view with the name on the base",
+          "Gold replica of the Coupe de la Ligue, side view"
+        ]
+      },
+      "fr": {
+        "nombre": "Coupe de la Ligue",
+        "descripcionCorta": "Réplique de la Coupe de la Ligue, dorée. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique de la Coupe de la Ligue française. Entièrement dorée, avec la coupe formée d’anneaux superposés sur une demi-sphère et l’inscription « Coupe de la Ligue » en relief sur la base. Pour l’étagère d’un supporter ou pour récompenser le vainqueur d’un tournoi entre amis. En 20 cm (16 €) ou 25 cm (21 €).",
+        "alts": [
+          "Réplique dorée de la Coupe de la Ligue, vue de face avec le nom sur la base",
+          "Réplique dorée de la Coupe de la Ligue, vue de côté"
+        ]
+      }
     }
   },
   "categorias": {
