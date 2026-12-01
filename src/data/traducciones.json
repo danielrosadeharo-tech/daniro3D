@@ -1400,6 +1400,29 @@
           "Boule de Noël lumineuse avec la photo d’un couple"
         ]
       }
+    },
+    "copa-mundial": {
+      "huella": "18vinpm",
+      "en": {
+        "nombre": "World Cup Trophy",
+        "descripcionCorta": "Replica of the World Cup trophy in gold with green stripes. In 20 or 25 cm.",
+        "descripcionLarga": "Replica of the World Cup trophy. In gold, with the two spiral figures holding up the embossed globe and the base with the two green stripes and the inscription \"FIFA World Cup.\" For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€20) or 25 cm (€25).",
+        "alts": [
+          "Replica of the World Cup trophy, front view with \"FIFA World Cup\" on the base",
+          "Side view of the World Cup trophy",
+          "World Cup trophy from behind"
+        ]
+      },
+      "fr": {
+        "nombre": "Coupe du monde",
+        "descripcionCorta": "Réplique du trophée de la Coupe du monde en doré avec des bandes vertes. En 20 ou 25 cm.",
+        "descripcionLarga": "Réplique du trophée de la Coupe du monde. En doré, avec les deux figures en spirale soutenant le globe terrestre en relief et la base avec les deux bandes vertes et l’inscription « FIFA World Cup ». Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis. En 20 cm (20 €) ou 25 cm (25 €).",
+        "alts": [
+          "Réplique de la Coupe du monde, vue de face avec « FIFA World Cup » sur la base",
+          "Coupe du monde vue de côté",
+          "Coupe du monde vue de derrière"
+        ]
+      }
     }
   },
   "categorias": {
