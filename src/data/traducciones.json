@@ -1469,6 +1469,46 @@
           "Réplique dorée de la Coupe de la Ligue, vue de côté"
         ]
       }
+    },
+    "cajas-azucar-sacarina-xsabor": {
+      "huella": "5s46wg",
+      "en": {
+        "nombre": "Sugar and Saccharin Boxes · XSABOR",
+        "descripcionCorta": "Two black dispenser boxes with the XSABOR logo, one for sugar and one for saccharin.",
+        "descripcionLarga": "Order for the XSABOR restaurant: two black packet dispensers, with its logo in white and a plate with a beige frame that says \"Sugar\" on one and \"Saccharin\" on the other. The packets are loaded from the top and come out through the tray at the bottom. Here they are on the bar, filled with packets.",
+        "alts": [
+          "Box of sugar with the XSABOR logo on the bar, filled with sachets",
+          "Box of saccharin with the XSABOR logo on the bar, filled with sachets"
+        ]
+      },
+      "fr": {
+        "nombre": "Boîtes de sucre et de saccharine · XSABOR",
+        "descripcionCorta": "Deux boîtes distributrices noires avec le logo XSABOR, l’une pour le sucre et l’autre pour la saccharine.",
+        "descripcionLarga": "Commande pour le restaurant XSABOR : deux boîtes distributrices de sachets noires, avec leur logo blanc et une plaque avec un cadre beige indiquant « Sucre » sur l’une et « Saccharine » sur l’autre. Les sachets sont chargés par le haut et sortent par le bac inférieur. Ici, déjà sur le comptoir, remplies de sachets.",
+        "alts": [
+          "Boîte de sucre avec le logo XSABOR sur le comptoir, remplie de sachets",
+          "Boîte de saccharine avec le logo XSABOR sur le comptoir, remplie de sachets"
+        ]
+      }
+    },
+    "tarjeta-mesa-qr-nfc": {
+      "huella": "j7mfzu",
+      "en": {
+        "nombre": "Table card with QR and NFC",
+        "descripcionCorta": "White card with QR code and NFC for restaurant tables.",
+        "descripcionLarga": "Order for a restaurant: white card with a black QR code and a drawing of a phone approaching the NFC chip. The customer scans the QR code or holds their phone close, and the restaurant's website opens. The QR code is covered in the photo.",
+        "alts": [
+          "White card with QR code (covered) and a drawing of a phone approaching the NFC chip"
+        ]
+      },
+      "fr": {
+        "nombre": "Carte de table avec QR et NFC",
+        "descripcionCorta": "Carte blanche avec code QR et NFC pour les tables d’un restaurant.",
+        "descripcionLarga": "Commande pour un restaurant : carte blanche avec le code QR en noir et le dessin d’un téléphone portable se rapprochant de la puce NFC. Le client scanne le QR code ou approche son téléphone portable et le site Web de l’établissement s’ouvre. Le QR code est masqué sur la photo.",
+        "alts": [
+          "Carte blanche avec code QR (masqué) et dessin d’un téléphone portable se rapprochant du NFC"
+        ]
+      }
     }
   },
   "categorias": {
@@ -1813,6 +1853,10 @@
     "Carne": {
       "en": "Carne. The Spanish for \"flesh\"",
       "fr": "Viande"
+    },
+    "Beige": {
+      "en": "Beige",
+      "fr": "Beige"
     }
   }
 }
