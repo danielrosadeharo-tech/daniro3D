@@ -5,7 +5,7 @@ rules_version = '2';
 // - Pedidos y encargos: cualquiera puede CREAR uno (con o sin cuenta), con los campos validados.
 //   Cada cliente con cuenta lee solo los suyos. Los administradores leen y cambian todos.
 // - admins/{uid}: lista de administradores. Se crea a mano en la consola; nadie puede escribirla desde la web.
-// - ajustes: solo administradores (aquí se guarda la URL del Deploy Hook de Vercel).
+// - ajustes: solo administradores (la URL del Deploy Hook de Vercel y el Control: encargos, peso y horas de las piezas).
 
 service cloud.firestore {
   match /databases/{database}/documents {

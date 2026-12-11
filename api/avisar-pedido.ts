@@ -86,7 +86,7 @@ export default async function handler(req: any, res: any) {
     const t = coleccion === 'pedidos'
       ? textoPedido(id, x)
       : { titulo: `Nuevo encargo a medida ${referencia(id)}`, cuerpo: `${corto(x.nombre, 30)}: ${corto(x.descripcion, 90)}` };
-    const r = await enviar(db, { ...t, url: '/admin', id: `${coleccion}-${id}` });
+    const r = await enviar(db, { ...t, url: `/admin#${coleccion}`, id: `${coleccion}-${id}` });
     return res.status(200).json(r);
   } catch (e: any) {
     if (e instanceof ClaveMal) {

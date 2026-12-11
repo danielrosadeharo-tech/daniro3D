@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import Control from '../../components/Control.astro';
 import { categorias } from '../../lib/catalogo';
 import { ESTADOS } from '../../lib/estados';
 const cats = categorias.filter((c) => c.slug !== 'encargos').map((c) => ({ slug: c.slug, nombre: c.nombre }));
@@ -55,14 +56,17 @@ const cats = categorias.filter((c) => c.slug !== 'encargos').map((c) => ({ slug:
       </section>
 
       <div class="tabs" role="tablist" aria-label="Secciones del panel">
-        <button type="button" role="tab" aria-selected="true" data-tab="pedidos">Pedidos <span class="n" data-n-pedidos></span></button>
+        <button type="button" role="tab" aria-selected="true" data-tab="control">Control</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="pedidos" tabindex="-1">Pedidos <span class="n" data-n-pedidos></span></button>
         <button type="button" role="tab" aria-selected="false" data-tab="encargos" tabindex="-1">Encargos <span class="n" data-n-encargos></span></button>
         <button type="button" role="tab" aria-selected="false" data-tab="productos" tabindex="-1">Productos <span class="n" data-n-productos></span></button>
         <button type="button" role="tab" aria-selected="false" data-tab="estadisticas" tabindex="-1">Estadísticas</button>
         <button type="button" role="tab" aria-selected="false" data-tab="publicar" tabindex="-1">Publicar</button>
       </div>
 
-      <section role="tabpanel" data-panel="pedidos" aria-label="Pedidos">
+      <Control />
+
+      <section role="tabpanel" data-panel="pedidos" aria-label="Pedidos" hidden>
         <div class="barra">
           <label class="field-inline">Estado
             <select class="select" data-filtro-pedidos><option value="">Todos</option>{ESTADOS.map((e) => <option value={e.id}>{e.txt}</option>)}</select>

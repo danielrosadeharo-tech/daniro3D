@@ -6,6 +6,8 @@ import { ref, getDownloadURL } from 'firebase/storage';
 import { firebaseActivo, auth, db, storage, mensajeError, prepararGoogle, entrarConGoogle } from '../lib/firebase';
 import { textoFecha, esc, enlazar, lineaPersonalizada } from '../lib/estados';
 import { referencia } from '../lib/pedido/guardar';
+import { conectarControl } from './control';
+import { almacenFirestore } from '../lib/control-datos';
 import { estadoAvisos, activarAvisos, desactivarAvisos, probarAvisos, esIOS, instalada, type EstadoAvisos } from '../lib/avisos';
 
 // Una foto de la galería. Las que se suben desde el panel se guardan en Firestore (colección "fotos", campo foto = id)
@@ -20,6 +22,11 @@ const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR',
 const nombreCat = (s: string) => cfg.cats.find((c) => c.slug === s)?.nombre ?? s;
 const selEstado = (actual: string, attr: string) =>
   `<select class="select" ${attr} aria-label="Estado">${cfg.estados.map((e) => `<option value="${e.id}" ${e.id === actual ? 'selected' : ''}>${e.txt}</option>`).join('')}</select>`;
+
+// Los encargos de todas las plataformas, con sus costes y sus números (pestaña Control)
+let control: ReturnType<typeof conectarControl>;
+/** Botón para apuntar en Control un pedido o un encargo de la web, o el aviso de que ya está. */
+const botonControl = (id: string) => (control.enControl(id) ? '<span class="meta">Ya está en Control</span>' : '<button type="button" class="btn btn--secondary btn--sm" data-a-control>Pasar a Control</button>');
 
 const mostrar = (sel: string, on: boolean) => ($(sel).hidden = !on);
 
@@ -63,8 +70,11 @@ function iniciar() {
     try { localStorage.setItem('daniro-no-contar', '1'); } catch {}
     pintarAvisos();
     escucharPedidos();
+    escuchas.push(...control.empezar());
     cargarTodo();
   });
+
+  control = conectarControl({ root, almacen: almacenFirestore, cats: cfg.cats, mensajeError, alCambiar: () => { pintarSiLibre('[data-lista-pedidos]', pintarPedidos); pintarSiLibre('[data-lista-encargos]', pintarEncargos); } });
 
   // ---- Pestañas ----
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
@@ -73,6 +83,10 @@ function iniciar() {
     root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.tab));
     if (t.dataset.tab === 'estadisticas') cargarEstadisticas();
   }));
+  // Los avisos del móvil abren /admin#pedidos o /admin#encargos
+  const irAlHash = () => tabs.find((t) => `#${t.dataset.tab}` === location.hash)?.click();
+  addEventListener('hashchange', irAlHash);
+  setTimeout(irAlHash);
   conectarEstadisticas();
   root.querySelectorAll('[data-recargar]').forEach((b) => b.addEventListener('click', cargarTodo));
   $('[data-filtro-pedidos]').addEventListener('change', pintarPedidos);
@@ -172,6 +186,7 @@ async function cargarTodo() {
     catalogoInicial = ini.productos ?? [];
     previews = new Map(catalogoInicial.flatMap((p) => p.galeria.map((g) => [`${p.slug}/${g.archivo}`, g.preview ?? ''] as [string, string])));
     pintarProductos();
+    control.productos(productos, miniatura);
   } catch (err) {
     $('[data-lista-productos]').innerHTML = `<li class="error">${esc(mensajeError(err))}</li>`;
   }
@@ -194,7 +209,7 @@ function pintarPedidos() {
       <div class="fila"><strong>Total: ${eur.format(p.total ?? 0)}${p.hayConsultas ? ' + piezas a consultar' : ''}</strong></div>
       <label class="meta" for="nota-${esc(p.id)}">Nota para el cliente (la ve en "Mi cuenta"; p. ej. fecha de entrega o precio final)</label>
       <textarea class="textarea" id="nota-${esc(p.id)}" data-respuesta maxlength="1000">${esc(p.respuesta ?? '')}</textarea>
-      <div><button type="button" class="btn btn--sm" data-guardar-nota>Guardar nota</button></div>
+      <div class="fila"><button type="button" class="btn btn--sm" data-guardar-nota>Guardar nota</button>${botonControl(p.id)}</div>
     </li>`).join('') || '<li class="meta">No hay pedidos.</li>';
   const lista = $('[data-lista-pedidos]');
   lista.querySelectorAll<HTMLSelectElement>('[data-estado-pedido]').forEach((s) => s.addEventListener('change', async () => {
@@ -202,6 +217,7 @@ function pintarPedidos() {
     try { await updateDoc(doc(db(), 'pedidos', id), { estado: s.value }); }
     catch (err) { alert(mensajeError(err)); pintarPedidos(); }
   }));
+  lista.querySelectorAll<HTMLButtonElement>('[data-a-control]').forEach((b) => b.addEventListener('click', () => control.desdePedido(pedidos.find((p) => p.id === b.closest<HTMLElement>('li')!.dataset.id))));
   lista.querySelectorAll<HTMLButtonElement>('[data-guardar-nota]').forEach((b) => b.addEventListener('click', async () => {
     const li = b.closest<HTMLElement>('li')!;
     const txt = li.querySelector<HTMLTextAreaElement>('[data-respuesta]')!.value.trim();
@@ -225,7 +241,7 @@ function pintarEncargos() {
       ${x.archivo ? `<div><button type="button" class="btn btn--secondary btn--sm" data-descargar="${esc(x.archivo.ruta)}">Descargar ${esc(x.archivo.nombre)}</button></div>` : ''}
       <label class="meta" for="resp-${esc(x.id)}">Respuesta para el cliente (la ve en "Mi cuenta")</label>
       <textarea class="textarea" id="resp-${esc(x.id)}" data-respuesta>${esc(x.respuesta ?? '')}</textarea>
-      <div><button type="button" class="btn btn--sm" data-guardar-respuesta>Guardar respuesta</button></div>
+      <div class="fila"><button type="button" class="btn btn--sm" data-guardar-respuesta>Guardar respuesta</button>${botonControl(x.id)}</div>
     </li>`).join('') || '<li class="meta">No hay encargos.</li>';
   const lista = $('[data-lista-encargos]');
   lista.querySelectorAll<HTMLSelectElement>('[data-estado-encargo]').forEach((s) => s.addEventListener('change', async () => {
@@ -233,6 +249,7 @@ function pintarEncargos() {
     try { await updateDoc(doc(db(), 'encargos', id), { estado: s.value }); }
     catch (err) { alert(mensajeError(err)); pintarEncargos(); }
   }));
+  lista.querySelectorAll<HTMLButtonElement>('[data-a-control]').forEach((b) => b.addEventListener('click', () => control.desdeEncargo(encargos.find((x) => x.id === b.closest<HTMLElement>('li')!.dataset.id))));
   lista.querySelectorAll<HTMLButtonElement>('[data-guardar-respuesta]').forEach((b) => b.addEventListener('click', async () => {
     const li = b.closest<HTMLElement>('li')!;
     const txt = li.querySelector<HTMLTextAreaElement>('[data-respuesta]')!.value.trim();
