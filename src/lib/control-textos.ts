@@ -3,9 +3,11 @@ const fmt = (min: number) => new Intl.NumberFormat('es-ES', { minimumFractionDig
 export const n0 = fmt(0);
 const n2 = fmt(2);
 
+/** A céntimos. El pelín de más evita que 721,855 salga 721,85 o 721,86 según el orden en que se haya sumado. */
+const centimos = (v: number) => Math.round(v * 100 + 1e-6) / 100;
 /** «1.829 €» si es redondo y «1.352,79 €» si no. */
-export const eur = (v: number) => { const r = Math.round(v * 100) / 100; return `${Number.isInteger(r) ? n0.format(r) : n2.format(r)} €`; };
-export const eur2 = (v: number | null) => (v == null ? '–' : n2.format(v));
+export const eur = (v: number) => { const r = centimos(v); return `${Number.isInteger(r) ? n0.format(r) : n2.format(r)} €`; };
+export const eur2 = (v: number | null) => (v == null ? '–' : n2.format(centimos(v)));
 export const pct = (v: number | null) => (v == null ? '–' : `${Math.round(v * 100)} %`);
 export const cuantos = (n: number, uno: string, varios: string) => `${n0.format(n)} ${n === 1 ? uno : varios}`;
 

@@ -239,7 +239,7 @@ const cats = categorias.filter((c) => c.slug !== 'encargos').map((c) => ({ slug:
   .ok { color: var(--accent); font-weight: 560; }
   .btn--sm { min-height: 40px; padding-inline: var(--s-4); font-size: 0.9375rem; }
 
-  .tabs { display: flex; gap: var(--s-1); border-bottom: 1px solid var(--line-strong); overflow-x: auto; margin-bottom: var(--s-5); }
+  .tabs { display: flex; gap: var(--s-1); border-bottom: 1px solid var(--line-strong); overflow-x: auto; overflow-y: hidden; margin-bottom: var(--s-5); }
   .tabs button { min-height: 48px; padding: 0 var(--s-4); border: 0; background: none; font-weight: 560; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
   .n { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 450; }
