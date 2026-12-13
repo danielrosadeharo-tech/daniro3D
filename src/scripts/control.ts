@@ -3,7 +3,7 @@
 import { esc, lineaPersonalizada } from '../lib/estados';
 import type { Almacen } from '../lib/control-datos';
 import {
-  CANALES, TARIFA, agrupar, aExcel, aSlug, beneficio, buscar, coste, desdeExcel, escribirNumero, hoy, leerNumero, nombreLineas, normal, opciones, ordenar, resumir, sinCobrar, tipoPorNombre, vendidos,
+  CANALES, TARIFA, agrupar, aExcel, aSlug, beneficio, buscar, coste, desdeExcel, escribirNumero, hoy, leerNumero, nombreLineas, normal, opciones, ordenar, resumir, sinCobrar, sinPagar, estaPagado, tipoPorNombre, vendidos,
   type Ajustes, type Celda, type DatosPieza, type Encargo, type Estado, type Opcion, type Tarifa,
 } from '../lib/control';
 import { cuantos, dia, eur, eur2, htmlKpis, mesLargo, n0, pct } from '../lib/control-textos';
@@ -13,7 +13,7 @@ type Deps = { root: HTMLElement; almacen: Almacen; cats: { slug: string; nombre:
 /** Una pieza dentro de la ventana de apuntar. Los números van como texto hasta que se guardan. */
 type LineaF = { clave: string | null; nombre: string; img: string; tipo: string; n: number; peso: string; horas: string; precio: number | null; abierta: boolean; recordar: boolean };
 type Form = {
-  id: string | null; lineas: LineaF[]; nombre: string; peso: string; horas: string; precio: string; precioTocado: boolean; canal: string; estado: Estado;
+  id: string | null; lineas: LineaF[]; nombre: string; peso: string; horas: string; precio: string; precioTocado: boolean; canal: string; estado: Estado; pagado: boolean;
   fecha: string; entrega: string; otros: string; nota: string; tipo: string; tarifa: Tarifa; pedido: string | null; buscando: boolean;
 };
 const POR_PAGINA = 100;
@@ -114,7 +114,7 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
   try { ultimoCanal = localStorage.getItem('daniro-ctl-canal') || ultimoCanal; } catch { /* sin almacenamiento */ }
 
   const formNuevo = (datos: Partial<Form> = {}): Form => ({
-    id: null, lineas: [], nombre: '', peso: '', horas: '', precio: '', precioTocado: false, canal: ultimoCanal, estado: 'pendiente', fecha: hoy(), entrega: '', otros: '', nota: '', tipo: '',
+    id: null, lineas: [], nombre: '', peso: '', horas: '', precio: '', precioTocado: false, canal: ultimoCanal, estado: 'pendiente', pagado: false, fecha: hoy(), entrega: '', otros: '', nota: '', tipo: '',
     tarifa: ajustes.tarifa, pedido: null, buscando: false, ...datos,
   });
   const sumaPrecio = () => (f.lineas.length && f.lineas.every((l) => l.precio != null) ? f.lineas.reduce((s, l) => s + l.precio! * l.n, 0) : null);
@@ -144,8 +144,8 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
     enfocar();
   }
 
-  const radios = (campo: 'canal' | 'estado', lista: [string, string][], titulo: string) =>
-    `<fieldset><legend>${titulo}</legend><div class="ctl-chips">${lista.map(([v, t]) => `<label class="ctl-chip"><input type="radio" name="${campo}" value="${esc(v)}" ${f[campo] === v ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div></fieldset>`;
+  const radios = (campo: 'canal' | 'estado' | 'pagado', lista: [string, string][], titulo: string) =>
+    `<fieldset><legend>${titulo}</legend><div class="ctl-chips">${lista.map(([v, t]) => `<label class="ctl-chip"><input type="radio" name="${campo}" value="${esc(v)}" ${String(f[campo]) === v ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div></fieldset>`;
   const campoF = (k: string, etiqueta: string, valor: string, extra = 'inputmode="decimal"') => `<label>${etiqueta}<input class="input" data-f="${k}" value="${esc(valor)}" autocomplete="off" ${extra}></label>`;
 
   function htmlLinea(l: LineaF, i: number) {
@@ -178,8 +178,8 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
       ${f.id ? `${campoF('nombre', 'Encargo', f.nombre, '')}<div class="ctl-g3">${campoF('precio', 'Precio €', f.precio)}${campoF('peso', 'Peso g', f.peso)}${campoF('horas', 'Horas', f.horas)}</div>`
         : `<div class="ctl-lineas">${f.lineas.map(htmlLinea).join('')}<button type="button" class="ctl-enlace" data-a="otra">+ Añadir otra pieza</button></div>${campoF('precio', deTodo ? 'Precio de todo €' : 'Precio €', f.precio)}`}
       ${radios('canal', CANALES.map((c) => [c, c]), 'Vendido en')}
-      ${radios('estado', [['pendiente', 'Pendiente'], ['vendido', 'Vendido']], 'Estado')}
-      ${f.estado === 'pendiente' ? campoF('entrega', 'Para cuándo (si lo sabes)', f.entrega, 'type="date"') : campoF('fecha', 'Día de la venta', f.fecha, 'type="date"')}
+      <div class="ctl-g2">${radios('estado', [['pendiente', 'Pendiente'], ['vendido', 'Completado']], 'Estado')}${radios('pagado', [['false', 'No'], ['true', 'Sí']], 'Pagado')}</div>
+      ${f.estado === 'pendiente' ? campoF('entrega', 'Para cuándo (si lo sabes)', f.entrega, 'type="date"') : campoF('fecha', 'Día que se completó', f.fecha, 'type="date"')}
       <details class="ctl-mas" ${mas ? 'open' : ''}><summary>Cliente, notas y otros gastos</summary><div>
         ${campoF('nota', 'Cliente o nota', f.nota, 'maxlength="500"')}
         <div class="ctl-g2">${campoF('otros', 'Otros gastos €', f.otros, 'inputmode="decimal" placeholder="Caja, envío…"')}
@@ -204,6 +204,7 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
   cuerpo.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
     if (el.name === 'canal') { f.canal = el.value; return; }
+    if (el.name === 'pagado') { f.pagado = el.value === 'true'; return; }
     if (el.name === 'estado') {
       f.estado = el.value as Estado;
       if (f.estado === 'vendido' && f.id && encargos.find((x) => x.id === f.id)?.estado === 'pendiente') f.fecha = hoy();
@@ -252,7 +253,7 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
       return;
     }
     const comun = {
-      ...totales(), precio: leerNumero(f.precio), otros: leerNumero(f.otros), canal: f.canal, estado: f.estado, nota: f.nota.trim() || null,
+      ...totales(), precio: leerNumero(f.precio), otros: leerNumero(f.otros), canal: f.canal, estado: f.estado, pagado: f.pagado, nota: f.nota.trim() || null,
       entrega: f.entrega || null, fecha: f.fecha || hoy(),
     };
     dlg.close();
@@ -297,7 +298,7 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
     const e = encargos.find((x) => x.id === id);
     if (!e) return;
     abrir(formNuevo({
-      id, nombre: e.nombre, peso: escribirNumero(e.peso), horas: escribirNumero(e.horas), precio: escribirNumero(e.precio), precioTocado: true, canal: e.canal, estado: e.estado,
+      id, nombre: e.nombre, peso: escribirNumero(e.peso), horas: escribirNumero(e.horas), precio: escribirNumero(e.precio), precioTocado: true, canal: e.canal, estado: e.estado, pagado: estaPagado(e),
       fecha: e.fecha, entrega: e.entrega ?? '', otros: escribirNumero(e.otros), nota: e.nota ?? '', tipo: e.tipo, tarifa: e.tarifa, pedido: e.pedido,
     }), foco);
   }
@@ -311,8 +312,16 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
   function marcarVendido(id: string) {
     const e = encargos.find((x) => x.id === id);
     if (!e) return;
-    guardar(id, { estado: 'vendido', fecha: hoy() });
-    avisar(`Vendido: ${e.nombre}`, () => guardar(id, { estado: e.estado, fecha: e.fecha }));
+    guardar(id, { estado: 'vendido', fecha: hoy(), pagado: estaPagado(e) }); // cambiar el estado no cambia si está pagado
+    avisar(`Completado: ${e.nombre}`, () => guardar(id, { estado: e.estado, fecha: e.fecha }));
+  }
+
+  function marcarPagado(id: string, pagado: boolean) {
+    const e = encargos.find((x) => x.id === id);
+    if (!e) return;
+    const antes = estaPagado(e);
+    guardar(id, { pagado });
+    avisar(`${pagado ? 'Pagado' : 'Sin pagar'}: ${e.nombre}`, () => guardar(id, { pagado: antes }));
   }
 
   root.querySelectorAll('[data-ctl-cerrar]').forEach((b) => b.addEventListener('click', () => b.closest('dialog')!.close()));
@@ -345,11 +354,12 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
   }
 
   function pintarResumen() {
-    const v = resumir(vendidos(encargos)), p = sinCobrar(encargos), sin = p.filter((e) => e.precio == null).length;
-    $('[data-ctl-npend]').textContent = p.length ? String(p.length) : '';
+    const v = resumir(vendidos(encargos)), p = sinPagar(encargos), sin = p.filter((e) => e.precio == null).length;
+    const np = sinCobrar(encargos).length;
+    $('[data-ctl-npend]').textContent = np ? String(np) : '';
     $('[data-ctl-kpis]').hidden = !encargos.length;
     $('[data-ctl-kpis]').innerHTML = htmlKpis([
-      ['Beneficio real', eur(v.beneficio)], ['Ingresos cobrados', eur(v.ingresos)], ['Pendiente de cobro', eur(resumir(p).ingresos), sin ? `${cuantos(sin, 'encargo', 'encargos')} sin precio` : ''],
+      ['Beneficio real', eur(v.beneficio)], ['Ingresos', eur(v.ingresos)], ['Por cobrar', eur(resumir(p).ingresos), sin ? `${cuantos(sin, 'encargo', 'encargos')} sin precio` : ''],
       ['Ventas', n0.format(v.n)], ['Margen', pct(v.margen)],
     ]);
   }
@@ -359,7 +369,7 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
     const todos = ordenar(filtro === 'pendientes' ? sinCobrar(encargos) : encargos), es = todos.slice(0, limite);
     const pend = es.filter((e) => e.estado === 'pendiente');
     const gs: { titulo: string; nota: string; es: Encargo[] }[] = [];
-    if (pend.length) { const r = resumir(sinCobrar(encargos)); gs.push({ titulo: 'Pendientes', nota: `${r.ingresos ? `${eur(r.ingresos)} por cobrar. ` : ''}Primero lo que antes hay que entregar.`, es: pend }); }
+    if (pend.length) { const r = resumir(sinCobrar(encargos)); gs.push({ titulo: 'Pendientes', nota: `${r.ingresos ? `${eur(r.ingresos)} en total. ` : ''}Primero lo que antes hay que entregar.`, es: pend }); }
     const porMes = new Map(agrupar(vendidos(encargos), (e) => e.fecha.slice(0, 7)));
     for (const e of es) {
       if (e.estado === 'pendiente') continue;
@@ -373,15 +383,16 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
 
   function htmlTabla() {
     const { gs, mas } = grupos();
-    const anchos = [146, 0, 122, 76, 70, 76, 80, 90, 116, 44];
+    const anchos = [146, 0, 128, 78, 76, 70, 76, 80, 90, 116, 44];
     const celda = (c: string, v: string, falta: string, q: string, nombre: string) => `<td class="d"><input data-c="${c}" inputmode="decimal" autocomplete="off" value="${esc(v)}" placeholder="${falta}" aria-label="${nombre} de ${q}"></td>`;
     const canales = (c: string) => [...new Set([...CANALES, c])].map((x) => `<option ${x === c ? 'selected' : ''}>${esc(x)}</option>`).join('');
     const fila = (e: Encargo) => {
-      const q = esc(e.nombre), p = e.estado === 'pendiente', b = beneficio(e);
-      return `<tr data-id="${esc(e.id)}" class="${p ? 'pend' : ''}">
+      const q = esc(e.nombre), p = e.estado === 'pendiente', b = beneficio(e), pag = estaPagado(e);
+      return `<tr data-id="${esc(e.id)}" class="${p ? 'pend' : ''}${pag ? '' : ' nopag'}">
         <td><input type="date" data-c="${p ? 'entrega' : 'fecha'}" value="${esc(p ? e.entrega ?? '' : e.fecha)}" aria-label="${p ? 'Entrega' : 'Fecha'} de ${q}"></td>
         <td><input data-c="nombre" autocomplete="off" value="${q}" title="${q}${e.nota ? ` · ${esc(e.nota)}` : ''}" aria-label="Encargo"></td>
-        <td><select data-c="estado" aria-label="Estado de ${q}"><option value="pendiente" ${p ? 'selected' : ''}>Pendiente</option><option value="vendido" ${p ? '' : 'selected'}>Vendido</option></select></td>
+        <td><select data-c="estado" aria-label="Estado de ${q}"><option value="pendiente" ${p ? 'selected' : ''}>Pendiente</option><option value="vendido" ${p ? '' : 'selected'}>Completado</option></select></td>
+        <td><select data-c="pagado" aria-label="Pagado, ${q}"><option value="no" ${pag ? '' : 'selected'}>No</option><option value="si" ${pag ? 'selected' : ''}>Sí</option></select></td>
         ${celda('peso', escribirNumero(e.peso), '–', q, 'Peso')}${celda('horas', escribirNumero(e.horas), '–', q, 'Horas')}
         <td class="calc d">${eur2(coste(e))}</td>${celda('precio', escribirNumero(e.precio), 'Falta', q, 'Precio')}
         <td class="calc ben d${b != null && b < 0 ? ' mal' : ''}">${eur2(b)}</td>
@@ -389,18 +400,27 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
         <td><button type="button" class="ctl-mas-btn" data-a="editar" aria-label="Más datos de ${q}" title="Cliente, notas, otros gastos, borrar">···</button></td></tr>`;
     };
     return `<table class="ctl-tabla"><colgroup>${anchos.map((w) => `<col${w ? ` style="width:${w}px"` : ''}>`).join('')}</colgroup>
-      <thead><tr><th scope="col">Fecha</th><th scope="col">Encargo</th><th scope="col">Estado</th><th scope="col" class="d">Peso g</th><th scope="col" class="d">Horas</th><th scope="col" class="d">Coste €</th><th scope="col" class="d">Precio €</th><th scope="col" class="d">Beneficio €</th><th scope="col">Vendido en</th><th scope="col"><span class="sr-only">Más</span></th></tr></thead>
-      <tbody>${gs.map((g) => `<tr class="mes"><th colspan="10" scope="colgroup">${esc(g.titulo)}<span>${esc(g.nota)}</span></th></tr>${g.es.map(fila).join('')}`).join('')}</tbody></table>${mas}`;
+      <thead><tr><th scope="col">Fecha</th><th scope="col">Encargo</th><th scope="col">Estado</th><th scope="col">Pagado</th><th scope="col" class="d">Peso g</th><th scope="col" class="d">Horas</th><th scope="col" class="d">Coste €</th><th scope="col" class="d">Precio €</th><th scope="col" class="d">Beneficio €</th><th scope="col">Vendido en</th><th scope="col"><span class="sr-only">Más</span></th></tr></thead>
+      <tbody>${gs.map((g) => `<tr class="mes"><th colspan="11" scope="colgroup">${esc(g.titulo)}<span>${esc(g.nota)}</span></th></tr>${g.es.map(fila).join('')}`).join('')}</tbody></table>${mas}`;
+  }
+
+  function acciones(e: Encargo, p: boolean, pag: boolean) {
+    const bs = [
+      p && e.precio == null ? '<button type="button" class="btn btn--secondary" data-a="precio">Poner precio</button>' : '',
+      p && e.precio != null ? '<button type="button" class="btn" data-a="vendido">Marcar completado</button>' : '',
+      pag ? '' : `<button type="button" class="btn ${p ? 'btn--secondary' : ''}" data-a="pagado">Marcar pagado</button>`,
+    ].join('');
+    return bs ? `<div class="ctl-card__acc">${bs}</div>` : '';
   }
 
   function htmlTarjetas() {
     const { gs, mas } = grupos();
     const tarjeta = (e: Encargo) => {
-      const p = e.estado === 'pendiente', b = beneficio(e);
+      const p = e.estado === 'pendiente', b = beneficio(e), pag = estaPagado(e);
       const meta = [p ? (e.entrega ? `Para el ${dia(e.entrega)}` : '') : dia(e.fecha), e.canal, e.peso != null ? `${n0.format(e.peso)} g` : '', e.horas != null ? `${n0.format(e.horas)} h` : ''].filter(Boolean).join(' · ');
       return `<li class="ctl-card" data-id="${esc(e.id)}"><h4><button type="button" data-a="editar">${esc(e.nombre)}</button></h4><span class="ctl-card__precio">${e.precio == null ? '<span class="ctl-falta">Sin precio</span>' : eur(e.precio)}</span>
         <span class="ctl-card__meta">${esc(meta)}</span><span class="ctl-card__ben">${b == null ? '' : `${b < 0 ? 'pierdes' : 'ganas'} ${eur2(Math.abs(b))}`}</span>
-        ${!p ? '' : e.precio == null ? '<button type="button" class="btn btn--secondary" data-a="precio">Poner precio</button>' : '<button type="button" class="btn" data-a="vendido">Marcar vendido</button>'}</li>`;
+        ${acciones(e, p, pag)}</li>`;
     };
     return gs.map((g) => `<h3 class="ctl-mes">${esc(g.titulo)}<span>${esc(g.nota)}</span></h3><ul class="ctl-cards">${g.es.map(tarjeta).join('')}</ul>`).join('') + mas;
   }
@@ -410,7 +430,8 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
     sucio = false;
     if (!e || !c) return;
     const txt = el.value.trim();
-    if (c === 'estado') { if (txt === 'vendido') marcarVendido(e.id); else guardar(e.id, { estado: 'pendiente' }); return; }
+    if (c === 'estado') { if (txt === 'vendido') marcarVendido(e.id); else guardar(e.id, { estado: 'pendiente', pagado: estaPagado(e) }); return; }
+    if (c === 'pagado') { marcarPagado(e.id, txt === 'si'); return; }
     let v: string | number | null = txt;
     if (c === 'peso' || c === 'horas' || c === 'precio') {
       if (!validar(el as HTMLInputElement)) return;
@@ -447,6 +468,7 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
     const id = b.closest<HTMLElement>('[data-id]')?.dataset.id ?? '';
     if (b.dataset.a === 'vermas') { limite += POR_PAGINA; pintar(); }
     if (b.dataset.a === 'vendido') marcarVendido(id);
+    if (b.dataset.a === 'pagado') marcarPagado(id, true);
     if (b.dataset.a === 'precio') editar(id, '[data-f="precio"]');
     if (b.dataset.a === 'editar') editar(id);
   });
@@ -538,7 +560,7 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
       const { crearXlsx } = await import('../lib/xlsx');
       const cab = (v: string): Celda => ({ v, s: 'cab' });
       const blob = crearXlsx([
-        { nombre: 'Encargos', filas: aExcel(encargos, nombreCat), anchos: [12, 44, 12, 12, 12, 14, 12, 14, 12, 12, 14, 11, 13, 13, 18, 30] },
+        { nombre: 'Encargos', filas: aExcel(encargos, nombreCat), anchos: [12, 44, 12, 9, 12, 12, 14, 12, 14, 12, 12, 14, 11, 13, 13, 18, 30] },
         { nombre: 'Piezas', filas: [['Pieza', 'Peso (g)', 'Horas', 'Precio (€)'].map(cab), ...ops.map((o): Celda[] => [{ v: o.nombre }, { v: o.peso }, { v: o.horas }, { v: o.precio, s: 'eur' }])], anchos: [52, 12, 12, 12] },
       ]);
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `control-daniro3d-${hoy()}.xlsx` });

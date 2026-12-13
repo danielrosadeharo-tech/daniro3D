@@ -22,6 +22,7 @@ export type Encargo = {
   otros: number | null;
   precio: number | null;
   canal: string;
+  pagado?: boolean; // sin el dato (encargos de antes): pagado si está completado
   tarifa: Tarifa; // se guarda con el encargo: cambiar los ajustes no toca los anteriores
   pedido: string | null; // id del pedido o encargo de la web del que viene
   creado: number;
@@ -55,6 +56,8 @@ export function resumir(es: Encargo[]): Resumen {
 }
 export const vendidos = (es: Encargo[]) => es.filter((e) => e.estado === 'vendido');
 export const sinCobrar = (es: Encargo[]) => es.filter((e) => e.estado === 'pendiente');
+export const estaPagado = (e: Pick<Encargo, 'pagado' | 'estado'>) => e.pagado ?? e.estado === 'vendido';
+export const sinPagar = (es: Encargo[]) => es.filter((e) => !estaPagado(e));
 export function agrupar(es: Encargo[], clave: (e: Encargo) => string): [string, Resumen][] {
   const m = new Map<string, Encargo[]>();
   for (const e of es) { const k = clave(e); (m.get(k) ?? m.set(k, []).get(k)!).push(e); }
@@ -140,7 +143,7 @@ export const nombreLineas = (ls: Linea[]) => ls.map((l) => (l.n > 1 ? `${l.n} ×
 // ---- Excel ----
 const COLUMNAS: [keyof Encargo, RegExp][] = [
   ['fecha', /^fecha/], ['nombre', /^encargo/], ['estado', /^estado/], ['peso', /^peso/], ['horas', /^horas/], ['precio', /^precio/],
-  ['canal', /^vendido en/], ['otros', /^otros gastos/], ['entrega', /^para cuando/], ['nota', /^nota/], ['tipo', /^tipo/],
+  ['canal', /^vendido en/], ['otros', /^otros gastos/], ['entrega', /^para cuando/], ['nota', /^nota/], ['tipo', /^tipo/], ['pagado', /^pagado/],
 ];
 const aFecha = (v: unknown): string | null => {
   if (typeof v === 'number' && v > 20000 && v < 80000) return new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5).toISOString().slice(0, 10);
@@ -161,14 +164,14 @@ export function desdeExcel(filas: unknown[][], tarifa: Tarifa, cats: { slug: str
     const de = (k: keyof Encargo) => (col[k] == null ? null : f?.[col[k]!] ?? null);
     const nombre = String(de('nombre') ?? '').trim();
     if (!nombre) return;
-    const estado: Estado = /^vendido/.test(normal(String(de('estado') ?? ''))) ? 'vendido' : 'pendiente';
+    const estado: Estado = /^(vendido|completado)/.test(normal(String(de('estado') ?? ''))) ? 'vendido' : 'pendiente';
     const fecha = aFecha(de('fecha')) ?? hoy();
     const tipo = normal(String(de('tipo') ?? ''));
     const canal = String(de('canal') ?? '').trim();
     out.push({
       nombre, nota: String(de('nota') ?? '').trim() || null, piezas: [],
       tipo: cats.find((c) => normal(c.nombre) === tipo || c.slug === tipo)?.slug ?? tipoPorNombre(nombre),
-      estado, fecha,
+      estado, fecha, pagado: col.pagado == null ? estado === 'vendido' : /^(si|s|x|1|true)$/.test(normal(String(de('pagado') ?? '')).trim()),
       // En los pendientes del Excel original la fecha es la de entrega
       entrega: aFecha(de('entrega')) ?? (estado === 'pendiente' && col.entrega == null ? fecha : null),
       peso: num(de('peso')), horas: num(de('horas')), otros: num(de('otros')), precio: num(de('precio')) || null,
@@ -182,11 +185,11 @@ export function aExcel(es: Encargo[], nombreCat: (s: string) => string): Celda[]
   const t = (v: string): Celda => ({ v, s: 'cab' });
   const r2 = (n: number | null) => (n == null ? null : Math.round(n * 10000) / 10000);
   return [
-    ['Fecha', 'Encargo / Cliente', 'Estado', 'Peso filamento (g)', 'Horas impresión', 'Coste filamento (€)', 'Coste luz (€)', 'Otros gastos (€)', 'Coste total (€)', 'Precio (€)', 'Beneficio real (€)', 'Margen (%)', 'Vendido en', 'Para cuándo', 'Tipo', 'Nota'].map(t),
+    ['Fecha', 'Encargo / Cliente', 'Estado', 'Pagado', 'Peso filamento (g)', 'Horas impresión', 'Coste filamento (€)', 'Coste luz (€)', 'Otros gastos (€)', 'Coste total (€)', 'Precio (€)', 'Beneficio real (€)', 'Margen (%)', 'Vendido en', 'Para cuándo', 'Tipo', 'Nota'].map(t),
     ...[...es].sort((a, b) => a.fecha.localeCompare(b.fecha) || a.creado - b.creado).map((e): Celda[] => {
       const c = coste(e), b = beneficio(e);
       return [
-        { v: e.fecha, s: 'fecha' }, { v: e.nombre }, { v: e.estado === 'vendido' ? 'Vendido' : 'Pendiente' }, { v: e.peso }, { v: e.horas },
+        { v: e.fecha, s: 'fecha' }, { v: e.nombre }, { v: e.estado === 'vendido' ? 'Completado' : 'Pendiente' }, { v: estaPagado(e) ? 'Sí' : 'No' }, { v: e.peso }, { v: e.horas },
         { v: e.peso == null ? null : r2(costeFilamento(e)), s: 'eur' }, { v: e.horas == null ? null : r2(costeLuz(e)), s: 'eur' }, { v: e.otros, s: 'eur' }, { v: r2(c), s: 'eur' },
         { v: e.precio, s: 'eur' }, { v: r2(b), s: 'eur' }, { v: b != null && e.precio ? r2(b / e.precio) : null, s: 'pct' },
         { v: e.canal }, { v: e.entrega, s: 'fecha' }, { v: nombreCat(e.tipo) }, { v: e.nota },

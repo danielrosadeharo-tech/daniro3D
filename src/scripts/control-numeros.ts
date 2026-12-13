@@ -1,6 +1,6 @@
 // Vista «Números» del Control: totales del año, mes a mes, beneficio por hora y dónde se vende.
 import { esc } from '../lib/estados';
-import { agrupar, beneficio, hoy, resumir, sinCobrar, vendidos, type Encargo, type Resumen } from '../lib/control';
+import { agrupar, beneficio, hoy, resumir, sinPagar, vendidos, type Encargo, type Resumen } from '../lib/control';
 import { cuantos, eur, eur2, htmlKpis, masMes, mesCorto, mesLargo, n0, pct } from '../lib/control-textos';
 
 /** Devuelve la función que pinta los números con los encargos de ese momento. */
@@ -14,7 +14,7 @@ export function crearNumeros(caja: HTMLElement, leer: () => Encargo[], nombreCat
     const entre = (prefijo: string) => todas.filter((e) => e.fecha.startsWith(prefijo));
     const v = entre(anio), r = resumir(v), meses = agrupar(v, (e) => e.fecha.slice(0, 7)).sort(([a], [b]) => a.localeCompare(b));
     const mes = resumir(entre(esteMes)), mesAntes = masMes(esteMes, -1), antes = resumir(entre(mesAntes)), previo = resumir(entre(String(Number(anio) - 1)));
-    const p = sinCobrar(encargos), sin = p.filter((e) => e.precio == null).length;
+    const p = sinPagar(encargos), sin = p.filter((e) => e.precio == null).length;
     const actual = anio === anioActual;
 
     const barras = (ls: { t: string; n: number; valor: string; x: number }[]) => {
@@ -27,10 +27,10 @@ export function crearNumeros(caja: HTMLElement, leer: () => Encargo[], nombreCat
     caja.innerHTML = `<div class="ctl-num">
       ${anios.length > 1 ? `<label class="ctl-num__anio">Año <select class="select" data-ctl-anio>${anios.map((a) => `<option ${a === anio ? 'selected' : ''}>${a}</option>`).join('')}</select></label>` : `<h2>${anio}</h2>`}
       <dl class="ctl-kpis">${htmlKpis([
-        ...(actual ? [['Cobrado este mes', eur(mes.ingresos), `${mesCorto(mesAntes)}: ${eur(antes.ingresos)}`], ['Beneficio este mes', eur(mes.beneficio), mes.margen == null ? '' : `margen ${pct(mes.margen)}`]] as [string, string, string][] : []),
-        [`Cobrado en ${anio}`, eur(r.ingresos), previo.n ? `${Number(anio) - 1}: ${eur(previo.ingresos)}` : cuantos(r.n, 'venta', 'ventas')],
+        ...(actual ? [['Ingresos este mes', eur(mes.ingresos), `${mesCorto(mesAntes)}: ${eur(antes.ingresos)}`], ['Beneficio este mes', eur(mes.beneficio), mes.margen == null ? '' : `margen ${pct(mes.margen)}`]] as [string, string, string][] : []),
+        [`Ingresos en ${anio}`, eur(r.ingresos), previo.n ? `${Number(anio) - 1}: ${eur(previo.ingresos)}` : cuantos(r.n, 'venta', 'ventas')],
         [`Beneficio en ${anio}`, eur(r.beneficio), previo.n ? `${Number(anio) - 1}: ${eur(previo.beneficio)}` : r.margen == null ? '' : `margen ${pct(r.margen)}`],
-        ['Por cobrar', eur(resumir(p).ingresos), [cuantos(p.length, 'pendiente', 'pendientes'), sin ? `${sin} sin precio` : ''].filter(Boolean).join(', ')],
+        ['Por cobrar', eur(resumir(p).ingresos), [cuantos(p.length, 'encargo', 'encargos'), sin ? `${sin} sin precio` : ''].filter(Boolean).join(', ')],
         ['Media por venta', r.n ? `${eur2(r.ingresos / r.n)} €` : '–', r.n ? `ganas ${eur2(r.beneficio / r.n)} €` : ''],
       ])}</dl>
       ${v.length ? `<figure class="ctl-bloque"><h3>Mes a mes</h3>
@@ -38,7 +38,7 @@ export function crearNumeros(caja: HTMLElement, leer: () => Encargo[], nombreCat
         <div class="ctl-graf" data-ctl-graf></div><div class="ctl-tip" data-ctl-tip hidden></div></figure>
       <div class="ctl-dos">
         <section class="ctl-bloque"><h3>Beneficio por hora de impresión</h3><p class="ctl-nota">Lo que deja cada hora de máquina según la pieza.</p>${barras(tipos.map(([t, x]) => ({ t: nombreCat(t), n: x.n, valor: `${eur2(x.porHora)} €/h`, x: x.porHora! })))}</section>
-        <section class="ctl-bloque"><h3>Dónde vendes</h3><p class="ctl-nota">Lo cobrado en cada sitio.</p>${barras(canales.map(([t, x]) => ({ t, n: x.n, valor: `${eur(x.ingresos)} · ${pct(r.ingresos ? x.ingresos / r.ingresos : 0)}`, x: x.ingresos })))}</section>
+        <section class="ctl-bloque"><h3>Dónde vendes</h3><p class="ctl-nota">Lo ingresado en cada sitio.</p>${barras(canales.map(([t, x]) => ({ t, n: x.n, valor: `${eur(x.ingresos)} · ${pct(r.ingresos ? x.ingresos / r.ingresos : 0)}`, x: x.ingresos })))}</section>
       </div>` : `<p class="ctl-nota">No hay ventas en ${anio}.</p>`}</div>`;
     if (v.length) grafica(meses, actual ? esteMes : `${anio}-12`);
   }
