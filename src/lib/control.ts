@@ -23,6 +23,7 @@ export type Encargo = {
   precio: number | null;
   canal: string;
   pagado?: boolean; // sin el dato (encargos de antes): pagado si está completado
+  pagadoEl?: string | null; // AAAA-MM-DD en que se marcó pagado
   tarifa: Tarifa; // se guarda con el encargo: cambiar los ajustes no toca los anteriores
   pedido: string | null; // id del pedido o encargo de la web del que viene
   creado: number;
@@ -54,7 +55,9 @@ export function resumir(es: Encargo[]): Resumen {
   for (const e of es) { ingresos += e.precio ?? 0; costes += coste(e) ?? 0; ben += beneficio(e) ?? 0; horas += e.horas ?? 0; }
   return { n: es.length, ingresos, costes, beneficio: ben, horas, margen: ingresos ? ben / ingresos : null, porHora: horas ? ben / horas : null };
 }
-export const vendidos = (es: Encargo[]) => es.filter((e) => e.estado === 'vendido');
+/** Lo que cuenta en los números: lo completado (en el día que se completó) y lo pagado aunque siga pendiente (en el día que se pagó). */
+export const vendidos = (es: Encargo[]) =>
+  es.filter((e) => e.estado === 'vendido' || e.pagado === true).map((e) => (e.estado === 'vendido' ? e : { ...e, fecha: e.pagadoEl ?? e.fecha }));
 export const sinCobrar = (es: Encargo[]) => es.filter((e) => e.estado === 'pendiente');
 export const estaPagado = (e: Pick<Encargo, 'pagado' | 'estado'>) => e.pagado ?? e.estado === 'vendido';
 export const sinPagar = (es: Encargo[]) => es.filter((e) => !estaPagado(e));

@@ -252,8 +252,10 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
       [...cuerpo.querySelectorAll<HTMLInputElement>('[data-f="nombre"], [data-l="nombre"]')].find((x) => !x.value.trim())?.focus();
       return;
     }
+    const previo = f.id ? encargos.find((x) => x.id === f.id) : undefined;
+    const pagadoEl = !f.pagado ? null : previo && estaPagado(previo) ? previo.pagadoEl ?? null : hoy();
     const comun = {
-      ...totales(), precio: leerNumero(f.precio), otros: leerNumero(f.otros), canal: f.canal, estado: f.estado, pagado: f.pagado, nota: f.nota.trim() || null,
+      ...totales(), precio: leerNumero(f.precio), otros: leerNumero(f.otros), canal: f.canal, estado: f.estado, pagado: f.pagado, pagadoEl, nota: f.nota.trim() || null,
       entrega: f.entrega || null, fecha: f.fecha || hoy(),
     };
     dlg.close();
@@ -320,8 +322,8 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
     const e = encargos.find((x) => x.id === id);
     if (!e) return;
     const antes = estaPagado(e);
-    guardar(id, { pagado });
-    avisar(`${pagado ? 'Pagado' : 'Sin pagar'}: ${e.nombre}`, () => guardar(id, { pagado: antes }));
+    guardar(id, { pagado, pagadoEl: pagado ? hoy() : null });
+    avisar(`${pagado ? 'Pagado' : 'Sin pagar'}: ${e.nombre}`, () => guardar(id, { pagado: antes, pagadoEl: e.pagadoEl ?? null }));
   }
 
   root.querySelectorAll('[data-ctl-cerrar]').forEach((b) => b.addEventListener('click', () => b.closest('dialog')!.close()));
@@ -370,11 +372,12 @@ export function conectarControl({ root, almacen, cats, mensajeError, alCambiar }
     const pend = es.filter((e) => e.estado === 'pendiente');
     const gs: { titulo: string; nota: string; es: Encargo[] }[] = [];
     if (pend.length) { const r = resumir(sinCobrar(encargos)); gs.push({ titulo: 'Pendientes', nota: `${r.ingresos ? `${eur(r.ingresos)} en total. ` : ''}Primero lo que antes hay que entregar.`, es: pend }); }
-    const porMes = new Map(agrupar(vendidos(encargos), (e) => e.fecha.slice(0, 7)));
+    const cuentan = vendidos(encargos), porMes = new Map(agrupar(cuentan, (e) => e.fecha.slice(0, 7)));
+    const adelantados = (m: string) => cuentan.filter((e) => e.estado === 'pendiente' && e.fecha.startsWith(m)).length;
     for (const e of es) {
       if (e.estado === 'pendiente') continue;
       const m = e.fecha.slice(0, 7), t = mesLargo(m);
-      if (gs.at(-1)?.titulo !== t) { const r = porMes.get(m)!; gs.push({ titulo: t, nota: `${cuantos(r.n, 'venta', 'ventas')} · ${eur(r.ingresos)} · beneficio ${eur(r.beneficio)}`, es: [] }); }
+      if (gs.at(-1)?.titulo !== t) { const r = porMes.get(m)!; const k = adelantados(m); gs.push({ titulo: t, nota: `${cuantos(r.n, 'venta', 'ventas')} · ${eur(r.ingresos)} · beneficio ${eur(r.beneficio)}${k ? ` · incluye ${cuantos(k, 'pagado que sigue pendiente', 'pagados que siguen pendientes')}` : ''}`, es: [] }); }
       gs.at(-1)!.es.push(e);
     }
     const quedan = todos.length - es.length;
