@@ -199,6 +199,10 @@ const cats = categorias.filter((c) => c.slug !== 'encargos').map((c) => ({ slug:
             <div class="field"><label for="p-tags">Etiquetas</label><input class="input" id="p-tags" name="etiquetas" placeholder="futbol, regalo" /></div>
             <div class="field"><label for="p-comp">Composición (solo Funkos)</label><input class="input" id="p-comp" name="composicion" placeholder="Caja + 1 normal + 2 pequeños" /></div>
           </div>
+          <div class="g2">
+            <div class="field"><label for="p-vinted">Anuncio en Vinted</label><input class="input" id="p-vinted" name="vinted" type="url" inputmode="url" placeholder="https://www.vinted.es/items/…" /></div>
+            <div class="field"><label for="p-wallapop">Anuncio en Wallapop</label><input class="input" id="p-wallapop" name="wallapop" type="url" inputmode="url" placeholder="https://es.wallapop.com/item/…" /></div>
+          </div>
           <div class="field"><label for="p-pnotas">Notas de personalización</label><input class="input" id="p-pnotas" name="persNotas" placeholder="Qué tiene que mandar el cliente" /></div>
           <div class="checks">
             <label class="check"><input type="checkbox" name="persDisponible" /> Personalizable</label>

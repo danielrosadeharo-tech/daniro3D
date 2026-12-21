@@ -325,6 +325,16 @@ function conectarEditor() {
     const variantes = s('variantes').split('\n').map((l) => l.split('=').map((x) => x.trim())).filter(([n]) => n)
       .map(([nombre, pr]) => ({ nombre, precio: !pr || /consult/i.test(pr) ? null : Number(pr.replace(',', '.')) }));
     const precio = tipo === 'consultar' ? { tipo } : { tipo, importe, ...(s('precioUnidad') ? { unidad: s('precioUnidad') } : {}) };
+    const enlaceDe = (k: string, dominio: string, nombre: string) => {
+      const u = s(k);
+      if (!u) return { ok: true, v: null };
+      try { const h = new URL(u); if (h.protocol === 'https:' && h.hostname.includes(dominio)) return { ok: true, v: u }; } catch {}
+      err.textContent = `El enlace de ${nombre} tiene que ser un anuncio de ${nombre} (https://…).`;
+      return { ok: false, v: null };
+    };
+    const vinted = enlaceDe('vinted', 'vinted.', 'Vinted');
+    const wallapop = enlaceDe('wallapop', 'wallapop.com', 'Wallapop');
+    if (!vinted.ok || !wallapop.ok) return;
     const datos: Prod = {
       ...(editando ?? {}),
       slug, nombre: s('nombre'), categoria: s('categoria'),
@@ -334,6 +344,7 @@ function conectarEditor() {
       personalizacion: { disponible: fd.get('persDisponible') === 'on', notas: s('persNotas') || null },
       destacado: fd.get('destacado') === 'on', colorAElegir: fd.get('colorAElegir') === 'on', ejemplo: fd.get('ejemplo') === 'on',
       composicion: s('composicion') || null,
+      vinted: vinted.v, wallapop: wallapop.v,
       fechaAlta: s('fechaAlta') || new Date().toISOString().slice(0, 10),
       galeria: fotos.map(({ preview, ...g }) => g),
       actualizado: serverTimestamp(),
@@ -471,6 +482,7 @@ function abrirEditor(p: Prod | null) {
     set('etiquetas', (p.etiquetas ?? []).join(', ')); set('composicion', p.composicion);
     set('persNotas', p.personalizacion?.notas); set('persDisponible', p.personalizacion?.disponible);
     set('destacado', p.destacado); set('colorAElegir', p.colorAElegir); set('ejemplo', p.ejemplo);
+    set('vinted', p.vinted); set('wallapop', p.wallapop);
   } else {
     set('fechaAlta', new Date().toISOString().slice(0, 10)); set('materiales', 'PLA');
     // El slug se propone a partir del nombre

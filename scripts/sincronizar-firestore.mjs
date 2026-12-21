@@ -51,6 +51,11 @@ async function coleccion(nombre) {
 }
 
 const arr = (x) => (Array.isArray(x) ? x : []);
+/** Solo enlaces https a la web de la tienda que toca. */
+function anuncio(u, dominio) {
+  if (typeof u !== 'string') return false;
+  try { const h = new URL(u.trim()); return h.protocol === 'https:' && h.hostname.includes(dominio); } catch { return false; }
+}
 function normalizar(p) {
   return {
     slug: p.slug || p.id,
@@ -74,6 +79,8 @@ function normalizar(p) {
     ...(p.colorAElegir ? { colorAElegir: true } : {}),
     ...(p.ejemplo ? { ejemplo: true } : {}),
     ...(p.enlace ? { enlace: p.enlace } : {}),
+    ...(anuncio(p.vinted, 'vinted.') ? { vinted: p.vinted.trim() } : {}),
+    ...(anuncio(p.wallapop, 'wallapop.com') ? { wallapop: p.wallapop.trim() } : {}),
   };
 }
 

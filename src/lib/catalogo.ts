@@ -38,6 +38,9 @@ export interface Producto {
   /** Página propia en lugar de la ficha estándar (p. ej. el Funko personalizado → /funkos). */
   enlace?: string;
   configurador?: 'funko';
+  /** Anuncio de esta pieza en Vinted y en Wallapop (lo enlazan la ficha y la página de redes). */
+  vinted?: string;
+  wallapop?: string;
 }
 
 export interface Categoria {
