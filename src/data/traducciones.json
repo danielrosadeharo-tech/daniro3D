@@ -1509,6 +1509,153 @@
           "Carte blanche avec code QR (masqué) et dessin d’un téléphone portable se rapprochant du NFC"
         ]
       }
+    },
+    "bola-navidad-familia": {
+      "huella": "nmv5h8",
+      "en": {
+        "nombre": "Christmas bauble with a family photo",
+        "descripcionCorta": "Light-up bauble with a photo of the whole family and “Feliz Navidad”.",
+        "descripcionLarga": "Christmas bauble with an embossed photo of a family of seven and “Feliz Navidad” underneath, with cut-out stars, snowflakes and dots around it. With the light on, the photo appears in full detail. We have covered the faces in this picture.",
+        "alts": [
+          "Light-up Christmas bauble with a family photo (faces covered)"
+        ]
+      },
+      "fr": {
+        "nombre": "Boule de Noël avec la photo d'une famille",
+        "descripcionCorta": "Boule lumineuse avec la photo de toute la famille et « Feliz Navidad ».",
+        "descripcionLarga": "Boule de Noël avec la photo d'une famille de sept personnes en relief et « Feliz Navidad » en dessous, entourée d'étoiles, de flocons et de pois ajourés. Lumière allumée, la photo apparaît dans tous ses détails. Sur cette image, nous avons masqué les visages.",
+        "alts": [
+          "Boule de Noël lumineuse avec la photo d'une famille (visages masqués)"
+        ]
+      }
+    },
+    "bola-navidad-recuerdo": {
+      "huella": "b1zv92",
+      "en": {
+        "nombre": "Memorial Christmas bauble with a dedication",
+        "descripcionCorta": "Light-up bauble with a photo of a loved one and a dedication.",
+        "descripcionLarga": "Christmas bauble with an embossed photo of a loved one and, underneath, a dedication in Spanish: “The brightest light on our tree”. Around it are cut-out stars, snowflakes and dots. With the light on, the photo appears in full detail.",
+        "alts": [
+          "Light-up Christmas bauble with a photo of a man and a dedication"
+        ]
+      },
+      "fr": {
+        "nombre": "Boule de Noël souvenir avec dédicace",
+        "descripcionCorta": "Boule lumineuse avec la photo d'un être cher et une dédicace.",
+        "descripcionLarga": "Boule de Noël avec la photo d'un être cher en relief et, en dessous, une dédicace en espagnol : « La lumière qui brille le plus sur notre sapin ». Tout autour, des étoiles, des flocons et des pois ajourés. Lumière allumée, la photo apparaît dans tous ses détails.",
+        "alts": [
+          "Boule de Noël lumineuse avec la photo d'un homme et une dédicace"
+        ]
+      }
+    },
+    "cajonera-aviario-32-cajones": {
+      "huella": "vcbijx",
+      "en": {
+        "nombre": "32-drawer unit for an aviary",
+        "descripcionCorta": "32 numbered drawers, a sign with two canaries and a matching stick holder.",
+        "descripcionLarga": "An order for an aviary with 32 pairs: a blue unit with 32 numbered drawers, one per pair, in two modules of 16. On top is a raised sign with the aviary's name, the breeder number, a crown and two canaries. Beside it, a black stick holder with the same design.",
+        "alts": [
+          "Blue 32-drawer aviary unit with its stick holder (name covered)",
+          "Sign on the unit with two canaries and a crown (name covered)",
+          "Drawer number 27, open",
+          "Black stick holder matching the unit (name covered)",
+          "Top module with drawers 1 to 16 (name covered)",
+          "The whole unit seen from the front (name covered)"
+        ]
+      },
+      "fr": {
+        "nombre": "Meuble à 32 tiroirs pour volière",
+        "descripcionCorta": "32 tiroirs numérotés, une enseigne avec deux canaris et un porte-bâtonnets assorti.",
+        "descripcionLarga": "Commande pour une volière de 32 couples : meuble bleu à 32 tiroirs numérotés, un par couple, en deux modules de 16. En haut, une enseigne en relief avec le nom de la volière, le numéro d'éleveur, une couronne et deux canaris. À côté, un porte-bâtonnets noir au même motif.",
+        "alts": [
+          "Meuble bleu à 32 tiroirs pour volière avec son porte-bâtonnets (nom masqué)",
+          "Enseigne du meuble avec deux canaris et une couronne (nom masqué)",
+          "Tiroir numéro 27 ouvert",
+          "Porte-bâtonnets noir assorti au meuble (nom masqué)",
+          "Module du haut avec les tiroirs 1 à 16 (nom masqué)",
+          "Le meuble complet vu de face (nom masqué)"
+        ]
+      }
+    },
+    "funko-hipica-10": {
+      "huella": "19lfhjl",
+      "en": {
+        "nombre": "Funko Horse Riding #10",
+        "descripcionCorta": "Box + 1 regular + 1 small (horse). Funko of a rider with her white horse.",
+        "descripcionLarga": "Custom Funko example: a rider with a brown vest and boots, next to her white horse with a black bridle. Custom green box with the number 10, the silhouette of a horse and the text “Edición especial 2027”. Contents: box + 1 regular + 1 small (horse). We can make one just like it with your photos and your text on the box.",
+        "alts": [
+          "Funko Horse Riding #10 with her white horse in the box (name covered)"
+        ]
+      },
+      "fr": {
+        "nombre": "Funko Équitation #10",
+        "descripcionCorta": "Boîte + 1 normale + 1 petite (cheval). Funko d'une cavalière avec son cheval blanc.",
+        "descripcionLarga": "Exemple de Funko personnalisé : une cavalière avec gilet et bottes marron, à côté de son cheval blanc à la bride noire. Boîte verte sur mesure avec le numéro 10, la silhouette d'un cheval et le texte « Edición especial 2027 ». Composition : boîte + 1 normale + 1 petite (cheval). Nous le faisons pareil avec vos photos et votre texte sur la boîte.",
+        "alts": [
+          "Funko Équitation #10 avec son cheval blanc dans la boîte (nom masqué)"
+        ]
+      }
+    },
+    "funko-pianista-51": {
+      "huella": "222c6s",
+      "en": {
+        "nombre": "Funko Pianist #51",
+        "descripcionCorta": "Box + 1 regular + 1 small (piano). Funko of a pianist with her grand piano.",
+        "descripcionLarga": "Custom Funko example: a pianist with a grey hat, jeans and a crossbody bag, next to her black grand piano. Custom blue box with the number 51, a treble clef and the text “Premio Pianista 2027”. Contents: box + 1 regular + 1 small (piano). We can make one just like it with your photos and your text on the box.",
+        "alts": [
+          "Funko Pianist #51 with her grand piano in the box (name covered)"
+        ]
+      },
+      "fr": {
+        "nombre": "Funko Pianiste #51",
+        "descripcionCorta": "Boîte + 1 normale + 1 petite (piano). Funko d'une pianiste avec son piano à queue.",
+        "descripcionLarga": "Exemple de Funko personnalisé : une pianiste avec chapeau gris, jean et sac en bandoulière, à côté de son piano à queue noir. Boîte bleue sur mesure avec le numéro 51, une clé de sol et le texte « Premio Pianista 2027 ». Composition : boîte + 1 normale + 1 petite (piano). Nous le faisons pareil avec vos photos et votre texte sur la boîte.",
+        "alts": [
+          "Funko Pianiste #51 avec son piano à queue dans la boîte (nom masqué)"
+        ]
+      }
+    },
+    "lego-roblox-cartel-nfc": {
+      "huella": "hh60lb",
+      "en": {
+        "nombre": "Roblox character with NFC sign",
+        "descripcionCorta": "Block figure of a Roblox character with its NFC sign.",
+        "descripcionLarga": "An order for a Roblox player: their character as a block figure, with a black and red cap, purple-lensed glasses, a black zip-up jacket and grey trousers. It comes with an NFC sign with their username: hold your phone close and their link opens.",
+        "alts": [
+          "Block figure of a Roblox character next to its NFC sign (name covered)"
+        ]
+      },
+      "fr": {
+        "nombre": "Personnage Roblox avec plaque NFC",
+        "descripcionCorta": "Figurine en blocs d'un personnage Roblox avec sa plaque NFC.",
+        "descripcionLarga": "Commande pour un joueur de Roblox : son personnage en figurine de blocs, avec casquette noire et rouge, lunettes à verres violets, veste noire à fermeture éclair et pantalon gris. Elle est accompagnée d'une plaque NFC à son nom d'utilisateur : approchez votre téléphone et son lien s'ouvre.",
+        "alts": [
+          "Figurine en blocs d'un personnage Roblox à côté de sa plaque NFC (nom masqué)"
+        ]
+      }
+    },
+    "poke-ball-expositor-carta": {
+      "huella": "1m3op1g",
+      "en": {
+        "nombre": "Poké Ball with card display stand",
+        "descripcionCorta": "Mewtwo or Riolu Poké Ball on a stand with a slot for your card.",
+        "descripcionLarga": "A Poké Ball shaped like a Pokémon, on a black stand with a slot at the front for your card. The Mewtwo one is white and purple, with horns and a tail; the Riolu one is blue and black, with its ears. The slot fits a card in a sleeve or in a rigid protector.",
+        "alts": [
+          "Mewtwo and Riolu Poké Balls on their stands, each with its card",
+          "Mewtwo Poké Ball on its stand with a card",
+          "Riolu Poké Ball on its stand with a card"
+        ]
+      },
+      "fr": {
+        "nombre": "Poké Ball avec présentoir pour carte",
+        "descripcionCorta": "Poké Ball Mewtwo ou Riolu sur un socle avec une fente pour votre carte.",
+        "descripcionLarga": "Une Poké Ball en forme de Pokémon, sur un socle noir avec une fente à l'avant pour votre carte. Celle de Mewtwo est blanche et violette, avec cornes et queue ; celle de Riolu est bleue et noire, avec ses oreilles. La fente accueille une carte sous pochette ou en protection rigide.",
+        "alts": [
+          "Poké Balls Mewtwo et Riolu sur leur présentoir, chacune avec sa carte",
+          "Poké Ball Mewtwo sur son présentoir avec une carte",
+          "Poké Ball Riolu sur son présentoir avec une carte"
+        ]
+      }
     }
   },
   "categorias": {
@@ -1857,6 +2004,18 @@
     "Beige": {
       "en": "Beige",
       "fr": "Beige"
+    },
+    "Caja + 1 normal + 1 pequeño (caballo)": {
+      "en": "Box + 1 regular + 1 small (horse)",
+      "fr": "Boîte + 1 normale + 1 petite (cheval)"
+    },
+    "Caja + 1 normal + 1 pequeño (piano)": {
+      "en": "Box + 1 regular + 1 small (piano)",
+      "fr": "Boîte + 1 normale + 1 petite (piano)"
+    },
+    "Dinos si la quieres de Mewtwo o de Riolu.": {
+      "en": "Tell us whether you want Mewtwo or Riolu.",
+      "fr": "Dites-nous si vous la voulez en Mewtwo ou en Riolu."
     }
   }
 }
