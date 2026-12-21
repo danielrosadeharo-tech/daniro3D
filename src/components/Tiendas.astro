@@ -1,0 +1,21 @@
+---
+// Botones «También a la venta en Vinted / Wallapop» con el anuncio de la pieza (se rellena en el panel).
+import { catalogoEn, type Producto } from '../lib/catalogo';
+import { idiomaDe } from '../i18n';
+
+const { p } = Astro.props as { p: Pick<Producto, 'vinted' | 'wallapop'> };
+const t = catalogoEn(idiomaDe(Astro.url)).t;
+---
+{(p.vinted || p.wallapop) && (
+  <div class="tiendas">
+    <p>{t('También a la venta en', 'Also for sale on', 'Aussi en vente sur')}</p>
+    {p.vinted && <a class="btn btn--secondary tienda" href={p.vinted} target="_blank" rel="noopener">Vinted</a>}
+    {p.wallapop && <a class="btn btn--secondary tienda" href={p.wallapop} target="_blank" rel="noopener">Wallapop</a>}
+  </div>
+)}
+
+<style>
+  .tiendas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .tiendas p { font-size: var(--t-small); color: var(--muted); margin-right: auto; }
+  .tienda { min-height: 44px; padding-inline: var(--s-4); font-size: 0.9375rem; }
+</style>

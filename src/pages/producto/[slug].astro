@@ -7,6 +7,7 @@ import EncargosHechos from '../../components/EncargosHechos.astro';
 import Migas from '../../components/Migas.astro';
 import Icon from '../../components/Icon.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import Tiendas from '../../components/Tiendas.astro';
 import { fotosDe, foto, enlaceWhatsApp, sitio, catalogoEn, urlProducto as urlProductoEs, type Producto } from '../../lib/catalogo';
 import { colorHex } from '../../lib/colores';
 import { migasLd, productoLd, descripcionMeta } from '../../lib/seo';
@@ -170,13 +171,7 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
         ) : (
           <a class="btn btn--secondary btn--block" href={enlaceWhatsApp(msgWa)} target="_blank" rel="noopener"><WhatsAppIcon />{t('Preguntar por WhatsApp', 'Ask on WhatsApp', 'Demander sur WhatsApp')}</a>
         )}
-        {(p.vinted || p.wallapop) && (
-          <div class="tiendas">
-            <p>{t('También a la venta en', 'Also for sale on', 'Aussi en vente sur')}</p>
-            {p.vinted && <a class="btn btn--secondary tienda" href={p.vinted} target="_blank" rel="noopener">Vinted</a>}
-            {p.wallapop && <a class="btn btn--secondary tienda" href={p.wallapop} target="_blank" rel="noopener">Wallapop</a>}
-          </div>
-        )}
+        <Tiendas p={p} />
         <p class="nota">{t('Se hace bajo pedido. Sin pago en la web: te confirmamos precio final, envío y plazo antes de empezar.', "Made to order. No payment on the website: we confirm the final price, shipping and lead time before we start.", "Fabriqué sur commande. Aucun paiement sur le site : nous vous confirmons le prix final, la livraison et le délai avant de commencer.")}</p>
       </form>
 
@@ -254,9 +249,6 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
   .comprar .qty button { height: 46px; }
   .comprar__main { flex: 1; min-width: 0; padding-inline: var(--s-4); }
   .nota { font-size: var(--t-small); color: var(--muted); }
-  .tiendas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
-  .tiendas p { font-size: var(--t-small); color: var(--muted); margin-right: auto; }
-  .tienda { min-height: 44px; padding-inline: var(--s-4); font-size: 0.9375rem; }
 
   .ficha__desc { display: grid; gap: var(--s-4); }
   .ficha__desc h2 { font-size: 1.5rem; }

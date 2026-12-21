@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import Tiendas from '../components/Tiendas.astro';
 import CarruselFunkos from '../components/CarruselFunkos.astro';
 import { foto, fotosDe, enlaceWhatsApp, catalogoEn, todos as todosEs } from '../lib/catalogo';
 import { FUNKO, precioFunko, resumenFunko, leerComposicion, svgCaja, svgFigura } from '../lib/funko';
@@ -106,6 +107,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
           <button class="btn comprar__main" type="submit"><Icon name="cesta" />{t('Añadir a la cesta', 'Add to basket', 'Ajouter au panier')}</button>
         </div>
         <a class="btn btn--secondary btn--block" href={enlaceWhatsApp(t('¡Hola! Quiero un Funko personalizado.', 'Hi! I would like a custom Funko.', 'Bonjour ! Je voudrais un Funko personnalisé.'))} target="_blank" rel="noopener" data-wa><WhatsAppIcon />{t('Pedirlo por WhatsApp', 'Order on WhatsApp', 'Commander sur WhatsApp')}</a>
+        <Tiendas p={p} />
         <p class="nota">{t('Se hace bajo pedido y tarda como mínimo 2 semanas. Sin pago en la web: te confirmamos los detalles y la fecha antes de imprimir.', 'Made to order and takes at least 2 weeks. No payment on the website: we confirm the details and the date before printing.', "Fabriqué sur commande, comptez 2 semaines minimum. Aucun paiement sur le site : nous vous confirmons les détails et la date avant l'impression.")}</p>
       </form>
 
