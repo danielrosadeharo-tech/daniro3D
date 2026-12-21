@@ -10,17 +10,17 @@
     "descripcionCorta": "Mono rojo y casco amarillo, verde y azul.",
     "descripcionLarga": "Figura de bloques de Ayrton Senna con el mono rojo de McLaren Honda y su casco amarillo, verde y azul. Visera móvil.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 35
+      "importe": 35,
+      "tipo": "fijo"
     },
     "variantes": [
       {
-        "nombre": "30 cm",
-        "precio": 35
+        "precio": 35,
+        "nombre": "30 cm"
       },
       {
-        "nombre": "15 cm",
-        "precio": 25
+        "precio": 25,
+        "nombre": "15 cm"
       }
     ],
     "galeria": [
@@ -63,7 +63,9 @@
       "notas": null
     },
     "destacado": true,
-    "fechaAlta": "2025-04-15"
+    "fechaAlta": "2025-04-15",
+    "vinted": "https://www.vinted.es/items/11053220608-figura-ladrillos-ayrton-senna-mclaren-honda-30-cm",
+    "wallapop": "https://es.wallapop.com/item/figura-ladrillos-ayrton-senna-mclaren-honda-30-cm-1330871037"
   },
   {
     "slug": "balonmano-42",
@@ -127,8 +129,8 @@
     "descripcionCorta": "Caja + 2 normales. Edición especial de boda.",
     "descripcionLarga": "Ejemplo de Funko personalizado: edición especial de boda. Composición: caja + 2 normales. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 85
+      "importe": 85,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -172,9 +174,9 @@
     "descripcionCorta": "Bola iluminada con la foto de un conejo, un árbol de Navidad y copos de nieve.",
     "descripcionLarga": "Bola de Navidad con la foto de un conejo en relieve y su nombre debajo. Por los otros lados lleva un árbol con «Feliz Navidad» y un copo de nieve. Con la luz encendida se ven todos los detalles; apagada queda blanca.",
     "precio": {
-      "unidad": "ud.",
+      "importe": 5,
       "tipo": "fijo",
-      "importe": 5
+      "unidad": "ud."
     },
     "variantes": [],
     "galeria": [
@@ -261,9 +263,9 @@
     "descripcionCorta": "Bola iluminada con la foto de una pareja y sus nombres debajo.",
     "descripcionLarga": "Bola de Navidad con la foto de una pareja en relieve y sus nombres debajo, rodeada de lunares calados. Con la luz encendida la foto aparece con todos sus detalles; apagada queda blanca.",
     "precio": {
+      "tipo": "fijo",
       "importe": 5,
-      "unidad": "ud.",
-      "tipo": "fijo"
+      "unidad": "ud."
     },
     "variantes": [],
     "galeria": [
@@ -301,8 +303,8 @@
     "descripcionCorta": "Tu foto en relieve que se ilumina por dentro. 5 € la unidad.",
     "descripcionLarga": "Bola de Navidad impresa en 3D con la foto que nos mandes en relieve: apagada se ve blanca, con el relieve de la foto, y al encender la luz de dentro la imagen aparece con todos sus detalles. Alrededor lleva estrellas, lunares y copos de nieve, en el otro lado un árbol con «Feliz Navidad», y debajo de la foto puede ir un nombre. Tiene anilla para colgarla del árbol. Un regalo para estas fiestas con tu mascota, tu familia o quien tú quieras.",
     "precio": {
-      "importe": 5,
       "tipo": "fijo",
+      "importe": 5,
       "unidad": "ud."
     },
     "variantes": [],
@@ -325,7 +327,8 @@
       "notas": "Mándanos la foto (de frente y con buena luz) y el nombre o texto que quieres debajo."
     },
     "destacado": false,
-    "fechaAlta": "2026-11-23"
+    "fechaAlta": "2026-11-23",
+    "wallapop": "https://es.wallapop.com/item/bola-de-navidad-personalizada-con-luz-1327602850"
   },
   {
     "slug": "bola-navidad-recuerdo",
@@ -375,8 +378,8 @@
     "descripcionCorta": "Dispensador de sobres de azúcar o sacarina con el logo de tu negocio.",
     "descripcionLarga": "Caja dispensadora de sobres de azúcar o sacarina para bares, cafeterías y restaurantes. Por delante lleva el logo de tu negocio y una placa con el contenido (azúcar, sacarina…), y a los lados unas rejillas decorativas. Los sobres se cargan por arriba y bajan hasta la bandeja de abajo, de donde se cogen. La hacemos con tu logo y los colores de tu local.",
     "precio": {
-      "importe": 15,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 15
     },
     "variantes": [],
     "galeria": [
@@ -564,7 +567,8 @@
       "notas": "Escribe el nombre de tu aviario tal como quieres que salga."
     },
     "destacado": false,
-    "fechaAlta": "2026-11-19"
+    "fechaAlta": "2026-11-19",
+    "wallapop": "https://es.wallapop.com/item/cajonera-para-huevos-aviario-personalizado-1326297624"
   },
   {
     "slug": "casco-ayrton-senna-mclaren",
@@ -577,8 +581,8 @@
     "descripcionCorta": "Casco de 10 cm de Ayrton Senna, amarillo con las franjas verde y azul.",
     "descripcionLarga": "Réplica de 10 cm del casco de Ayrton Senna en McLaren Honda. Amarillo con sus franjas verde y azul, Marlboro delante, Nacional en los lados y detrás, y la visera negra con Honda.",
     "precio": {
-      "importe": 10,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 10
     },
     "variantes": [],
     "galeria": [
@@ -673,8 +677,8 @@
     "descripcionCorta": "Casco de 10 cm de Fernando Alonso con el diseño especial de Japón.",
     "descripcionLarga": "Réplica de 10 cm del casco especial de Fernando Alonso para Japón con Aston Martin. Blanco con pagodas, un torii y un samurái en negro, el sol rojo con el 14 a cada lado, Aramco, Cognizant y Citi. La visera lleva Aston Martin y Peroni 0.0, y por detrás su nombre y Bell.",
     "precio": {
-      "importe": 10,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 10
     },
     "variantes": [],
     "galeria": [
@@ -714,7 +718,8 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-23"
+    "fechaAlta": "2026-11-23",
+    "wallapop": "https://es.wallapop.com/item/casco-miniatura-fernando-alonso-gp-japon-2023-1323786777"
   },
   {
     "slug": "casco-marc-marquez-ducati",
@@ -727,8 +732,8 @@
     "descripcionCorta": "Casco de 10 cm de Marc Márquez, rojo con la araña naranja y su 93.",
     "descripcionLarga": "Réplica de 10 cm del casco de Marc Márquez en el Ducati de MotoGP. Rojo con la araña naranja en la parte de arriba, Ducati y Lenovo delante, Shoei, Estrella Galicia a los lados y, por detrás, su nombre y el 93.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 10
+      "importe": 10,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -777,8 +782,8 @@
     "descripcionCorta": "Casco de 10 cm de Max Verstappen, blanco con el león rojo y la visera Oracle.",
     "descripcionLarga": "Réplica de 10 cm del casco de Max Verstappen en Red Bull Racing. Blanco con el león rojo en la parte de arriba, el logo de Red Bull delante y a los lados, Heineken 0.0, Ford Racing y su nombre en el lateral. La visera negra lleva Oracle y Mobil 1, y por detrás tiene cuatro estrellas y verstappen.com.",
     "precio": {
-      "importe": 10,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 10
     },
     "variantes": [],
     "galeria": [
@@ -831,8 +836,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño (batería). Funko con su batería.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con su batería. Composición: caja + 1 normal + 1 pequeño (batería). Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 75,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 75
     },
     "variantes": [],
     "galeria": [
@@ -921,8 +926,8 @@
         "nombre": "20 cm"
       },
       {
-        "nombre": "25 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -994,7 +999,9 @@
       "notas": null
     },
     "destacado": true,
-    "fechaAlta": "2025-06-05"
+    "fechaAlta": "2025-06-05",
+    "vinted": "https://www.vinted.es/items/10668877386",
+    "wallapop": "https://es.wallapop.com/item/replica-copa-champions-league-25cm-1320321938"
   },
   {
     "slug": "copa-conference-league",
@@ -1012,12 +1019,12 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
-        "precio": 20,
-        "nombre": "25 cm"
+        "nombre": "25 cm",
+        "precio": 20
       }
     ],
     "galeria": [
@@ -1047,7 +1054,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-13"
+    "fechaAlta": "2026-11-13",
+    "vinted": "https://www.vinted.es/items/11053173028",
+    "wallapop": "https://es.wallapop.com/item/replica-trofeo-uefa-europa-conference-league-25cm-1324134921"
   },
   {
     "slug": "copa-eurocopa",
@@ -1060,13 +1069,13 @@
     "descripcionCorta": "Réplica del trofeo de la Eurocopa, en plata. En 20 o 25 cm.",
     "descripcionLarga": "Réplica del trofeo de la Eurocopa, en plata, con las asas trenzadas, el plato de arriba y el escudo de la UEFA y la inscripción en relieve. Para recordar un título de la selección o como trofeo de un campeonato entre amigos. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 15
+      "importe": 15,
+      "tipo": "desde"
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
         "precio": 20,
@@ -1096,7 +1105,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-07-15"
+    "fechaAlta": "2025-07-15",
+    "vinted": "https://www.vinted.es/items/11053183159",
+    "wallapop": "https://es.wallapop.com/item/replica-copa-eurocopa-25cm-1320321627"
   },
   {
     "slug": "copa-europa-league",
@@ -1118,8 +1129,8 @@
         "nombre": "20 cm"
       },
       {
-        "precio": 21,
-        "nombre": "25 cm"
+        "nombre": "25 cm",
+        "precio": 21
       }
     ],
     "galeria": [
@@ -1146,7 +1157,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-05-30"
+    "fechaAlta": "2025-05-30",
+    "vinted": "https://www.vinted.es/items/10655743530",
+    "wallapop": "https://es.wallapop.com/item/replica-trofeo-uefa-europa-league-20-cm-1319650133"
   },
   {
     "slug": "copa-intercontinental",
@@ -1159,8 +1172,8 @@
     "descripcionCorta": "Réplica de la Copa Intercontinental, en dorado. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Copa Intercontinental, en dorado. El balón con el mapa del mundo en relieve descansa sobre varillas que bajan curvándose hasta una base cónica con la inscripción FIFA Club World Cup. Para la colección de un aficionado o como trofeo de un torneo entre amigos. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "importe": 15,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 15
     },
     "variantes": [
       {
@@ -1195,7 +1208,8 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-26"
+    "fechaAlta": "2026-11-26",
+    "vinted": "https://www.vinted.es/items/11094659541-replica-copa-intercontinental-20-cm"
   },
   {
     "slug": "copa-intertoto",
@@ -1208,8 +1222,8 @@
     "descripcionCorta": "Réplica de la Copa Intertoto de la UEFA en plata con el balón dorado. En 20 o 25 cm.",
     "descripcionLarga": "Réplica del trofeo de la Copa Intertoto de la UEFA. Cuerpo en plata con el texto «UEFA Intertoto Cup» y el escudo de la UEFA en color, rematado con un balón dorado con los números en relieve. En 20 cm (20 €) o 25 cm (25 €).",
     "precio": {
-      "importe": 20,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 20
     },
     "variantes": [
       {
@@ -1217,8 +1231,8 @@
         "nombre": "20 cm"
       },
       {
-        "precio": 25,
-        "nombre": "25 cm"
+        "nombre": "25 cm",
+        "precio": 25
       }
     ],
     "galeria": [
@@ -1249,7 +1263,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-30"
+    "fechaAlta": "2026-11-30",
+    "vinted": "https://www.vinted.es/items/11053190229",
+    "wallapop": "https://es.wallapop.com/item/replica-copa-intertoto-20-cm-1330868671"
   },
   {
     "slug": "copa-mundial",
@@ -1267,8 +1283,8 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "20 cm"
       },
       {
         "nombre": "25 cm",
@@ -1303,7 +1319,8 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-12-01"
+    "fechaAlta": "2026-12-01",
+    "vinted": "https://www.vinted.es/items/11053193865"
   },
   {
     "slug": "copa-nations-league",
@@ -1321,12 +1338,12 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
-        "nombre": "25 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -1352,7 +1369,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-06-25"
+    "fechaAlta": "2025-06-25",
+    "vinted": "https://www.vinted.es/items/11053198536",
+    "wallapop": "https://es.wallapop.com/item/replica-copa-uefa-nations-league-25cm-1320322191"
   },
   {
     "slug": "copa-personalizada",
@@ -1371,8 +1390,8 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 25
+        "precio": 25,
+        "nombre": "20 cm"
       },
       {
         "nombre": "30 cm",
@@ -1398,7 +1417,9 @@
       "notas": "Cuéntanos el nombre del torneo, el texto de la placa, los colores y si lleva escudo o logo."
     },
     "destacado": false,
-    "fechaAlta": "2026-11-20"
+    "fechaAlta": "2026-11-20",
+    "vinted": "https://www.vinted.es/items/11053212440",
+    "wallapop": "https://es.wallapop.com/item/copa-personalizada-impresa-en-3d-20-cm-1330870320"
   },
   {
     "slug": "coupe-de-france",
@@ -1416,8 +1437,8 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
         "precio": 20,
@@ -1447,7 +1468,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-27"
+    "fechaAlta": "2026-11-27",
+    "vinted": "https://www.vinted.es/items/11053201911",
+    "wallapop": "https://es.wallapop.com/item/replica-coupe-de-france-20-cm-1330869517"
   },
   {
     "slug": "coupe-de-la-ligue",
@@ -1460,8 +1483,8 @@
     "descripcionCorta": "Réplica de la Coupe de la Ligue, dorada. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Coupe de la Ligue francesa. Toda dorada, con la copa de anillos escalonados sobre una media esfera y «Coupe de la Ligue» en relieve en la base. Para la estantería de un aficionado o para premiar al ganador de un torneo entre amigos. En 20 cm (16 €) o 25 cm (21 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 16
+      "importe": 16,
+      "tipo": "desde"
     },
     "variantes": [
       {
@@ -1496,7 +1519,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-12-01"
+    "fechaAlta": "2026-12-01",
+    "vinted": "https://www.vinted.es/items/11053205302",
+    "wallapop": "https://es.wallapop.com/item/replica-coupe-de-la-ligue-20-cm-1330869171"
   },
   {
     "slug": "coupe-des-coupes",
@@ -1509,8 +1534,8 @@
     "descripcionCorta": "Réplica de la Coupe des Coupes (Recopa de Europa), en plata con peana marrón. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Coupe des Coupes, el trofeo de la antigua Recopa de Europa. La copa es de plata, con la boca acanalada y dos asas curvas, y va sobre una peana marrón con la placa negra del nombre. Para la colección de un aficionado o como trofeo de un torneo entre amigos. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "importe": 15,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 15
     },
     "variantes": [
       {
@@ -1518,8 +1543,8 @@
         "precio": 15
       },
       {
-        "nombre": "25 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -1547,7 +1572,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-26"
+    "fechaAlta": "2026-11-26",
+    "vinted": "https://www.vinted.es/items/11053208708",
+    "wallapop": "https://es.wallapop.com/item/replica-coupe-des-coupes-recopa-20-cm-1330869962"
   },
   {
     "slug": "edicion-especial-14",
@@ -1560,8 +1587,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko con su gatito.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con su gatito. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 75
+      "importe": 75,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -1697,8 +1724,8 @@
     },
     "variantes": [
       {
-        "nombre": "30 cm",
-        "precio": 40
+        "precio": 40,
+        "nombre": "30 cm"
       }
     ],
     "galeria": [
@@ -1748,7 +1775,9 @@
       "notas": null
     },
     "destacado": true,
-    "fechaAlta": "2025-06-10"
+    "fechaAlta": "2025-06-10",
+    "vinted": "https://www.vinted.es/items/9947097172",
+    "wallapop": "https://es.wallapop.com/item/figura-ladrillos-aston-martin-f1-alonso-1300010138"
   },
   {
     "slug": "fernando-alonso-aston-martin-casco-japon",
@@ -1762,8 +1791,8 @@
     "descripcionCorta": "Edición especial con casco blanco de temática japonesa.",
     "descripcionLarga": "La figura de Aston Martin con el casco blanco especial de temática japonesa. Visera móvil y decoración del casco en todo su contorno. Solo se hace en 30 cm.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 40
+      "importe": 40,
+      "tipo": "fijo"
     },
     "variantes": [
       {
@@ -1807,7 +1836,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-09-20"
+    "fechaAlta": "2025-09-20",
+    "vinted": "https://www.vinted.es/items/10346408968",
+    "wallapop": "https://es.wallapop.com/item/figura-alonso-aston-martin-gp-japon-2023-1312232933"
   },
   {
     "slug": "fernando-alonso-renault-2005",
@@ -1820,17 +1851,17 @@
     "descripcionCorta": "Mono azul Renault con casco Hanjin / Team Spirit.",
     "descripcionLarga": "Figura de bloques de gran tamaño de Fernando Alonso con el mono azul de Renault de 2005 y el casco Hanjin / Team Spirit. La visera se levanta y el casco lleva la bandera de España.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 30
+      "importe": 30,
+      "tipo": "fijo"
     },
     "variantes": [
       {
-        "precio": 30,
-        "nombre": "30 cm"
+        "nombre": "30 cm",
+        "precio": 30
       },
       {
-        "nombre": "15 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "15 cm"
       }
     ],
     "galeria": [
@@ -1869,7 +1900,9 @@
       "notas": null
     },
     "destacado": true,
-    "fechaAlta": "2025-03-01"
+    "fechaAlta": "2025-03-01",
+    "vinted": "https://www.vinted.es/items/10171404764",
+    "wallapop": "https://es.wallapop.com/item/figura-ladrillos-alonso-renault-f1-2005-30-cm-1332964387"
   },
   {
     "slug": "flamenco",
@@ -1882,8 +1915,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko con mascota y caja personalizada.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con mascota y caja personalizada. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 75
+      "importe": 75,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -1967,8 +2000,8 @@
     "descripcionCorta": "Caja + 2 normales. Dos figuras trajeadas en una caja «Dessert Bar».",
     "descripcionLarga": "Ejemplo de Funko personalizado: dos figuras con traje, una con chaqueta de cuadros rojos y corbata azul y otra con traje verde y corbata rosa, en una caja a medida «Dessert Bar» con el número 11. Composición: caja + 2 normales. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 85
+      "importe": 85,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2006,8 +2039,8 @@
     "descripcionCorta": "Caja + 1 normal + 2 pequeños. Funko con sus dos perritos yorkshire.",
     "descripcionLarga": "Ejemplo de Funko personalizado: una chica rubia con chaleco y pantalón azul y el bolso al hombro, acompañada de sus dos yorkshire, uno de pelo largo con jersey gris y otro blanco y negro sentado. Caja a medida con el número 23 y el texto «Edición especial». Composición: caja + 1 normal + 2 pequeños. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 95
+      "importe": 95,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2044,8 +2077,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño (caballo). Funko de una amazona con su caballo blanco.",
     "descripcionLarga": "Ejemplo de Funko personalizado: una amazona con chaleco y botas marrones, junto a su caballo blanco con la cabezada negra. Caja a medida en verde con el número 10, la silueta de un caballo y el texto «Edición especial 2027». Composición: caja + 1 normal + 1 pequeño (caballo). Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 55
+      "importe": 55,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2081,8 +2114,8 @@
     "descripcionCorta": "Tu Funko con caja a medida. Elige cuántas figuras van dentro.",
     "descripcionLarga": "Un Funko hecho a partir de tus fotos, con su caja personalizada. El precio base incluye la caja y un Funko de tamaño normal; puedes añadir más figuras normales o pequeñas (mascotas, niños, objetos). La caja crece según las figuras que lleve.",
     "precio": {
-      "tipo": "desde",
-      "importe": 45
+      "importe": 45,
+      "tipo": "desde"
     },
     "variantes": [],
     "galeria": [
@@ -2118,7 +2151,9 @@
     "destacado": true,
     "fechaAlta": "2025-10-01",
     "configurador": "funko",
-    "enlace": "/funkos"
+    "enlace": "/funkos",
+    "vinted": "https://www.vinted.es/items/8544582176",
+    "wallapop": "https://es.wallapop.com/item/funko-pop-personalizado-impresora-3d-1232423309"
   },
   {
     "slug": "funko-pianista-51",
@@ -2131,8 +2166,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño (piano). Funko de una pianista con su piano de cola.",
     "descripcionLarga": "Ejemplo de Funko personalizado: una pianista con sombrero gris, vaqueros y bolso cruzado, junto a su piano de cola negro. Caja a medida en azul con el número 51, una clave de sol y el texto «Premio Pianista 2027». Composición: caja + 1 normal + 1 pequeño (piano). Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 55,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 55
     },
     "variantes": [],
     "galeria": [
@@ -2255,8 +2290,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko personalizado con caja a medida.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko personalizado con caja a medida. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 75
+      "importe": 75,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2399,8 +2434,8 @@
         "precio": 50
       },
       {
-        "nombre": "15 cm",
-        "precio": 30
+        "precio": 30,
+        "nombre": "15 cm"
       }
     ],
     "galeria": [
@@ -2422,7 +2457,9 @@
       "notas": "Mándanos fotos de frente y de espalda de la persona, la ropa o el uniforme, y dinos los detalles que quieres."
     },
     "destacado": false,
-    "fechaAlta": "2026-11-19"
+    "fechaAlta": "2026-11-19",
+    "vinted": "https://www.vinted.es/items/11053230879-figura-ladrillos-personalizada-con-tus-fotos-15-cm",
+    "wallapop": "https://es.wallapop.com/item/lego-personalizado-piloto-f1-1298879328"
   },
   {
     "slug": "lego-roblox-cartel-nfc",
@@ -2666,8 +2703,8 @@
     },
     "variantes": [
       {
-        "precio": 35,
-        "nombre": "30 cm"
+        "nombre": "30 cm",
+        "precio": 35
       },
       {
         "precio": 20,
@@ -2709,7 +2746,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-09"
+    "fechaAlta": "2026-11-09",
+    "vinted": "https://www.vinted.es/items/10959165803",
+    "wallapop": "https://es.wallapop.com/item/figura-ladrillos-marc-marquez-ducati-motogp-30-cm-1332963917"
   },
   {
     "slug": "max-verstappen-red-bull",
@@ -2722,13 +2761,13 @@
     "descripcionCorta": "Mono azul marino con casco Oracle y Heineken.",
     "descripcionLarga": "Figura de bloques de Max Verstappen con el mono azul marino de Red Bull Racing y el casco Oracle y Heineken. Visera móvil.",
     "precio": {
-      "importe": 35,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 35
     },
     "variantes": [
       {
-        "nombre": "30 cm",
-        "precio": 35
+        "precio": 35,
+        "nombre": "30 cm"
       },
       {
         "precio": null,
@@ -2774,7 +2813,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-05-02"
+    "fechaAlta": "2025-05-02",
+    "vinted": "https://www.vinted.es/items/10888578044",
+    "wallapop": "https://es.wallapop.com/item/figura-de-ladrillos-max-verstappen-f1-1318739571"
   },
   {
     "slug": "pack-bolas-navidad-pokemon",
@@ -2836,8 +2877,8 @@
     "descripcionCorta": "Caja + 1 normal + 3 pequeños. Edición limitada con tres perritos.",
     "descripcionLarga": "Ejemplo de Funko personalizado: edición limitada con tres perritos. Composición: caja + 1 normal + 3 pequeños. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 115,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 115
     },
     "variantes": [],
     "galeria": [
@@ -2886,13 +2927,13 @@
     "descripcionCorta": "El trofeo de Cars en dorado, con sus alas y la peana negra. En 20 o 25 cm.",
     "descripcionLarga": "Réplica del trofeo Piston Cup de la película Cars: copa dorada con el nombre en relieve, las alas a los lados, el pie con forma de pistón y la peana negra. Un regalo perfecto para fans de Rayo McQueen, pequeños y mayores. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "importe": 15,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 15
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
         "nombre": "25 cm",
@@ -2923,7 +2964,8 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-02-20"
+    "fechaAlta": "2025-02-20",
+    "vinted": "https://www.vinted.es/items/10769781101"
   },
   {
     "slug": "poke-ball-expositor-carta",
@@ -2937,8 +2979,8 @@
     "descripcionCorta": "Poké Ball de Mewtwo o de Riolu sobre un soporte con ranura para tu carta.",
     "descripcionLarga": "Poké Ball con la forma de un Pokémon, sobre un soporte negro con una ranura delante para poner tu carta. La de Mewtwo es blanca y morada, con cuernos y cola; la de Riolu es azul y negra, con sus orejas. La ranura sirve para una carta con funda o con protector rígido.",
     "precio": {
-      "importe": 30,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 30
     },
     "variantes": [],
     "galeria": [
@@ -2984,9 +3026,9 @@
     "descripcionCorta": "Pilotos y monoplazas míticos. Precio por posavasos.",
     "descripcionLarga": "Posavasos de pilotos y monoplazas míticos: El Nano, Senna con el McLaren Marlboro y M. Antoine. Precio por unidad.",
     "precio": {
-      "unidad": "ud.",
+      "tipo": "fijo",
       "importe": 2,
-      "tipo": "fijo"
+      "unidad": "ud."
     },
     "variantes": [],
     "galeria": [
@@ -3016,7 +3058,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-06-01"
+    "fechaAlta": "2025-06-01",
+    "vinted": "https://www.vinted.es/items/10081269529",
+    "wallapop": "https://es.wallapop.com/item/posavasos-fernando-alonso-renault-f1-el-nano-1304179183"
   },
   {
     "slug": "posavasos-mascotas",
@@ -3030,9 +3074,9 @@
     "descripcionCorta": "Un recuerdo único de cada compañero peludo. Precio por posavasos.",
     "descripcionLarga": "Posavasos con la ilustración a color de tu mascota y su nombre, con acabado brillante. Mándanos una foto y el nombre. Precio por unidad.",
     "precio": {
+      "importe": 5,
       "tipo": "fijo",
-      "unidad": "ud.",
-      "importe": 5
+      "unidad": "ud."
     },
     "variantes": [],
     "galeria": [
@@ -3070,7 +3114,9 @@
       "notas": "Nombre de la mascota y una foto de frente."
     },
     "destacado": true,
-    "fechaAlta": "2025-08-01"
+    "fechaAlta": "2025-08-01",
+    "vinted": "https://www.vinted.es/items/8762896891",
+    "wallapop": "https://es.wallapop.com/item/posavasos-de-mascota-personalizado-1242014210"
   },
   {
     "slug": "posavasos-pokemon-vidriera",
@@ -3133,8 +3179,8 @@
     "descripcionLarga": "Posavasos con un diseño a medida para cumpleaños, el día del padre o cualquier ocasión: un texto, un nombre o un dibujo. Precio por unidad.",
     "precio": {
       "unidad": "ud.",
-      "tipo": "fijo",
-      "importe": 5
+      "importe": 5,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -3174,8 +3220,8 @@
     "descripcionCorta": "Figura articulada de gran tamaño.",
     "descripcionLarga": "Escultura articulada de Rayquaza de gran tamaño: 40 cm de alto y 40 cm de diámetro.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 90
+      "importe": 90,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -3210,7 +3256,9 @@
       "notas": null
     },
     "destacado": true,
-    "fechaAlta": "2025-10-20"
+    "fechaAlta": "2025-10-20",
+    "vinted": "https://www.vinted.es/items/9245436038",
+    "wallapop": "https://es.wallapop.com/item/figura-rayquaza-40-cm-1315443440"
   },
   {
     "slug": "tarjeta-mesa-qr-nfc",
@@ -3325,7 +3373,8 @@
       "notas": "Mándanos tu logo, los colores y el enlace que debe abrir (web, carta, reseñas de Google…)."
     },
     "destacado": false,
-    "fechaAlta": "2026-11-20"
+    "fechaAlta": "2026-11-20",
+    "wallapop": "https://es.wallapop.com/item/tarjeta-personalizada-con-qr-y-nfc-para-restaurant-1282108135"
   },
   {
     "slug": "tarjeta-nfc-valoracion",
@@ -3422,8 +3471,8 @@
     },
     "variantes": [
       {
-        "precio": 15,
-        "nombre": "20 cm"
+        "nombre": "20 cm",
+        "precio": 15
       },
       {
         "precio": 20,
@@ -3455,6 +3504,8 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-19"
+    "fechaAlta": "2026-11-19",
+    "vinted": "https://www.vinted.es/items/10897908745",
+    "wallapop": "https://es.wallapop.com/item/replica-trophee-des-champions-20-cm-1330867629"
   }
 ]
