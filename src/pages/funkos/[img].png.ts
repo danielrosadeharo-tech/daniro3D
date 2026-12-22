@@ -4,7 +4,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import sharp from 'sharp';
 import { composiciones, svgCaja } from '../../lib/funko';
 
-const COLORES = `.fk-marco{fill:#2e5b44}.fk-ventana{fill:#f7f3ec}.fk-claro{fill:#dfe8df}.fk-fig rect{fill:#22261f}.fk-eye{fill:#f7f3ec}`;
+const COLORES = `.fk-marco{fill:#6b1222}.fk-ventana{fill:#fbf4f2}.fk-claro{fill:#f0d9d7}.fk-fig rect{fill:#2a0506}.fk-eye{fill:#fbf4f2}`;
 
 export const getStaticPaths = (() =>
   composiciones().flatMap(({ n, s }) => [
@@ -21,7 +21,7 @@ export const GET: APIRoute = async ({ props }) => {
   const interior = caja.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}" viewBox="0 0 ${ancho} ${alto}">
     <style>${COLORES}</style>
-    <rect width="100%" height="100%" fill="#efe9e0"/>
+    <rect width="100%" height="100%" fill="#f8f1ef"/>
     <svg x="${(ancho - cw) / 2}" y="${(alto - ch) / 2}" width="${cw}" height="${ch}" viewBox="0 0 ${w} ${h}">${interior}</svg>
   </svg>`;
   const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();

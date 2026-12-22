@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/montserrat';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
@@ -29,7 +29,7 @@ interface Props {
   /** Color de la barra del navegador en el móvil. */
   colorBarra?: string;
 }
-const { title, description, image, imageUrl, jsonLd, noindex = false, activo, manifest = '/manifest.webmanifest', soloEspanol = false, suelta = false, colorBarra = '#efe9e0' } = Astro.props;
+const { title, description, image, imageUrl, jsonLd, noindex = false, activo, manifest = '/manifest.webmanifest', soloEspanol = false, suelta = false, colorBarra = '#310001' } = Astro.props;
 const l = idiomaDe(Astro.url);
 const C = catalogoEn(l);
 const t = C.t;
@@ -148,7 +148,7 @@ const año = new Date().getFullYear();
   {!suelta && (<>
   <header class="nav" data-nav>
     <div class="wrap nav__bar">
-      <a class="logo" href={C.ruta('/')} aria-label={t(`${sitio.marca}, inicio`, `${sitio.marca}, home`, `${sitio.marca}, accueil`)}><Logo />{sitio.marca}</a>
+      <a class="logo" href={C.ruta('/')} aria-label={t(`${sitio.marca}, inicio`, `${sitio.marca}, home`, `${sitio.marca}, accueil`)}><Logo /></a>
       <nav aria-label={t('Principal', 'Main', 'Principal')}>
         <ul class="nav__links">
           {nav.map((n) => <li><a href={C.ruta(n.href)} aria-current={activo === n.href ? 'page' : undefined}>{n.txt}</a></li>)}
@@ -202,7 +202,7 @@ const año = new Date().getFullYear();
     <div class="wrap">
       <div class="footer__grid">
         <div class="footer__brand">
-          <a class="logo" href={C.ruta('/')}><Logo />{sitio.marca}</a>
+          <a class="logo" href={C.ruta('/')} aria-label={t(`${sitio.marca}, inicio`, `${sitio.marca}, home`, `${sitio.marca}, accueil`)}><Logo /></a>
           <p>{t('Figuras, Funkos, posavasos y regalos impresos en 3D bajo pedido y a medida.', '3D-printed figures, Funkos, coasters and gifts, made to order and made to measure.', 'Figurines, Funkos, sous-verres et cadeaux imprimés en 3D sur commande et sur mesure.')}</p>
           <div class="btn-row" style="margin-top: var(--s-5)">
             <a class="btn" href={enlaceWhatsApp(t('¡Hola! Me interesa un artículo del catálogo.', "Hi! I'm interested in an item from the catalogue.", 'Bonjour ! Un article du catalogue m\'intéresse.'))} rel="noopener" target="_blank"><WhatsAppIcon />{t('Escribir por WhatsApp', 'Message us on WhatsApp', 'Écrire sur WhatsApp')}</a>

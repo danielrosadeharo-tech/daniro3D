@@ -66,14 +66,17 @@ const orgLd = {
 >
   <!-- Portada: todo lo personalizable en cuadrícula; cada tarjeta lleva a su ficha (el Funko, a /funkos) -->
   <section class="portada" aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="portada__head" data-enter>
+    <div class="granate portada__banda">
+      <div class="wrap portada__head" data-enter>
         <h1 id="hero-h">{t('Regalos personalizados impresos en 3D', 'Personalised 3D-printed gifts', 'Cadeaux personnalisés imprimés en 3D')}</h1>
         <div class="portada__txt">
           <p class="lead">{t('Elige uno y lo hacemos con tus fotos, tu nombre o tu logo. Todo se hace bajo pedido.', 'Pick one and we make it with your photos, your name or your logo. Everything is made to order.', 'Choisissez-en un : nous le réalisons avec vos photos, votre nom ou votre logo. Tout est fabriqué sur commande.')}</p>
           <a class="link" href={C.ruta('/encargos')}>{t('¿Otra idea? Encargo a medida', 'Another idea? Custom order', 'Une autre idée ? Sur mesure')} <Icon name="flecha" /></a>
         </div>
+        <img class="portada__d" src="/marca/daniro-d.svg" width="772" height="700" alt="" />
       </div>
+    </div>
+    <div class="wrap">
       <ul class="grid-productos grid-productos--4">
         {personalizados.map((p, i) => <li><ProductCard p={p} mostrarCategoria={false} prioridad={i < 4} nivel="h2" /></li>)}
       </ul>
@@ -186,15 +189,20 @@ const orgLd = {
 
 <style>
   /* ---- Portada: todo lo personalizado ---- */
-  .portada { padding-block: var(--s-6) var(--s-8); }
-  .portada__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
-  .portada h1 { font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem); max-width: 14ch; }
+  .portada { padding-bottom: var(--s-8); }
+  .portada__banda { background: var(--bg); padding-block: var(--s-6); margin-bottom: var(--s-6); overflow: hidden; }
+  .portada__head { position: relative; display: grid; gap: var(--s-4); }
+  .portada h1 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem); max-width: 14ch; }
+  /* La D del logo, grande y saliéndose por la derecha; en el móvil no cabe junto al texto */
+  .portada__d { display: none; }
   .portada__txt { display: grid; gap: var(--s-3); justify-items: start; }
   /* Aquí todo es personalizable: la etiqueta de cada tarjeta sobra */
   .portada :global(.card__tag) { display: none; }
   @media (min-width: 1024px) {
-    .portada { padding-block: var(--s-7) var(--s-9); }
-    .portada__head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: var(--s-8); margin-bottom: var(--s-7); }
+    .portada { padding-bottom: var(--s-9); }
+    .portada__banda { padding-block: var(--s-7); margin-bottom: var(--s-7); }
+    .portada__head { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 240px; align-items: center; gap: var(--s-7); }
+    .portada__d { display: block; width: 300px; max-width: none; margin-block: -24px; justify-self: end; }
   }
 
   /* ---- Categorías ---- */
@@ -202,7 +210,7 @@ const orgLd = {
   .cat-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); aspect-ratio: 4 / 5; isolation: isolate; }
   .cat-tile--grande { grid-column: span 2; aspect-ratio: 16 / 10; }
   .cat-tile :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); z-index: -1; }
-  .cat-tile::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(rgb(20 22 18 / 0), rgb(20 22 18 / 0.55) 45%, rgb(20 22 18 / 0.86)); z-index: -1; pointer-events: none; }
+  .cat-tile::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(rgb(28 2 3 / 0), rgb(28 2 3 / 0.55) 45%, rgb(28 2 3 / 0.86)); z-index: -1; pointer-events: none; }
   .cat-tile__txt { text-shadow: 0 1px 12px rgb(0 0 0 / 0.35); }
   /* El texto no va posicionado: así el enlace (h3 a::after) cubre toda la tarjeta y se puede pinchar en cualquier sitio */
   .cat-tile__txt { padding: var(--s-4); color: #fff; display: grid; gap: 2px; }
@@ -218,22 +226,22 @@ const orgLd = {
   .cat-tile__caja { position: absolute; inset: var(--s-5) var(--s-5) 92px; display: grid; place-items: center; z-index: -1; transition: transform 500ms var(--ease-out); }
   .cat-tile__caja :global(svg) { display: block; width: auto; height: 100%; max-width: 100%; }
   .cat-tile__caja :global(.fk-marco) { fill: var(--accent); }
-  .cat-tile__caja :global(.fk-ventana) { fill: #f7f3ec; }
-  .cat-tile__caja :global(.fk-claro) { fill: #dfe8df; }
+  .cat-tile__caja :global(.fk-ventana) { fill: #fbf4f2; }
+  .cat-tile__caja :global(.fk-claro) { fill: #f0d9d7; }
   .cat-tile__caja :global(.fk-fig rect) { fill: var(--ink); }
-  .cat-tile__caja :global(.fk-eye) { fill: #f7f3ec; }
+  .cat-tile__caja :global(.fk-eye) { fill: #fbf4f2; }
   /* Legos: el panel verde con las dos tallas, como en la tarjeta del Lego personalizado */
   .cat-tile__caja:has(.cat-tile__panel) { container-type: size; }
   .cat-tile__panel { height: min(100cqh, 100cqw * 767 / 720); aspect-ratio: 720 / 767; border-radius: 9% / 8.5%; background: var(--accent); display: grid; place-items: center; padding: 4%; }
   .cat-tile__panel :global(svg.lg) { display: block; width: 100%; height: 100%; }
-  .cat-tile__panel :global(.lg-fig) { fill: #f7f3ec; }
+  .cat-tile__panel :global(.lg-fig) { fill: #fbf4f2; }
   .cat-tile__panel :global(.lg-hueco) { fill: var(--accent); }
   .cat-tile__panel :global(.lg-boca) { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
-  .cat-tile__panel :global(.lg-torso) { stroke: #f7f3ec; stroke-width: 2; stroke-linejoin: round; }
-  .cat-tile__panel :global(.lg-asa) { fill: none; stroke: #f7f3ec; stroke-width: 4.5; stroke-linecap: round; }
+  .cat-tile__panel :global(.lg-torso) { stroke: #fbf4f2; stroke-width: 2; stroke-linejoin: round; }
+  .cat-tile__panel :global(.lg-asa) { fill: none; stroke: #fbf4f2; stroke-width: 4.5; stroke-linecap: round; }
   .cat-tile__panel :global(.lg-suelo) { fill: rgb(255 255 255 / 0.1); }
-  .cat-tile__panel :global(.lg-regla path) { fill: none; stroke: #f7f3ec; stroke-width: 3; stroke-linecap: round; }
-  .cat-tile__panel :global(.lg-regla text) { fill: #f7f3ec; stroke: none; font-family: var(--font-text); font-size: 34px; font-weight: 600; }
+  .cat-tile__panel :global(.lg-regla path) { fill: none; stroke: #fbf4f2; stroke-width: 3; stroke-linecap: round; }
+  .cat-tile__panel :global(.lg-regla text) { fill: #fbf4f2; stroke: none; font-family: var(--font-text); font-size: 34px; font-weight: 600; }
   @media (hover: hover) and (pointer: fine) { .cat-tile--dibujo:hover .cat-tile__caja { transform: scale(1.03); } }
   .cat-tile--dibujo::after { display: none; }
   .cat-tile--dibujo .cat-tile__txt { color: var(--ink); text-shadow: none; }
@@ -249,7 +257,7 @@ const orgLd = {
 
   /* ---- Cómo funciona (pinned-chapters de taste) ---- */
   #como-funciona :global(.mo-pc__step) { border-left-width: 1px; }
-  #como-funciona :global(.mo-pc__step h3) { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -0.03em; font-weight: 450; }
+  #como-funciona :global(.mo-pc__step h3) { font-family: var(--font-display); font-size: 1.375rem; letter-spacing: -0.02em; font-weight: 700; }
   #como-funciona :global(.mo-pc__visual img) { object-position: 50% 50%; }
   /* Las fotos son verticales: el marco compartido también (el del kit es 4:3 y cortaba las cabezas) */
   #como-funciona:global(.is-live) :global(.mo-pc__visuals) { aspect-ratio: 4 / 5; width: auto; height: min(680px, calc(100svh - 160px)); justify-self: center; border-radius: var(--r-lg); overflow: hidden; }
@@ -259,7 +267,7 @@ const orgLd = {
   .cierre__grid { display: grid; gap: var(--s-7); align-items: center; }
   .cierre__text { display: grid; gap: var(--s-5); justify-items: start; }
   .cierre .lead { color: var(--ink); }
-  .cierre__word { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem); line-height: 0.92; letter-spacing: -0.04em; max-width: 9ch; }
+  .cierre__word { font-size: clamp(2.125rem, 1.4rem + 2.9vw, 3.75rem); line-height: 1; letter-spacing: -0.035em; max-width: 10ch; }
   .cierre__media { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; max-height: 560px; }
   .cierre__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 1024px) { .cierre__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-8); } }

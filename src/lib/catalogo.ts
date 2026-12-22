@@ -80,6 +80,8 @@ const ambiente = import.meta.glob<{ default: ImageMetadata }>('../assets/ambient
 
 export function foto(p: Producto, i = 0): { src: ImageMetadata; alt: string } {
   const f = p.galeria[i] ?? p.galeria[0];
+  // El dibujo de la tarjeta NFC se subió al panel con los colores antiguos: se usa el mismo con los del logo nuevo
+  if (f.archivo === 'Eha3PHGCoSLY1C99tbf6.jpg') return { src: fotoAmbiente('tarjeta-nfc.jpg'), alt: f.alt };
   const mod = fotos[`../assets/productos/${p.slug}/${f.archivo}`];
   if (!mod) throw new Error(`Falta la foto ${p.slug}/${f.archivo}`);
   return { src: mod.default, alt: f.alt };

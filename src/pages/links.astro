@@ -33,7 +33,7 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
 ---
 <Base
   suelta
-  colorBarra="#2e5b44"
+  colorBarra="#310001"
   title={t(`${sitio.marca}: web, Vinted, Wallapop y WhatsApp`, `${sitio.marca}: website, Vinted, Wallapop and WhatsApp`, `${sitio.marca} : site, Vinted, Wallapop et WhatsApp`)}
   description={t(
     'Todos los enlaces de Daniro 3D: el catálogo, los perfiles de Vinted y Wallapop, WhatsApp y los encargos a medida.',
@@ -44,8 +44,8 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
   <div class="lk">
     <div class="lk-col">
       <header class="lk-cab">
-        <span class="lk-logo"><Logo /></span>
-        <h1>{sitio.marca}</h1>
+        <span class="lk-logo"><Logo soloDibujo /></span>
+        <h1><span class="sr-only">{sitio.marca}</span><span aria-hidden="true">Daniro<small>Impresión 3D</small></span></h1>
         <p>{t('Figuras, copas y regalos impresos en 3D. Personalizados con tu foto, nombre o logo.', '3D-printed figures, trophies and gifts. Personalised with your photo, name or logo.', 'Figurines, coupes et cadeaux imprimés en 3D. Personnalisés avec votre photo, nom ou logo.')}</p>
       </header>
 
@@ -112,19 +112,19 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
 </script>
 
 <style>
-  .lk { min-height: 100svh; background: var(--accent); color: #f7f3ec; padding: max(var(--s-6), env(safe-area-inset-top)) var(--gutter) max(var(--s-6), env(safe-area-inset-bottom)); }
-  .lk :global(:focus-visible) { outline-color: #f7f3ec; }
+  .lk { min-height: 100svh; background: #310001; color: #fbf4f2; padding: max(var(--s-6), env(safe-area-inset-top)) var(--gutter) max(var(--s-6), env(safe-area-inset-bottom)); }
+  .lk :global(:focus-visible) { outline-color: #fbf4f2; }
   .lk-col { width: 100%; max-width: 520px; margin-inline: auto; display: grid; gap: var(--s-6); }
   .lk ul { list-style: none; padding: 0; }
 
   .lk-cab { display: grid; justify-items: center; text-align: center; gap: var(--s-2); }
-  .lk-logo { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: #f7f3ec; color: var(--accent); margin-bottom: var(--s-1); }
-  .lk-logo :global(svg) { width: auto; height: 64px; }
-  .lk-cab h1 { font-size: 2.25rem; }
-  .lk-cab p { max-width: 34ch; line-height: 1.45; color: #e3e6dc; }
+  .lk-logo :global(img) { width: auto; height: 128px; }
+  .lk-cab h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; color: #c98f92; margin-bottom: var(--s-3); }
+  .lk-cab h1 small { display: block; margin: 10px -0.42em 0 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.42em; color: #fff; }
+  .lk-cab p { max-width: 34ch; line-height: 1.45; color: #ecd0cf; }
 
   .lk-lista { display: grid; gap: var(--s-3); }
-  .lk-enlace { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; gap: var(--s-3); min-height: 68px; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3); border-radius: var(--r-lg); background: #f7f3ec; color: var(--ink); text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+  .lk-enlace { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; gap: var(--s-3); min-height: 68px; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3); border-radius: var(--r-lg); background: #fbf4f2; color: var(--ink); text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
   .lk-enlace:active { transform: scale(0.98); }
   .lk-icono { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); color: #fff; }
   .lk-icono--web { background: var(--accent-soft); color: var(--accent); }
@@ -136,7 +136,7 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
   .lk-texto small { font-size: var(--t-small); color: var(--muted); }
   .lk-enlace > :global(svg:last-child) { color: var(--accent); }
 
-  .lk h2 { font-size: 1.375rem; text-align: center; margin-bottom: var(--s-4); }
+  .lk h2 { font-size: 1.1875rem; text-align: center; margin-bottom: var(--s-4); }
   .lk-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
   .lk-fotos a { display: grid; gap: var(--s-2); text-align: center; text-decoration: none; font-size: var(--t-small); font-weight: 560; transition: transform 160ms var(--ease-out); }
   .lk-fotos a:active { transform: scale(0.97); }
@@ -144,13 +144,13 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
 
   .lk-pie { display: grid; justify-items: center; gap: var(--s-3); font-size: var(--t-small); }
   .lk-redes, .lk-idiomas { display: flex; gap: var(--s-3); }
-  .lk-redes a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(247 243 236 / 0.45); transition: background-color 160ms ease; }
-  .lk-idiomas a, .lk-legal { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); color: #e3e6dc; text-decoration: none; }
+  .lk-redes a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(251 244 242 / 0.45); transition: background-color 160ms ease; }
+  .lk-idiomas a, .lk-legal { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); color: #ecd0cf; text-decoration: none; }
   .lk-idiomas a[aria-current] { color: #fff; font-weight: 620; text-decoration: underline; text-underline-offset: 0.3em; }
   .lk-legal { text-decoration: underline; text-underline-offset: 0.2em; }
   @media (hover: hover) and (pointer: fine) {
     .lk-enlace:hover { background: #fff; }
-    .lk-redes a:hover { background: rgb(247 243 236 / 0.14); }
+    .lk-redes a:hover { background: rgb(251 244 242 / 0.14); }
     .lk-idiomas a:hover, .lk-fotos a:hover { text-decoration: underline; }
   }
 </style>

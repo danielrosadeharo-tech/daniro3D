@@ -232,10 +232,10 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
   /* Dibujo de la caja y las figuras (también lo usa el configurador en vivo) */
   .fk-svg { display: block; width: 100%; height: auto; overflow: visible; }
   .fk-svg .fk-marco { fill: var(--accent); }
-  .fk-svg .fk-ventana { fill: #f7f3ec; }
-  .fk-svg .fk-claro { fill: #dfe8df; }
+  .fk-svg .fk-ventana { fill: #fbf4f2; }
+  .fk-svg .fk-claro { fill: #f0d9d7; }
   .fk-svg .fk-fig rect { fill: var(--ink); }
-  .fk-svg .fk-eye { fill: #f7f3ec; }
+  .fk-svg .fk-eye { fill: #fbf4f2; }
   @media (prefers-reduced-motion: no-preference) {
     .fk-svg .fk-new { animation: fk-entra 380ms var(--ease-out) both; }
   }
@@ -295,7 +295,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
   .fk-preview__txt { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-weight: 560; }
   .fk-plazo { font-size: var(--t-small); color: var(--muted); }
   .fk-plazo strong { color: var(--ink); font-weight: 600; }
-  .fk-preview__txt strong { font-family: var(--font-display); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; }
+  .fk-preview__txt strong { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
   .opcion { display: grid; gap: var(--s-3); }
   .opcion legend { font-weight: 560; margin-bottom: var(--s-3); }
   .opcion__hint { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
@@ -322,15 +322,15 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
 
   .base { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: center; padding: var(--s-5); border-radius: var(--r-md); background: var(--accent); color: var(--accent-ink); }
   .base__img { width: 92px; }
-  .base__img :global(.fk-marco) { fill: #f7f3ec; }
+  .base__img :global(.fk-marco) { fill: #fbf4f2; }
   .base__img :global(.fk-ventana) { fill: var(--accent); }
-  .base__img :global(.fk-claro) { fill: #c9d9cd; }
-  .base__img :global(.fk-fig rect) { fill: #f7f3ec; }
+  .base__img :global(.fk-claro) { fill: #d9a9aa; }
+  .base__img :global(.fk-fig rect) { fill: #fbf4f2; }
   .base__img :global(.fk-eye) { fill: var(--accent); }
   .base__txt { display: grid; gap: 4px; }
-  .base__txt strong { font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; }
-  .base__txt span { color: #d7e3da; font-size: var(--t-small); }
-  .base__precio { grid-column: 1 / -1; font-family: var(--font-display); font-size: 2.75rem; letter-spacing: -0.03em; line-height: 1; }
+  .base__txt strong { font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+  .base__txt span { color: #f3dad8; font-size: var(--t-small); }
+  .base__precio { grid-column: 1 / -1; font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
   @media (min-width: 560px) { .base { grid-template-columns: auto 1fr auto; } .base__precio { grid-column: auto; } }
 
   .extras { list-style: none; padding: 0; display: grid; gap: var(--s-3); }
@@ -340,7 +340,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
   .extras li div:nth-child(2) { display: grid; }
   .extras strong { font-weight: 600; }
   .extras li div span { font-size: var(--t-small); color: var(--muted); }
-  .extras__precio { font-family: var(--font-display); font-size: 1.625rem; color: var(--accent); letter-spacing: -0.02em; }
+  .extras__precio { font-family: var(--font-display); font-size: 1.625rem; color: var(--accent); font-weight: 700; letter-spacing: -0.02em; }
 
   .combos { list-style: none; padding: 0; display: grid; gap: var(--s-3); }
   @media (min-width: 560px) { .combos { grid-template-columns: 1fr 1fr; } }
@@ -349,7 +349,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
   .combos__img { height: 128px; display: grid; place-items: center; }
   .combos__img :global(svg.fk-svg) { width: auto; max-width: 100%; height: 100%; max-height: 128px; }
   .combos__cuenta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-size: var(--t-small); color: var(--muted); }
-  .combos__cuenta strong { font-family: var(--font-display); font-size: 1.75rem; color: var(--ink); font-weight: 500; letter-spacing: -0.02em; }
+  .combos__cuenta strong { font-family: var(--font-display); font-size: 1.75rem; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
   .btn--sm { min-height: 44px; padding-inline: var(--s-4); font-size: 0.9375rem; justify-self: start; }
 
   .directrices { list-style: none; padding: 0; display: grid; }
@@ -361,7 +361,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
   .hecho { display: grid; gap: var(--s-3); align-content: start; }
   .hecho__media { position: relative; display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: hidden; background: var(--surface); cursor: zoom-in; transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out); }
   .hecho__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
-  .hecho__n { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--r-pill); background: rgb(34 38 31 / 0.88); color: #fff; font-size: 0.8125rem; font-weight: 500; }
+  .hecho__n { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--r-pill); background: rgb(42 5 6 / 0.88); color: #fff; font-size: 0.8125rem; font-weight: 500; }
   .hecho__cta { justify-self: start; border: 0; background-color: transparent; color: var(--accent); padding: 0; min-height: 44px; font-size: 0.9375rem; }
   .card__tag { position: absolute; left: 10px; top: 10px; }
   @media (hover: hover) and (pointer: fine) {
@@ -369,19 +369,19 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
     .hecho__media:hover :global(img) { transform: scale(1.03); }
   }
 
-  .visor { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #151713; color: #f2eee6;
+  .visor { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1c0203; color: #f8ecea;
     opacity: 0; transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
   .visor[open] { opacity: 1; }
   @starting-style { .visor[open] { opacity: 0; } }
-  .visor::backdrop { background: #151713; }
+  .visor::backdrop { background: #1c0203; }
   .visor__bar { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 20px; }
   .visor__t { font-weight: 560; }
-  .visor__bar .icon-btn, .visor__nav { color: #f2eee6; background: rgb(255 255 255 / 0.1); }
+  .visor__bar .icon-btn, .visor__nav { color: #f8ecea; background: rgb(255 255 255 / 0.1); }
   .visor__view { position: absolute; inset: 64px 0 24px; display: grid; place-items: center; }
   .visor__view img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .visor__nav { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; }
   .visor__nav--prev { left: 12px; } .visor__nav--next { right: 12px; }
-  .visor :focus-visible { outline-color: #8cc0a8; }
+  .visor :focus-visible { outline-color: #ebb6b6; }
 </style>
 
 <script>

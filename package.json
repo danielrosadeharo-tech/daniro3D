@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/montserrat": "^5.3.1",
     "astro": "^7.4.7",
     "fflate": "0.8.2",
     "firebase": "^13.2.0",

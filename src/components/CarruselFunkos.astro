@@ -48,14 +48,14 @@ const t = traductor(idiomaDe(Astro.url));
   .carrusel__btn :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: scale 400ms var(--ease-out); }
   @media (hover: hover) and (pointer: fine) { .carrusel__btn:hover :global(img) { scale: 1.025; } }
   .carrusel__btn:focus-visible { outline-offset: -4px; border-radius: var(--r-lg); }
-  .carrusel__nombre { position: absolute; left: 12px; top: 12px; padding: 4px 12px; border-radius: var(--r-pill); background: rgb(247 243 236 / 0.94); color: var(--p-ink); font-size: 0.875rem; font-weight: 560; pointer-events: none; }
+  .carrusel__nombre { position: absolute; left: 12px; top: 12px; padding: 4px 12px; border-radius: var(--r-pill); background: rgb(251 244 242 / 0.94); color: var(--p-ink); font-size: 0.875rem; font-weight: 560; pointer-events: none; }
   .carrusel__ctrl {
     position: absolute; left: 50%; bottom: 12px; translate: -50% 0; display: flex; align-items: center; gap: 2px;
-    padding: 2px; border-radius: var(--r-pill); background: rgb(34 38 31 / 0.88); color: #fff;
+    padding: 2px; border-radius: var(--r-pill); background: rgb(42 5 6 / 0.88); color: #fff;
   }
   .carrusel__ctrl .icon-btn { width: 44px; height: 44px; color: #fff; }
   .carrusel__ctrl .icon-btn :global(svg) { width: 20px; height: 20px; }
-  .carrusel__ctrl :focus-visible { outline-color: #8cc0a8; outline-offset: -2px; }
+  .carrusel__ctrl :focus-visible { outline-color: #ebb6b6; outline-offset: -2px; }
   @media (hover: hover) and (pointer: fine) { .carrusel__ctrl .icon-btn:hover { background: rgb(255 255 255 / 0.14); } }
   .carrusel__pos { min-width: 52px; text-align: center; font-size: 0.875rem; font-weight: 500; }
 </style>

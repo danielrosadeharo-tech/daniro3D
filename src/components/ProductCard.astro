@@ -63,14 +63,14 @@ const etiqueta = p.personalizacion.disponible
 
 <style>
   /* Dibujos de los personalizados (mismo estilo que las fotos de dibujo que había: verde y crema sobre arena) */
-  .card__dibujo { position: absolute; inset: 0; display: grid; place-items: center; background: #e2d9cb; transition: transform 500ms var(--ease-out); }
+  .card__dibujo { position: absolute; inset: 0; display: grid; place-items: center; background: #eedfdc; transition: transform 500ms var(--ease-out); }
   .card__dibujo--funko { padding: 14%; }
   .card__dibujo--funko :global(svg) { display: block; width: 100%; height: auto; max-height: 100%; overflow: visible; }
   .card__dibujo :global(.fk-marco) { fill: var(--accent); }
-  .card__dibujo :global(.fk-ventana) { fill: #f7f3ec; }
-  .card__dibujo :global(.fk-claro) { fill: #dfe8df; }
+  .card__dibujo :global(.fk-ventana) { fill: #fbf4f2; }
+  .card__dibujo :global(.fk-claro) { fill: #f0d9d7; }
   .card__dibujo :global(.fk-fig rect) { fill: var(--ink); }
-  .card__dibujo :global(.fk-eye) { fill: #f7f3ec; }
+  .card__dibujo :global(.fk-eye) { fill: #fbf4f2; }
   @media (prefers-reduced-motion: no-preference) {
     .card__dibujo :global(.fk-new) { animation: card-entra 320ms var(--ease-out) both; }
   }
@@ -79,15 +79,15 @@ const etiqueta = p.personalizacion.disponible
   .card__dibujo--panel { padding: 10%; }
   .card__panel { width: 100%; aspect-ratio: 720 / 767; border-radius: 9%/8.5%; background: var(--accent); display: grid; place-items: center; padding: 4%; }
   .card__panel :global(svg.lg), .card__panel :global(svg.bola) { display: block; width: 100%; height: 100%; }
-  .card__panel :global(.lg-fig) { fill: #f7f3ec; transition: opacity 260ms var(--ease-out); }
+  .card__panel :global(.lg-fig) { fill: #fbf4f2; transition: opacity 260ms var(--ease-out); }
   .card__panel :global(.lg-hueco) { fill: var(--accent); }
   .card__panel :global(.lg-boca) { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
-  .card__panel :global(.lg-torso) { stroke: #f7f3ec; stroke-width: 2; stroke-linejoin: round; }
-  .card__panel :global(.lg-asa) { fill: none; stroke: #f7f3ec; stroke-width: 4.5; stroke-linecap: round; }
+  .card__panel :global(.lg-torso) { stroke: #fbf4f2; stroke-width: 2; stroke-linejoin: round; }
+  .card__panel :global(.lg-asa) { fill: none; stroke: #fbf4f2; stroke-width: 4.5; stroke-linecap: round; }
   .card__panel :global(.lg-suelo) { fill: rgb(255 255 255 / 0.1); }
   .card__panel :global(.lg-regla) { transition: opacity 260ms var(--ease-out); }
-  .card__panel :global(.lg-regla path) { fill: none; stroke: #f7f3ec; stroke-width: 3; stroke-linecap: round; }
-  .card__panel :global(.lg-regla text) { fill: #f7f3ec; stroke: none; font-family: var(--font-text); font-size: 34px; font-weight: 600; }
+  .card__panel :global(.lg-regla path) { fill: none; stroke: #fbf4f2; stroke-width: 3; stroke-linecap: round; }
+  .card__panel :global(.lg-regla text) { fill: #fbf4f2; stroke: none; font-family: var(--font-text); font-size: 34px; font-weight: 600; }
   /* Con el cursor encima se alterna: la talla elegida en crema y la otra apagada */
   .card__panel :global(svg[data-sel="grande"] .lg-fig--peque),
   .card__panel :global(svg[data-sel="peque"] .lg-fig--grande) { opacity: 0.2; }
