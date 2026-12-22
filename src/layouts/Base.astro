@@ -106,8 +106,10 @@ const año = new Date().getFullYear();
   {versiones.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(base, Astro.site)} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content={colorBarra} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- Si cambia el dibujo, cambia también el nombre del archivo: los móviles guardan el icono por su dirección -->
+  <link rel="icon" href="/iconos/daniro-d-96.png" sizes="96x96" type="image/png" />
+  <link rel="icon" href="/iconos/daniro-d.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/iconos/daniro-d-180.png" />
   <link rel="manifest" href={manifest} />
   <meta name="apple-mobile-web-app-title" content={manifest === '/manifest.webmanifest' ? sitio.marca : 'Pedidos'} />
   <meta property="og:type" content="website" />
