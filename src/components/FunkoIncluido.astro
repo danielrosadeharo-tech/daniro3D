@@ -1,0 +1,70 @@
+---
+// Lo que lleva cada Funko con caja sin pagar más: los imanes que lo sujetan y su web NFC.
+// Los dibujos usan las clases .fk-svg de la página de Funkos.
+import { figura } from '../lib/funko';
+import { idiomaDe, traductor } from '../i18n';
+const t = traductor(idiomaDe(Astro.url));
+---
+<section class="inc" id="incluido" aria-labelledby="inc-h">
+  <div class="inc__head">
+    <h2 id="inc-h">{t('Incluido en el precio', 'Included in the price', 'Inclus dans le prix')}</h2>
+    <p>{t('Todos los Funkos con caja lo llevan, sin pagar nada más.', 'Every Funko with a box comes with it, at no extra cost.', 'Tous les Funkos avec boîte en sont équipés, sans supplément.')}</p>
+  </div>
+  <ul class="inc__lista">
+    <li>
+      <div class="inc__dibujo">
+        <svg class="fk-svg" viewBox="0 0 240 150" aria-hidden="true">
+          <rect class="fk-marco" x="50" y="6" width="140" height="138" rx="7" /><rect class="fk-claro" x="62" y="14" width="44" height="9" rx="2" /><rect class="fk-ventana" x="64" y="32" width="112" height="90" rx="2" />
+          <g class="iman"><rect x="109" y="122" width="10" height="6" /><rect x="121" y="122" width="10" height="6" /></g>
+          <g class="cae"><g set:html={figura(100, 70, 'normal')} /><g class="iman"><rect x="110" y="119" width="8.5" height="3" /><rect x="121.5" y="119" width="8.5" height="3" /></g></g>
+        </svg>
+      </div>
+      <h3>{t('Imantado a su caja', 'Magnetically held in its box', 'Aimanté à sa boîte')}</h3>
+      <p>{t('El Funko va sujeto a la caja con imanes, para que quede firme en su sitio.', 'Magnets hold the Funko to its box, so it stays firmly in place.', 'Des aimants maintiennent le Funko dans sa boîte, pour qu\'il reste bien en place.')}</p>
+    </li>
+    <li>
+      <div class="inc__dibujo">
+        <svg class="fk-svg" viewBox="0 0 240 150" aria-hidden="true">
+          <defs><clipPath id="inc-pantalla"><rect x="151" y="18" width="62" height="114" rx="5" /></clipPath></defs>
+          <rect class="fk-marco" x="14" y="38" width="88" height="94" rx="6" /><rect class="fk-ventana" x="24" y="56" width="68" height="62" rx="2" /><g set:html={figura(38, 64, 'normal')} />
+          <g class="ondas"><path d="M111 76q7 9 0 18" /><path d="M120 70q12 15 0 30" /><path d="M129 64q17 21 0 42" /></g>
+          <rect class="movil" x="146" y="10" width="72" height="130" rx="11" /><rect class="fk-ventana" x="151" y="18" width="62" height="114" rx="5" />
+          <g clip-path="url(#inc-pantalla)">
+            <g set:html={figura(162, 48, 'normal')} />
+            <g class="capa"><rect class="fk-ventana" x="151" y="-10" width="62" height="112" /><rect class="fk-marco" x="158" y="101" width="48" height="2" rx="1" /></g>
+            <rect class="fk-claro" x="160" y="110" width="44" height="5" rx="2.5" /><rect class="fk-claro" x="168" y="119" width="28" height="5" rx="2.5" />
+          </g>
+        </svg>
+      </div>
+      <h3>{t('Con su propia web dentro de la caja', 'With its own website inside the box', 'Avec son propre site dans la boîte')}</h3>
+      <p>{t('La caja lleva un chip NFC. Acercas el móvil y se abre una web hecha solo para tu encargo, con animaciones de cómo se creó.', 'The box has an NFC chip inside. Hold your phone close and a website made just for your order opens, with animations of how it was created.', 'La boîte contient une puce NFC. Approchez votre téléphone : un site créé rien que pour votre commande s\'ouvre, avec des animations de sa création.')}</p>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .inc { display: grid; gap: var(--s-6); margin-top: var(--s-9); padding-top: var(--s-8); border-top: 1px solid var(--line); scroll-margin-top: calc(var(--nav-h) + 60px); }
+  .inc__head { display: grid; gap: var(--s-3); }
+  .inc__head h2 { font-size: var(--t-h2); }
+  .inc__head p, .inc__lista p { color: var(--muted); max-width: 52ch; }
+  .inc__lista { list-style: none; padding: 0; display: grid; gap: var(--s-6) var(--s-5); }
+  @media (min-width: 768px) { .inc__lista { grid-template-columns: 1fr 1fr; } }
+  .inc__lista li { display: grid; gap: var(--s-2); align-content: start; }
+  .inc__lista h3 { font-size: 1.5rem; text-wrap: balance; }
+  .inc__dibujo { display: grid; place-items: center; padding: var(--s-5); margin-bottom: var(--s-3); border-radius: var(--r-lg); background: var(--surface); }
+  .inc__dibujo svg { width: 100%; max-width: 380px; }
+  .iman rect { fill: #c98f92; }
+  .movil { fill: var(--ink); }
+  .ondas path { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+  /* Parado: el Funko ya en su sitio y la figura del móvil terminada */
+  .capa { transform: translateY(-62px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cae { animation: cae 5s var(--ease-out) infinite; }
+    .capa { animation: capa 5s linear infinite; }
+    .ondas path { animation: onda 5s ease-out infinite; }
+    .ondas path:nth-child(2) { animation-delay: 120ms; } .ondas path:nth-child(3) { animation-delay: 240ms; }
+  }
+  @keyframes cae { 0% { transform: translateY(-20px); } 8%, 88% { transform: none; } 100% { transform: translateY(-20px); } }
+  @keyframes capa { 0%, 12% { transform: none; } 65%, 96% { transform: translateY(-62px); } 100% { transform: none; } }
+  @keyframes onda { 0% { opacity: 0.15; } 6%, 100% { opacity: 1; } }
+</style>

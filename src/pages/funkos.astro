@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import Tiendas from '../components/Tiendas.astro';
 import CarruselFunkos from '../components/CarruselFunkos.astro';
+import FunkoIncluido from '../components/FunkoIncluido.astro';
 import { foto, fotosDe, enlaceWhatsApp, catalogoEn, todos as todosEs } from '../lib/catalogo';
 import { FUNKO, precioFunko, resumenFunko, leerComposicion, svgCaja, svgFigura } from '../lib/funko';
 import { migasLd, productoLd } from '../lib/seo';
@@ -41,9 +42,9 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
 <Base
   title={t(`Funko personalizado con tu foto y su caja, desde ${euros(FUNKO.base)}`, `Custom Funko from your photo with its box, from ${euros(FUNKO.base)}`, `Funko personnalisé à partir de votre photo avec sa boîte, dès ${euros(FUNKO.base)}`)}
   description={t(
-    `Crea tu Funko personalizado a partir de tus fotos, con caja a medida. Caja + Funko normal ${euros(FUNKO.base)}; +${euros(FUNKO.pequeno)} por pequeño y +${euros(FUNKO.normalExtra)} por normal. Mira los Funkos que ya hemos hecho.`,
-    `Create your custom Funko from your photos, with a made-to-measure box. Box + regular Funko ${euros(FUNKO.base)}; +${euros(FUNKO.pequeno)} per small one and +${euros(FUNKO.normalExtra)} per regular one. See the Funkos we've already made.`,
-    `Créez votre Funko personnalisé à partir de vos photos, avec une boîte sur mesure. Boîte + Funko normal ${euros(FUNKO.base)} ; +${euros(FUNKO.pequeno)} par petit et +${euros(FUNKO.normalExtra)} par normal. Découvrez les Funkos déjà réalisés.`,
+    `Crea tu Funko personalizado a partir de tus fotos, con caja a medida, imanes y su propia web NFC incluidos. Caja + Funko normal ${euros(FUNKO.base)}; +${euros(FUNKO.pequeno)} por pequeño y +${euros(FUNKO.normalExtra)} por normal. Mira los Funkos que ya hemos hecho.`,
+    `Create your custom Funko from your photos, with a made-to-measure box, magnets and its own NFC website included. Box + regular Funko ${euros(FUNKO.base)}; +${euros(FUNKO.pequeno)} per small one and +${euros(FUNKO.normalExtra)} per regular one. See the Funkos we've already made.`,
+    `Créez votre Funko personnalisé à partir de vos photos, avec boîte sur mesure, aimants et son propre site NFC inclus. Boîte + Funko normal ${euros(FUNKO.base)} ; +${euros(FUNKO.pequeno)} par petit et +${euros(FUNKO.normalExtra)} par normal. Découvrez les Funkos déjà réalisés.`,
   )}
   image={cabecera.src}
   activo="/funkos"
@@ -54,7 +55,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
       <Migas items={migas} />
       <h1>{t('Funkos personalizados con su caja', 'Custom Funkos with their box', 'Funkos personnalisés avec leur boîte')}</h1>
       <p class="lead">{cat.descripcion.replace(/\s*(Desde|From|À partir de) [^.]*\.$/, '')} {t('Eliges cuántas figuras van dentro y el precio sale solo.', 'Choose how many figures go inside and the price works itself out.', 'Choisissez combien de figurines vont dedans et le prix se calcule tout seul.')}</p>
-      <p class="fk-head__facts">{t('Desde', 'From', 'À partir de')} <span class="num">{euros(FUNKO.base)}</span> · <span class="num">{hechosFunko.length}</span> {t('encargos hechos para ver', 'finished orders to see', 'commandes réalisées à découvrir')}</p>
+      <p class="fk-head__facts">{t('Desde', 'From', 'À partir de')} <span class="num">{euros(FUNKO.base)}</span>{t(', con imanes y web NFC incluidos', ', magnets and NFC website included', ', aimants et site NFC inclus')} · <span class="num">{hechosFunko.length}</span> {t('encargos hechos para ver', 'finished orders to see', 'commandes réalisées à découvrir')}</p>
     </div>
   </header>
 
@@ -75,6 +76,10 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
         <div class="fk-preview" aria-live="polite">
           <div class="fk-preview__caja" data-caja set:html={svgCaja(1, 0, { l })} />
           <p class="fk-preview__txt"><span data-resumen>{resumenFunko(1, 0, l)}</span><strong class="precio" data-precio>{euros(precioFunko(1, 0))}</strong></p>
+          <ul class="fk-incluye" aria-label={t('Incluido en el precio', 'Included in the price', 'Inclus dans le prix')}>
+            <li><Icon name="check" size={18} />{t('Imantado a su caja', 'Magnetically held in its box', 'Aimanté à sa boîte')}</li>
+            <li><Icon name="check" size={18} /><span>{t('Web NFC con la creación de tu encargo', 'NFC website showing how yours was made', 'Site NFC sur la création de votre commande')} · <a href="#incluido">{t('ver cómo es', 'see how it works', 'voir comment')}</a></span></li>
+          </ul>
           <p class="fk-plazo">{t('Plazo de elaboración:', 'Production time:', 'Délai de fabrication :')} <strong>{t('mínimo 2 semanas', 'at least 2 weeks', '2 semaines minimum')}</strong>{t(', al ser un pedido personalizado.', ', as it is a custom order.', ', car il s\'agit d\'une commande personnalisée.')}</p>
         </div>
 
@@ -130,7 +135,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
             <div class="base__img" set:html={svgCaja(1, 0, { l })} />
             <div class="base__txt">
               <strong>{t('Caja + Funko normal', 'Box + regular Funko', 'Boîte + Funko normal')}</strong>
-              <span>{t('Incluye la caja personalizada y un Funko de tamaño normal.', 'Includes the custom box and one regular-size Funko.', 'Comprend la boîte personnalisée et un Funko de taille normale.')}</span>
+              <span>{t('Incluye la caja personalizada, un Funko de tamaño normal, los imanes y su web NFC.', 'Includes the custom box, one regular-size Funko, the magnets and its NFC website.', 'Comprend la boîte personnalisée, un Funko de taille normale, les aimants et son site NFC.')}</span>
             </div>
             <span class="base__precio num">{euros(FUNKO.base)}</span>
           </div>
@@ -173,6 +178,8 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
         </section>
       </div>
     </div>
+
+    <FunkoIncluido />
 
     <!-- Galería de Funkos ya hechos, después del configurador: cada foto abre el visor -->
     <section class="fk-galeria" aria-labelledby="galeria-h">
@@ -293,6 +300,10 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
   .fk-preview__caja { display: grid; place-items: center; min-height: 150px; }
   .fk-preview__caja :global(svg.fk-svg) { width: auto; max-width: 100%; height: 150px; }
   .fk-preview__txt { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); font-weight: 560; }
+  .fk-incluye { list-style: none; padding: 0; display: grid; gap: 6px; font-size: 0.9375rem; }
+  .fk-incluye li { display: flex; gap: var(--s-2); align-items: flex-start; }
+  .fk-incluye :global(svg) { flex: none; margin-top: 3px; color: var(--accent); }
+  .fk-incluye a { color: var(--accent); text-underline-offset: 3px; }
   .fk-plazo { font-size: var(--t-small); color: var(--muted); }
   .fk-plazo strong { color: var(--ink); font-weight: 600; }
   .fk-preview__txt strong { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }

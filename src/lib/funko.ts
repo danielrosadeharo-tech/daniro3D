@@ -35,7 +35,7 @@ const W = { normal: 40, pequeno: 25 };
 const H = { normal: 52, pequeno: 52 * 0.625 }; // la pequeña es la normal a escala 0,625
 
 /** Silueta de Funko: cabeza grande con dos ojos, brazos, cuerpo y pies. Origen arriba a la izquierda. */
-function figura(x: number, y: number, tipo: 'normal' | 'pequeno', extra = '') {
+export function figura(x: number, y: number, tipo: 'normal' | 'pequeno', extra = '') {
   const k = tipo === 'normal' ? 1 : 0.625;
   // La animación de entrada va en un grupo aparte: si tocara el mismo <g> que lleva translate/scale,
   // cambiaría el origen de la escala y las figuras pequeñas se quedarían descolocadas.
