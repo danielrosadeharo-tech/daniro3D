@@ -6,18 +6,21 @@ import { svgCaja } from '../lib/funko';
 import { svgLegos } from '../lib/lego';
 import { svgCopas } from '../lib/copa';
 import { svgBola } from '../lib/bola';
+import { svgCajonera } from '../lib/cajonera';
 interface Props { p: Producto; prioridad?: boolean; mostrarCategoria?: boolean; nivel?: 'h2' | 'h3' }
 const { prioridad = false, mostrarCategoria = true, nivel = 'h3' } = Astro.props;
 const C = catalogoEn(idiomaDe(Astro.url));
 const p = C.loc(Astro.props.p);
 // Los personalizados con varias opciones enseñan un dibujo que, con el cursor encima, va pasando por ellas:
-// el Funko añade normales y pequeños a la caja; el Lego y la copa alternan entre sus dos tamaños; la bola de Navidad se apaga y se enciende.
-const dibujo = p.slug === 'funko-personalizado' ? 'funko' : p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : p.slug === 'bola-navidad-personalizada' ? 'bola' : null;
+// el Funko añade normales y pequeños a la caja; el Lego y la copa alternan entre sus dos tamaños; la bola de Navidad se apaga y se enciende;
+// la cajonera de aviario pasa de 16 a 32 cajones, añade el anillero y enseña que se puede pedir otro número.
+const dibujo = p.slug === 'funko-personalizado' ? 'funko' : p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : p.slug === 'bola-navidad-personalizada' ? 'bola' : p.slug === 'cajonera-huevos-aviario' && p.variantes.length > 1 ? 'cajonera' : null;
 const altDibujo = {
   funko: C.t('Dibujo de la caja a medida con un Funko normal', 'Drawing of the made-to-measure box with one regular Funko', 'Dessin de la boîte sur mesure avec un Funko normal'),
   lego: C.t('Dibujo de las dos tallas del Lego personalizado: 30 cm y 15 cm', 'Drawing of both custom Lego sizes: 30 cm and 15 cm', 'Dessin des deux tailles du Lego personnalisé : 30 cm et 15 cm'),
   copa: C.t('Dibujo de las dos copas personalizadas: 30 cm y 20 cm', 'Drawing of both custom trophies: 30 cm and 20 cm', 'Dessin des deux coupes personnalisées : 30 cm et 20 cm'),
   bola: C.t('Dibujo de una bola de Navidad iluminada con una foto', 'Drawing of a lit Christmas bauble with a photo', 'Dessin d’une boule de Noël lumineuse avec une photo'),
+  cajonera: C.t('Dibujo de una cajonera para aviario con 16 cajones numerados', 'Drawing of an aviary unit with 16 numbered drawers', 'Dessin d’un meuble pour volière à 16 tiroirs numérotés'),
 };
 const f = dibujo ? null : foto(p);
 const Tag = nivel;
@@ -34,6 +37,11 @@ const etiqueta = p.personalizacion.disponible
     {dibujo === 'bola' && (
       <div class="card__dibujo card__dibujo--panel">
         <div class="card__panel" set:html={svgBola(true, altDibujo.bola)} />
+      </div>
+    )}
+    {dibujo === 'cajonera' && (
+      <div class="card__dibujo card__dibujo--panel">
+        <div class="card__panel" set:html={svgCajonera('16', false, altDibujo.cajonera, C.t('TU AVIARIO', 'YOUR AVIARY', 'VOTRE VOLIÈRE'))} />
       </div>
     )}
     {(dibujo === 'lego' || dibujo === 'copa') && (
@@ -78,7 +86,7 @@ const etiqueta = p.personalizacion.disponible
 
   .card__dibujo--panel { padding: 10%; }
   .card__panel { width: 100%; aspect-ratio: 720 / 767; border-radius: 9%/8.5%; background: var(--accent); display: grid; place-items: center; padding: 4%; }
-  .card__panel :global(svg.lg), .card__panel :global(svg.bola) { display: block; width: 100%; height: 100%; }
+  .card__panel :global(svg.lg), .card__panel :global(svg.bola), .card__panel :global(svg.caj) { display: block; width: 100%; height: 100%; }
   .card__panel :global(.lg-fig) { fill: #fbf4f2; transition: opacity 260ms var(--ease-out); }
   .card__panel :global(.lg-hueco) { fill: var(--accent); }
   .card__panel :global(.lg-boca) { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
@@ -105,7 +113,9 @@ const etiqueta = p.personalizacion.disponible
 
   // Con el cursor (o el foco del teclado) encima, el dibujo va pasando por las opciones; al salir vuelve al principio.
   // En móvil no hay cursor: va solo mientras la tarjeta se ve en pantalla.
-  const PASO = { funko: 750, lego: 1000, copa: 1000, bola: 900 } as const;
+  const PASO = { funko: 750, lego: 1000, copa: 1000, bola: 900, cajonera: 1200 } as const;
+  // Cajonera: [cajones, anillero] de cada paso
+  const PASOS_CAJONERA = [['16', 'no'], ['32', 'no'], ['32', 'si'], ['otro', 'no']] as const;
   const opcionesFunko = composiciones(); // 1+0, 1+1, 1+2, 1+3, 2+0, 2+1
   const l = idiomaDocumento();
   const sinCursor = matchMedia('(hover: none)');
@@ -133,6 +143,8 @@ const etiqueta = p.personalizacion.disponible
         prev = { n, s };
       } else if (svg && bola) {
         svg.dataset.luz = paso % 2 === 0 ? 'on' : 'off';
+      } else if (svg && tipo === 'cajonera') {
+        [svg.dataset.sel, svg.dataset.anillero] = PASOS_CAJONERA[paso % PASOS_CAJONERA.length];
       } else if (svg) {
         svg.dataset.sel = paso % 2 === 0 ? 'grande' : 'peque';
       }
@@ -147,6 +159,7 @@ const etiqueta = p.personalizacion.disponible
       window.clearInterval(reloj); reloj = undefined;
       if (tipo === 'funko') { prev = { n: 1, s: 0 }; pintar(0); }
       else if (svg && bola) svg.dataset.luz = 'on';
+      else if (tipo === 'cajonera') pintar(0);
       else if (svg) svg.dataset.sel = 'ambas';
     };
     // En móvil manda la visibilidad: tocar la tarjeta (foco) no la para mientras siga en pantalla

@@ -15,6 +15,7 @@ import { rutasProducto } from '../../lib/rutas';
 import { FUNKO } from '../../lib/funko';
 import { svgLegos, figuraDeTalla } from '../../lib/lego';
 import { svgCopas, figuraDeTallaCopa } from '../../lib/copa';
+import { svgCajonera, selDeCajones, PRECIO_ANILLERO } from '../../lib/cajonera';
 import { idiomaDe } from '../../i18n';
 
 export const getStaticPaths = rutasProducto;
@@ -39,10 +40,18 @@ const elegirColor = Boolean(p.colorAElegir) && colores.length > 1;
 const materiales = p.materiales;
 const precioBase = consultar ? null : (p.variantes[0]?.precio ?? p.precio.importe);
 const esFunko = p.configurador === 'funko';
-// El Lego personalizado enseña un dibujo con las dos tallas a escala que resalta la elegida
-const vista = variantes.length > 1 ? (p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : null) : null;
+// El Lego y la copa personalizados enseñan un dibujo con las dos tallas a escala que resalta la elegida;
+// la cajonera de aviario, uno con los cajones elegidos y el anillero si se añade.
+const vista = variantes.length > 1 ? (p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : p.slug === 'cajonera-huevos-aviario' ? 'cajonera' : null) : null;
+const esCajonera = vista === 'cajonera';
 const figuraDe = (nombre: string) => (vista === 'copa' ? figuraDeTallaCopa(nombre) : figuraDeTalla(nombre));
-const figuraInicial = vista ? figuraDe(variantes[0].nombre) : 'grande';
+const figuraInicial = vista && !esCajonera ? figuraDe(variantes[0].nombre) : 'grande';
+const textoCajonera = {
+  '16': t('Cajonera de 16 cajones', '16-drawer unit', 'Meuble à 16 tiroirs'),
+  '32': t('Cajonera de 32 cajones', '32-drawer unit', 'Meuble à 32 tiroirs'),
+  otro: t('Cajonera con otro número de cajones', 'Unit with a different number of drawers', 'Meuble avec un autre nombre de tiroirs'),
+  anillero: t('con anillero', 'with ring holder', 'avec porte-bagues'),
+};
 const textoVista = vista === 'copa'
   ? { titulo: t('Dibujo de las dos copas a escala: 30 cm y 20 cm', 'Drawing of both trophies to scale: 30 cm and 20 cm', 'Dessin des deux coupes à l’échelle : 30 cm et 20 cm'), grande: t('Copa de 30 cm', '30 cm trophy', 'Coupe de 30 cm'), peque: t('Copa de 20 cm', '20 cm trophy', 'Coupe de 20 cm') }
   : { titulo: t('Dibujo de las dos tallas a escala: 30 cm y 15 cm', 'Drawing of both sizes to scale: 30 cm and 15 cm', 'Dessin des deux tailles à l’échelle : 30 cm et 15 cm'), grande: t('Figura de 30 cm', '30 cm figure', 'Figurine de 30 cm'), peque: t('Figura de 15 cm', '15 cm figure', 'Figurine de 15 cm') };
@@ -67,17 +76,28 @@ const msgWa = t(
   `Hi! I'm interested in "${p.nombre}" (${url}). Could you give me a price and lead time?`,
   `Bonjour ! « ${p.nombre} » m'intéresse (${url}). Pouvez-vous m'indiquer le prix et le délai ?`,
 );
+// Cajonera: el mensaje de WhatsApp lleva los cajones, el anillero y el nombre que ha escrito el cliente
+const msgCajonera = t(
+  `¡Hola! Me interesa «${p.nombre}» (${url}).\n{opciones}\n{pregunta}`,
+  `Hi! I'm interested in "${p.nombre}" (${url}).\n{opciones}\n{pregunta}`,
+  `Bonjour ! « ${p.nombre} » m'intéresse (${url}).\n{opciones}\n{pregunta}`,
+);
 // La línea de la cesta guarda la ruta española (la cesta la enseña con el prefijo del idioma de cada página)
 const datos = { slug: p.slug, nombre: p.nombre, url: urlProductoEs(p), imagen: miniatura, precio: precioBase, funko: esFunko };
 // Las opciones del pedido se guardan con nombres legibles en el idioma del cliente
-const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color', 'Colour', 'Couleur'), material: t('Material', 'Material', 'Matière') };
+const nombreOpcion = { tamano: esCajonera ? t('Número de cajones', 'Number of drawers', 'Nombre de tiroirs') : t('Tamaño', 'Size', 'Taille'), color: t('Color', 'Colour', 'Couleur'), material: t('Material', 'Material', 'Matière') };
 ---
 <Base title={`${p.nombre} · ${C.textoPrecio(p)}`} description={descripcionMeta(p, l, C.textoPrecio)} image={foto(p).src} jsonLd={[productoLd(p, ldImgs, C.urlProducto), migasLd(migas)]}>
   <div class="wrap ficha-top"><Migas items={migas} /></div>
 
   <article class="wrap ficha">
     <div class="ficha__gal">
-      {vista ? (
+      {esCajonera ? (
+        <figure class="lego-vista" data-cajonera>
+          <Fragment set:html={svgCajonera(selDeCajones(variantes[0].nombre), false, t('Dibujo de la cajonera con los cajones elegidos', 'Drawing of the unit with the chosen drawers', 'Dessin du meuble avec les tiroirs choisis'), t('TU AVIARIO', 'YOUR AVIARY', 'VOTRE VOLIÈRE'))} />
+          <figcaption class="sr-only" aria-live="polite" data-cajonera-txt={JSON.stringify(textoCajonera)}>{textoCajonera[selDeCajones(variantes[0].nombre)]}</figcaption>
+        </figure>
+      ) : vista ? (
         <figure class="lego-vista" data-lego>
           <Fragment set:html={vista === 'copa' ? svgCopas(figuraInicial, textoVista.titulo) : svgLegos(figuraInicial, textoVista.titulo)} />
           <figcaption class="sr-only" aria-live="polite" data-lego-txt data-grande={textoVista.grande} data-peque={textoVista.peque}>{figuraInicial === 'grande' ? textoVista.grande : textoVista.peque}</figcaption>
@@ -89,7 +109,7 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
       <header class="ficha__head">
         <a class="ficha__cat" href={C.urlCategoria(cat)}>{cat.nombre}</a>
         <h1>{p.nombre}</h1>
-        <p class="ficha__precio precio" data-precio-txt aria-live="polite" data-consultar={t('Precio a consultar', 'Price on request', 'Prix sur demande')} data-desde={p.precio.tipo === 'desde' && !esFunko ? t('Desde', 'From', 'À partir de') : undefined}>{C.textoPrecio(p)}</p>
+        <p class="ficha__precio precio" data-precio-txt aria-live="polite" data-consultar={t('Precio a consultar', 'Price on request', 'Prix sur demande')} data-desde={p.precio.tipo === 'desde' && !esFunko && !esCajonera ? t('Desde', 'From', 'À partir de') : undefined}>{C.textoPrecio(p)}</p>
         <p class="ficha__corta">{p.descripcionCorta}</p>
       </header>
 
@@ -120,8 +140,25 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
             <legend>{nombreOpcion.tamano}</legend>
             <div class="chips">
               {variantes.map((v, i) => (
-                <label class="chip"><input type="radio" name={nombreOpcion.tamano} value={C.voc(v.nombre)} data-precio={v.precio ?? ''} data-figura={vista ? figuraDe(v.nombre) : undefined} checked={i === 0} /><span>{C.voc(v.nombre)} <small>{v.precio != null ? C.euros(v.precio) : t('a consultar', 'on request', 'sur demande')}</small></span></label>
+                <label class="chip"><input type="radio" name={nombreOpcion.tamano} value={C.voc(v.nombre)} data-precio={v.precio ?? ''} data-figura={vista && !esCajonera ? figuraDe(v.nombre) : undefined} data-cajones={esCajonera ? selDeCajones(v.nombre) : undefined} checked={i === 0} /><span>{C.voc(v.nombre)} <small>{v.precio != null ? C.euros(v.precio) : t('a consultar', 'on request', 'sur demande')}</small></span></label>
               ))}
+            </div>
+          </fieldset>
+        )}
+
+        {esCajonera && (
+          <div class="field" data-otro hidden>
+            <label for="cajones">{t('¿Cuántos cajones necesitas?', 'How many drawers do you need?', 'Combien de tiroirs vous faut-il ?')}</label>
+            <input class="input otro__n" id="cajones" type="number" inputmode="numeric" min="1" max="500" step="1" data-cajones-n data-unidad={t('cajones', 'drawers', 'tiroirs')} placeholder={t('Ej.: 48', 'E.g.: 48', 'Ex. : 48')} aria-describedby="cajones-hint" />
+            <p class="hint" id="cajones-hint">{t('Dinos cuántos y te damos el precio.', 'Tell us how many and we will give you a price.', 'Dites-nous combien et nous vous donnerons le prix.')}</p>
+          </div>
+        )}
+        {esCajonera && (
+          <fieldset class="opcion">
+            <legend>{t('Anillero', 'Ring holder', 'Porte-bagues')} <span class="opcion__hint">{t('módulo a juego, al lado, con varillas para las anillas', 'matching side module with rods for the leg rings', 'module assorti, sur le côté, avec des tiges pour les bagues')}</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name={t('Anillero', 'Ring holder', 'Porte-bagues')} value={t('No', 'No', 'Non')} data-anillero="no" checked /><span>{t('Sin anillero', 'Without', 'Sans')}</span></label>
+              <label class="chip"><input type="radio" name={t('Anillero', 'Ring holder', 'Porte-bagues')} value={t('Sí', 'Yes', 'Oui')} data-anillero="si" data-suma={PRECIO_ANILLERO} /><span>{t('Con anillero', 'With ring holder', 'Avec porte-bagues')} <small>+{C.euros(PRECIO_ANILLERO)}</small></span></label>
             </div>
           </fieldset>
         )}
@@ -168,6 +205,8 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
         </div>
         {consultar || porWhatsApp ? (
           <button class="btn btn--secondary btn--block" type="submit">{t('Añadir a la cesta y pedir junto con más cosas', 'Add to basket and order with other items', "Ajouter au panier et commander avec d'autres articles")}</button>
+        ) : esCajonera ? (
+          <a class="btn btn--secondary btn--block" href={enlaceWhatsApp(msgWa)} data-wa-cajonera={msgCajonera} data-pedir={t('Pedir precio por WhatsApp', 'Ask for a price on WhatsApp', 'Demander le prix sur WhatsApp')} target="_blank" rel="noopener"><WhatsAppIcon /><span data-wa-txt>{t('Preguntar por WhatsApp', 'Ask on WhatsApp', 'Demander sur WhatsApp')}</span></a>
         ) : (
           <a class="btn btn--secondary btn--block" href={enlaceWhatsApp(msgWa)} target="_blank" rel="noopener"><WhatsAppIcon />{t('Preguntar por WhatsApp', 'Ask on WhatsApp', 'Demander sur WhatsApp')}</a>
         )}
@@ -216,7 +255,7 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
   /* En una columna, más bajo: así el selector de tamaño queda cerca del dibujo */
   @media (max-width: 899px) { .lego-vista { aspect-ratio: 4 / 3; } }
   @media (max-width: 767px) { .lego-vista { border-radius: 0; } }
-  .lego-vista :global(svg.lg) { display: block; width: 100%; height: 100%; }
+  .lego-vista :global(svg.lg), .lego-vista :global(svg.caj) { display: block; width: 100%; height: 100%; }
   .lego-vista :global(.lg-fig) { fill: #fbf4f2; transition: opacity 260ms var(--ease-out); }
   .lego-vista :global(.lg-hueco) { fill: var(--accent); }
   .lego-vista :global(.lg-boca) { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
@@ -242,6 +281,7 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
   .opcion { display: grid; gap: var(--s-3); }
   .opcion legend { margin-bottom: var(--s-3); }
   .opcion__hint { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  .otro__n { max-width: 12rem; }
   .funko { display: grid; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--card); }
   .funko__resumen { font-weight: 560; }
   .comprar { display: flex; gap: var(--s-3); align-items: stretch; }
@@ -271,6 +311,7 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
   const precioTxt = document.querySelector<HTMLElement>('[data-precio-txt]')!;
   const out = form.querySelector<HTMLOutputElement>('[data-cantidad]')!;
   const minus = form.querySelector<HTMLButtonElement>('[data-q="-1"]')!;
+  const cajonesN = form.querySelector<HTMLInputElement>('[data-cajones-n]');
   let cantidad = 1;
 
   function funko() {
@@ -297,6 +338,9 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
       opciones[k] = String(v);
       const el = form.querySelector<HTMLInputElement>(`input[name="${CSS.escape(k)}"]:checked`);
       if (el?.dataset.precio !== undefined) precio = el.dataset.precio === '' ? null : Number(el.dataset.precio);
+      if (el?.dataset.suma && precio != null) precio += Number(el.dataset.suma);
+      // Cajonera con otro número de cajones: se guarda el número que ha escrito
+      if (el?.dataset.cajones === 'otro' && cajonesN && Number(cajonesN.value) >= 1) opciones[k] = `${Math.round(Number(cajonesN.value))} ${cajonesN.dataset.unidad}`;
     }
     return { precio, opciones };
   }
@@ -311,6 +355,42 @@ const nombreOpcion = { tamano: t('Tamaño', 'Size', 'Taille'), color: t('Color',
     txt.textContent = txt.dataset[fig] ?? '';
   }
   form.addEventListener('change', pintarLego);
+
+  // Cajonera de aviario: el dibujo enseña los cajones elegidos y el anillero; con otro número de cajones manda pedir precio
+  const cajonera = document.querySelector<HTMLElement>('[data-cajonera]');
+  function pintarCajonera() {
+    if (!cajonera) return;
+    const sel = form.querySelector<HTMLInputElement>('input[data-cajones]:checked')!.dataset.cajones!;
+    const conAnillero = form.querySelector<HTMLInputElement>('input[data-anillero]:checked')!.dataset.anillero!;
+    const svg = cajonera.querySelector('svg')!;
+    svg.dataset.sel = sel; svg.dataset.anillero = conAnillero;
+    const n = Math.round(Number(cajonesN?.value));
+    svg.querySelector('[data-otro-n]')!.textContent = n >= 1 && n <= 999 ? String(n) : '?';
+    const txt = cajonera.querySelector<HTMLElement>('[data-cajonera-txt]')!;
+    const textos = JSON.parse(txt.dataset.cajoneraTxt!);
+    const frase = conAnillero === 'si' ? `${textos[sel]}, ${textos.anillero}` : textos[sel];
+    if (txt.textContent !== frase) txt.textContent = frase;
+    form.querySelector<HTMLElement>('[data-otro]')!.hidden = sel !== 'otro';
+    const wa = form.querySelector<HTMLAnchorElement>('[data-wa-cajonera]');
+    if (!wa) return;
+    const { precio, opciones } = actual();
+    const pers = (form.querySelector<HTMLTextAreaElement>('[name="personalizacion"]')?.value ?? '').trim();
+    const lineas = Object.entries(opciones).map(([k, v]) => `${k}: ${v}`);
+    if (precio != null) lineas.push(`${t('Precio', 'Price', 'Prix')}: ${euros(precio)}`);
+    if (pers) lineas.push(`${t('Personalización', 'Personalisation', 'Personnalisation')}: ${pers}`);
+    const u = new URL(wa.href);
+    u.searchParams.set('text', wa.dataset.waCajonera!.replace('{opciones}', () => lineas.join('\n')).replace('{pregunta}', precio == null
+      ? t('¿Me dais precio y plazo?', 'Could you give me a price and lead time?', "Pouvez-vous m'indiquer le prix et le délai ?")
+      : t('¿Me confirmáis el plazo?', 'Could you confirm the lead time?', 'Pouvez-vous me confirmer le délai ?')));
+    wa.href = u.toString();
+    const etiqueta = wa.querySelector<HTMLElement>('[data-wa-txt]')!;
+    etiqueta.dataset.normal ??= etiqueta.textContent!;
+    etiqueta.textContent = precio == null ? wa.dataset.pedir! : etiqueta.dataset.normal;
+    wa.classList.toggle('btn--secondary', precio != null);
+    form.querySelector('.comprar__main')!.classList.toggle('btn--secondary', precio == null);
+  }
+  form.addEventListener('input', pintarCajonera);
+  pintarCajonera();
 
   // Copa personalizada: el enlace de WhatsApp lleva el tamaño y el precio elegidos
   const waDiseno = form.querySelector<HTMLAnchorElement>('[data-wa-diseno]');

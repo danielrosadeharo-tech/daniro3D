@@ -891,27 +891,21 @@
       }
     },
     "cajonera-huevos-aviario": {
-      "huella": "a8a2mr",
+      "huella": "qmw0lt",
       "en": {
         "nombre": "Personalised aviary egg drawer unit",
-        "descripcionCorta": "16 numbered drawers for eggs, with your aviary's name.",
-        "descripcionLarga": "Wall-mounted unit with 16 numbered drawers to keep the eggs from each nest apart and keep track of them. It carries your aviary's name in raised black letters and a bird silhouette cut into the back panel, with two slots to hang it. On top there is an open tray for notes or tools, and each drawer pulls all the way out by its half-moon handle.",
+        "descripcionCorta": "16 or 32 numbered drawers for eggs, with your aviary's name and a ring holder if you want one.",
+        "descripcionLarga": "Wall-mounted unit with numbered drawers to keep the eggs from each nest apart and keep track of them. Choose 16 drawers, 32 in two modules, or tell us how many you need and we will give you a price. It carries your aviary's name and, if you like, a matching ring holder at the side, with rods to keep the leg rings to hand. Each drawer pulls all the way out by its half-moon handle.",
         "alts": [
-          "Personalised aviary egg drawer unit",
-          "Personalised aviary egg drawer unit",
-          "Personalised aviary egg drawer unit",
-          "Personalised aviary egg drawer unit"
+          "Drawing of an aviary unit with 32 numbered drawers and a ring holder"
         ]
       },
       "fr": {
         "nombre": "Tiroirs à œufs personnalisés pour volière",
-        "descripcionCorta": "16 tiroirs numérotés pour les œufs, au nom de votre volière.",
-        "descripcionLarga": "Meuble mural à 16 tiroirs numérotés pour séparer et suivre les œufs de chaque nid. Il porte le nom de votre volière en lettres noires en relief et une silhouette d’oiseau découpée dans le dossier, avec deux encoches pour l’accrocher. En haut, un bac ouvert accueille notes ou ustensiles, et chaque tiroir sort entièrement grâce à sa poignée en demi-lune.",
+        "descripcionCorta": "16 ou 32 tiroirs numérotés pour les œufs, au nom de votre volière, avec porte-bagues en option.",
+        "descripcionLarga": "Meuble mural à tiroirs numérotés pour séparer et suivre les œufs de chaque nid. Choisissez 16 tiroirs, 32 en deux modules, ou dites-nous combien il vous en faut et nous vous donnerons le prix. Il porte le nom de votre volière et, si vous le souhaitez, un porte-bagues assorti sur le côté, avec des tiges pour garder les bagues à portée de main. Chaque tiroir sort entièrement grâce à sa poignée en demi-lune.",
         "alts": [
-          "Tiroirs à œufs personnalisés pour volière",
-          "Tiroirs à œufs personnalisés pour volière",
-          "Tiroirs à œufs personnalisés pour volière",
-          "Tiroirs à œufs personnalisés pour volière"
+          "Dessin d’un meuble pour volière à 32 tiroirs numérotés avec porte-bagues"
         ]
       }
     },
@@ -1549,29 +1543,29 @@
       }
     },
     "cajonera-aviario-32-cajones": {
-      "huella": "vcbijx",
+      "huella": "1cl2o1",
       "en": {
         "nombre": "32-drawer unit for an aviary",
-        "descripcionCorta": "32 numbered drawers, a sign with two canaries and a matching stick holder.",
-        "descripcionLarga": "An order for an aviary with 32 pairs: a blue unit with 32 numbered drawers, one per pair, in two modules of 16. On top is a raised sign with the aviary's name, the breeder number, a crown and two canaries. Beside it, a black stick holder with the same design.",
+        "descripcionCorta": "32 numbered drawers, a sign with two canaries and a matching ring holder.",
+        "descripcionLarga": "An order for an aviary with 32 pairs: a blue unit with 32 numbered drawers, one per pair, in two modules of 16. On top is a raised sign with the aviary's name, the breeder number, a crown and two canaries. Beside it, a black ring holder with the same design, with rods for the leg rings.",
         "alts": [
-          "Blue 32-drawer aviary unit with its stick holder (name covered)",
+          "Blue 32-drawer aviary unit with its ring holder (name covered)",
           "Sign on the unit with two canaries and a crown (name covered)",
           "Drawer number 27, open",
-          "Black stick holder matching the unit (name covered)",
+          "Black ring holder matching the unit (name covered)",
           "Top module with drawers 1 to 16 (name covered)",
           "The whole unit seen from the front (name covered)"
         ]
       },
       "fr": {
         "nombre": "Meuble à 32 tiroirs pour volière",
-        "descripcionCorta": "32 tiroirs numérotés, une enseigne avec deux canaris et un porte-bâtonnets assorti.",
-        "descripcionLarga": "Commande pour une volière de 32 couples : meuble bleu à 32 tiroirs numérotés, un par couple, en deux modules de 16. En haut, une enseigne en relief avec le nom de la volière, le numéro d'éleveur, une couronne et deux canaris. À côté, un porte-bâtonnets noir au même motif.",
+        "descripcionCorta": "32 tiroirs numérotés, une enseigne avec deux canaris et un porte-bagues assorti.",
+        "descripcionLarga": "Commande pour une volière de 32 couples : meuble bleu à 32 tiroirs numérotés, un par couple, en deux modules de 16. En haut, une enseigne en relief avec le nom de la volière, le numéro d'éleveur, une couronne et deux canaris. À côté, un porte-bagues noir au même motif, avec des tiges pour les bagues.",
         "alts": [
-          "Meuble bleu à 32 tiroirs pour volière avec son porte-bâtonnets (nom masqué)",
+          "Meuble bleu à 32 tiroirs pour volière avec son porte-bagues (nom masqué)",
           "Enseigne du meuble avec deux canaris et une couronne (nom masqué)",
           "Tiroir numéro 27 ouvert",
-          "Porte-bâtonnets noir assorti au meuble (nom masqué)",
+          "Porte-bagues noir assorti au meuble (nom masqué)",
           "Module du haut avec les tiroirs 1 à 16 (nom masqué)",
           "Le meuble complet vu de face (nom masqué)"
         ]
@@ -1654,6 +1648,31 @@
           "Poké Balls Mewtwo et Riolu sur leur présentoir, chacune avec sa carte",
           "Poké Ball Mewtwo sur son présentoir avec une carte",
           "Poké Ball Riolu sur son présentoir avec une carte"
+        ]
+      }
+    },
+    "cajonera-aviario-16-cajones": {
+      "huella": "1lnh70i",
+      "en": {
+        "nombre": "16-drawer unit for an aviary",
+        "descripcionCorta": "16 numbered drawers, with the aviary's name and a bird cut into the back panel.",
+        "descripcionLarga": "An order for an aviary: a green wall-mounted unit with 16 numbered drawers to keep the eggs from each nest apart. It carries the aviary's name in raised black letters and a bird silhouette cut into the back panel, with two slots to hang it. On top there is an open tray for notes or tools.",
+        "alts": [
+          "Green 16-drawer aviary unit (name covered)",
+          "The tray on top and the bird cut into the back panel (name covered)",
+          "The unit seen from the side (name covered)",
+          "Drawer number 6, open (name covered)"
+        ]
+      },
+      "fr": {
+        "nombre": "Meuble à 16 tiroirs pour volière",
+        "descripcionCorta": "16 tiroirs numérotés, avec le nom de la volière et un oiseau découpé dans le dossier.",
+        "descripcionLarga": "Commande pour une volière : meuble mural vert à 16 tiroirs numérotés pour séparer les œufs de chaque nid. Il porte le nom de la volière en lettres noires en relief et une silhouette d’oiseau découpée dans le dossier, avec deux encoches pour l’accrocher. En haut, un bac ouvert accueille notes ou ustensiles.",
+        "alts": [
+          "Meuble vert à 16 tiroirs pour volière (nom masqué)",
+          "Le bac du haut et l’oiseau découpé dans le dossier (nom masqué)",
+          "Le meuble vu de côté (nom masqué)",
+          "Tiroir numéro 6 ouvert (nom masqué)"
         ]
       }
     }
@@ -1747,12 +1766,12 @@
       "en": {
         "nombre": "Aviary drawers",
         "titulo": "Egg drawers for aviaries",
-        "descripcion": "Wall-mounted units with 16 numbered drawers to keep eggs in, with your aviary's name. €60."
+        "descripcion": "Wall-mounted units with 16, 32 or as many drawers as you need, numbered to keep the eggs in, with your aviary's name and an optional ring holder. From €60."
       },
       "fr": {
         "nombre": "Tiroirs de volière",
         "titulo": "Tiroirs à œufs pour volière",
-        "descripcion": "Meubles muraux à 16 tiroirs numérotés pour ranger les œufs, au nom de votre volière. 60 €."
+        "descripcion": "Meubles muraux à 16, 32 ou autant de tiroirs que nécessaire, numérotés pour ranger les œufs, au nom de votre volière et avec porte-bagues en option. Dès 60 €."
       }
     },
     "tarjetas": {
@@ -2016,6 +2035,22 @@
     "Dinos si la quieres de Mewtwo o de Riolu.": {
       "en": "Tell us whether you want Mewtwo or Riolu.",
       "fr": "Dites-nous si vous la voulez en Mewtwo ou en Riolu."
+    },
+    "16 cajones": {
+      "en": "16 drawers",
+      "fr": "16 tiroirs"
+    },
+    "32 cajones": {
+      "en": "32 drawers",
+      "fr": "32 tiroirs"
+    },
+    "Otro número": {
+      "en": "Another number",
+      "fr": "Autre nombre"
+    },
+    "Escribe el nombre de tu aviario tal como quieres que salga y los colores que prefieres.": {
+      "en": "Write your aviary's name exactly as you want it to appear, and the colours you prefer.",
+      "fr": "Écrivez le nom de votre volière tel que vous souhaitez le voir, ainsi que les couleurs que vous préférez."
     }
   }
 }

@@ -10,6 +10,7 @@ import { idiomaDe } from '../i18n';
 import { FUNKO, svgCaja } from '../lib/funko';
 import { svgLegos } from '../lib/lego';
 import { svgCopas } from '../lib/copa';
+import { svgCajonera } from '../lib/cajonera';
 
 const C = catalogoEn(idiomaDe(Astro.url));
 const t = C.t;
@@ -97,9 +98,9 @@ const orgLd = {
       </div>
       <ul class="cats__grid">
         {C.categorias.map((c, i) => {
-          // Funkos, Legos y Copas enseñan el dibujo de su personalizado (la caja con un Funko; las dos tallas), no un encargo real
+          // Funkos, Legos, Copas y Cajoneras enseñan el dibujo de su personalizado (la caja con un Funko; las dos tallas), no un encargo real
           const esFunkos = c.slug === 'funkos';
-          const panel = c.slug === 'legos' ? svgLegos('ambas', '') : c.slug === 'copas' ? svgCopas('ambas', '') : null;
+          const panel = c.slug === 'legos' ? svgLegos('ambas', '') : c.slug === 'copas' ? svgCopas('ambas', '') : c.slug === 'cajoneras' && (C.producto('cajonera-huevos-aviario')?.variantes.length ?? 0) > 1 ? svgCajonera('32', true, '', t('TU AVIARIO', 'YOUR AVIARY', 'VOTRE VOLIÈRE')) : null;
           const pf = C.producto(c.portada);
           const f = pf ? foto(pf) : null;
           const desde = c.enlace ? null : C.desdeCategoria(c.slug);
@@ -224,6 +225,8 @@ const orgLd = {
   /* Funkos: el dibujo de la caja entero, encima del texto, sin el degradado oscuro de las fotos */
   .cat-tile--dibujo { background: var(--surface); }
   .cat-tile__caja { position: absolute; inset: var(--s-5) var(--s-5) 92px; display: grid; place-items: center; z-index: -1; transition: transform 500ms var(--ease-out); }
+  /* En las pequeñas el nombre puede ocupar dos líneas (Cajoneras de aviario) */
+  .cat-tile:not(.cat-tile--grande) .cat-tile__caja { inset: var(--s-4) var(--s-4) calc(2 * 1.15 * clamp(1.25rem, 1rem + 1vw, 1.875rem) + 58px); }
   .cat-tile__caja :global(svg) { display: block; width: auto; height: 100%; max-width: 100%; }
   .cat-tile__caja :global(.fk-marco) { fill: var(--accent); }
   .cat-tile__caja :global(.fk-ventana) { fill: #fbf4f2; }
@@ -233,7 +236,7 @@ const orgLd = {
   /* Legos: el panel verde con las dos tallas, como en la tarjeta del Lego personalizado */
   .cat-tile__caja:has(.cat-tile__panel) { container-type: size; }
   .cat-tile__panel { height: min(100cqh, 100cqw * 767 / 720); aspect-ratio: 720 / 767; border-radius: 9% / 8.5%; background: var(--accent); display: grid; place-items: center; padding: 4%; }
-  .cat-tile__panel :global(svg.lg) { display: block; width: 100%; height: 100%; }
+  .cat-tile__panel :global(svg.lg), .cat-tile__panel :global(svg.caj) { display: block; width: 100%; height: 100%; }
   .cat-tile__panel :global(.lg-fig) { fill: #fbf4f2; }
   .cat-tile__panel :global(.lg-hueco) { fill: var(--accent); }
   .cat-tile__panel :global(.lg-boca) { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }

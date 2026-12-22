@@ -117,7 +117,8 @@ export function opciones(productos: Producto[], piezas: Ajustes['piezas'], img: 
     const vs = p.variantes?.length ? p.variantes : [null];
     for (const v of vs) {
       const clave = claveDe(p.slug, v?.nombre);
-      const d = piezas[clave];
+      // Si la pieza no tenía tamaños cuando se apuntó su peso, vale para el primero
+      const d = v && v === vs[0] ? { ...piezas[p.slug], ...piezas[clave] } : piezas[clave];
       out.push({
         clave, nombre: v ? `${p.nombre} · ${v.nombre}` : p.nombre, precio: v ? v.precio : base, tipo: p.categoria, img: img(p), propia: false,
         busca: normal(`${p.nombre} ${v?.nombre ?? ''} ${v?.nombre.replace(/\s/g, '') ?? ''} ${nombreCat(p.categoria)} ${(p.etiquetas ?? []).join(' ')}`),
