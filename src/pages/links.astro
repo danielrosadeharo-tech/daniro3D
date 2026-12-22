@@ -36,9 +36,9 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
   colorBarra="#310001"
   title={t(`${sitio.marca}: web, Vinted, Wallapop y WhatsApp`, `${sitio.marca}: website, Vinted, Wallapop and WhatsApp`, `${sitio.marca} : site, Vinted, Wallapop et WhatsApp`)}
   description={t(
-    'Todos los enlaces de Daniro 3D: el catálogo, los perfiles de Vinted y Wallapop, WhatsApp y los encargos a medida.',
-    'All the Daniro 3D links: the catalogue, the Vinted and Wallapop profiles, WhatsApp and custom orders.',
-    'Tous les liens de Daniro 3D : le catalogue, les profils Vinted et Wallapop, WhatsApp et les commandes sur mesure.',
+    'Taller de impresión 3D en Sevilla. Todos los enlaces de Daniro 3D: el catálogo, los perfiles de Vinted y Wallapop, WhatsApp y los encargos a medida.',
+    '3D printing workshop in Seville. All the Daniro 3D links: the catalogue, the Vinted and Wallapop profiles, WhatsApp and custom orders.',
+    'Atelier d\'impression 3D à Séville. Tous les liens de Daniro 3D : le catalogue, les profils Vinted et Wallapop, WhatsApp et les commandes sur mesure.',
   )}
 >
   <div class="lk">
@@ -46,7 +46,8 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
       <header class="lk-cab">
         <span class="lk-logo"><Logo soloDibujo /></span>
         <h1><span class="sr-only">{sitio.marca}</span><span aria-hidden="true">Daniro<small>Impresión 3D</small></span></h1>
-        <p>{t('Figuras, copas y regalos impresos en 3D. Personalizados con tu foto, nombre o logo.', '3D-printed figures, trophies and gifts. Personalised with your photo, name or logo.', 'Figurines, coupes et cadeaux imprimés en 3D. Personnalisés avec votre photo, nom ou logo.')}</p>
+        <p>{t('Somos un taller de impresión 3D en Sevilla. Hacemos Funkos personalizados, copas, figuras de pilotos, posavasos, llaveros, tarjetas NFC y piezas a medida, con tu foto, tu nombre o tu logo.', "We're a 3D printing workshop in Seville, Spain. We make custom Funkos, trophies, racing driver figures, coasters, keyrings, NFC cards and made-to-measure pieces, with your photo, name or logo.", 'Nous sommes un atelier d\'impression 3D à Séville, en Espagne. Nous fabriquons des Funkos personnalisés, des coupes, des figurines de pilotes, des sous-verres, des porte-clés, des cartes NFC et des pièces sur mesure, avec votre photo, votre nom ou votre logo.')}</p>
+        <p class="lk-dato">{t('Impreso bajo pedido · Envíos a toda la península', 'Printed to order · Shipping across mainland Spain', "Imprimé sur commande · Livraison dans toute l'Espagne péninsulaire")}</p>
       </header>
 
       <ul class="lk-lista">
@@ -121,7 +122,8 @@ const muestras = fotos.flatMap(([cat, slug, i]) => {
   .lk-logo :global(img) { width: auto; height: 128px; }
   .lk-cab h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; color: #c98f92; margin-bottom: var(--s-3); }
   .lk-cab h1 small { display: block; margin: 10px -0.42em 0 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.42em; color: #fff; }
-  .lk-cab p { max-width: 34ch; line-height: 1.45; color: #ecd0cf; }
+  .lk-cab p { max-width: 42ch; line-height: 1.45; color: #ecd0cf; }
+  .lk-cab .lk-dato { font-size: 0.9375rem; font-weight: 600; color: #fff; }
 
   .lk-lista { display: grid; gap: var(--s-3); }
   .lk-enlace { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; gap: var(--s-3); min-height: 68px; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3); border-radius: var(--r-lg); background: #fbf4f2; color: var(--ink); text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
