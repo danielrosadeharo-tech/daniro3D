@@ -13,6 +13,7 @@ const PAGINAS = [
   { ruta: 'funkos/caja-[comp].astro', paths: 'rutasCaja' },
   { ruta: 'encargos.astro' },
   { ruta: 'makerworld.astro' },
+  { ruta: 'redes.astro' },
   { ruta: 'sobre-nosotros.astro' },
   { ruta: 'envios.astro' },
   { ruta: 'devoluciones.astro' },

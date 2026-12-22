@@ -1,0 +1,112 @@
+---
+// Página para el enlace de la bio de Instagram y TikTok: las piezas que tienen anuncio en Vinted o en Wallapop,
+// por categorías, con un botón a cada anuncio. Sale sola de productos.json (los enlaces se ponen en el panel).
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { sitio, foto, catalogoEn, enlaceWhatsApp } from '../lib/catalogo';
+import { idiomaDe } from '../i18n';
+const l = idiomaDe(Astro.url);
+const C = catalogoEn(l);
+const t = C.t;
+
+const conAnuncio = C.productos.filter((p) => p.vinted || p.wallapop);
+const grupos = C.categorias
+  .map((c) => ({ c, piezas: conAnuncio.filter((p) => p.categoria === c.slug).toSorted((a, b) => Number(b.destacado) - Number(a.destacado)) }))
+  .filter((g) => g.piezas.length > 0);
+const whatsapp = enlaceWhatsApp(t('¡Hola! Vengo de vuestras redes y quería preguntar por una pieza.', 'Hi! I found you on social media and wanted to ask about a piece.', 'Bonjour ! Je viens de vos réseaux et je voulais vous demander une pièce.'));
+---
+<Base
+  title={t('Nuestras piezas en Vinted y Wallapop', 'Our pieces on Vinted and Wallapop', 'Nos pièces sur Vinted et Wallapop')}
+  description={t(
+    'Figuras, copas y regalos impresos en 3D: elige la pieza y cómprala en Vinted, en Wallapop o pídela por WhatsApp.',
+    'Figures, trophies and gifts printed in 3D: pick a piece and buy it on Vinted, on Wallapop or ask for it on WhatsApp.',
+    'Figurines, coupes et cadeaux imprimés en 3D : choisissez une pièce et achetez-la sur Vinted, sur Wallapop ou demandez-la sur WhatsApp.',
+  )}
+>
+  <div class="wrap page-head rd-head">
+    <h1>{t('Cómpralo en Vinted o en Wallapop', 'Buy it on Vinted or Wallapop', 'Achetez-le sur Vinted ou Wallapop')}</h1>
+    <p class="lead">{t(
+      `${conAnuncio.length} piezas impresas en 3D con anuncio en Vinted o en Wallapop. Elige la que quieras y cómprala donde prefieras.`,
+      `${conAnuncio.length} 3D-printed pieces listed on Vinted or Wallapop. Pick the one you want and buy it where you prefer.`,
+      `${conAnuncio.length} pièces imprimées en 3D en vente sur Vinted ou Wallapop. Choisissez celle qui vous plaît et achetez-la où vous préférez.`,
+    )}</p>
+    <ul class="rd-perfiles">
+      <li><a class="btn" href={sitio.vinted} target="_blank" rel="noopener">{t('Perfil de Vinted', 'Vinted profile', 'Profil Vinted')}</a></li>
+      <li><a class="btn" href={sitio.wallapop} target="_blank" rel="noopener">{t('Perfil de Wallapop', 'Wallapop profile', 'Profil Wallapop')}</a></li>
+      <li><a class="btn btn--secondary" href={whatsapp} target="_blank" rel="noopener"><WhatsAppIcon />WhatsApp</a></li>
+      <li><a class="btn btn--secondary" href={C.ruta('/encargos')}>{t('Encargo a medida', 'Custom order', 'Sur mesure')}</a></li>
+    </ul>
+    <nav class="rd-saltos" aria-label={t('Categorías', 'Categories', 'Catégories')}>
+      {grupos.map((g) => <a href={`#${g.c.slug}`}>{g.c.nombre} <span>{g.piezas.length}</span></a>)}
+    </nav>
+  </div>
+
+  {grupos.map((g, gi) => (
+    <section class="wrap rd-grupo" id={g.c.slug} aria-labelledby={`${g.c.slug}-h`}>
+      <h2 id={`${g.c.slug}-h`}>{g.c.nombre}</h2>
+      <ul class="grid-productos grid-productos--4">
+        {g.piezas.map((p, i) => {
+          const f = foto(p);
+          return (
+            <li>
+              <article class="card">
+                <div class="card__media">
+                  <Picture
+                    src={f.src}
+                    alt={f.alt}
+                    formats={['avif', 'webp']}
+                    widths={[240, 360, 480, 720]}
+                    sizes="(min-width: 1280px) 300px, (min-width: 768px) 30vw, 46vw"
+                    loading={gi === 0 && i < 2 ? 'eager' : 'lazy'}
+                  />
+                </div>
+                <div class="card__body">
+                  <h3 class="card__title"><a href={C.urlProducto(p)}>{p.nombre}</a></h3>
+                  <span class:list={['card__price precio', { 'card__price--consultar': p.precio.tipo === 'consultar' }]}>{C.textoPrecio(p)}</span>
+                </div>
+                <div class="rd-tiendas">
+                  {p.vinted && <a class="btn btn--secondary rd-tienda" href={p.vinted} target="_blank" rel="noopener" aria-label={`${p.nombre} ${t('en Vinted', 'on Vinted', 'sur Vinted')}`}>Vinted</a>}
+                  {p.wallapop && <a class="btn btn--secondary rd-tienda" href={p.wallapop} target="_blank" rel="noopener" aria-label={`${p.nombre} ${t('en Wallapop', 'on Wallapop', 'sur Wallapop')}`}>Wallapop</a>}
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <section class="section rd-fin">
+    <div class="wrap rd-fin__fila">
+      <h2>{t('¿Buscas otra cosa?', 'Looking for something else?', 'Vous cherchez autre chose ?')}</h2>
+      <p>{t('En la web está todo el catálogo, y si no está, te lo hacemos.', "The full catalogue is on the website, and if it isn't there, we'll make it.", "Tout le catalogue est sur le site, et s'il n'y est pas, nous le fabriquons.")}</p>
+      <div class="btn-row">
+        <a class="btn" href={C.ruta('/catalogo')}>{t('Ver todo el catálogo', 'See the full catalogue', 'Voir tout le catalogue')} <Icon name="flecha" /></a>
+        <a class="btn btn--secondary" href={C.ruta('/encargos')}>{t('Pedir un encargo', 'Request a custom order', 'Demander une pièce sur mesure')}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rd-head { padding-bottom: var(--s-6); }
+  .rd-perfiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); max-width: 720px; }
+  @media (min-width: 900px) { .rd-perfiles { display: flex; flex-wrap: wrap; max-width: none; } }
+  .rd-perfiles .btn { width: 100%; }
+  .rd-saltos { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+  .rd-saltos a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--s-4); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--t-small); font-weight: 560; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+  .rd-saltos a span { color: var(--muted); font-weight: 450; font-variant-numeric: tabular-nums; }
+  .rd-saltos a:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .rd-saltos a:hover { background: var(--accent-soft); } }
+  .rd-grupo { padding-block: var(--s-6) var(--s-7); border-top: 1px solid var(--line); scroll-margin-top: calc(var(--nav-h) + var(--s-3)); }
+  .rd-grupo h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); margin-bottom: var(--s-5); }
+  /* Los botones quedan por encima del enlace que cubre la tarjeta entera (.card__title a::after) */
+  .rd-tiendas { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s-2); }
+  .rd-tienda { min-height: 44px; padding-inline: var(--s-2); font-size: 0.9375rem; }
+  .rd-fin { background: var(--surface); }
+  .rd-fin__fila { display: grid; gap: var(--s-3); justify-items: start; }
+  .rd-fin h2 { font-size: 1.5rem; }
+  .rd-fin p { color: var(--muted); }
+</style>
