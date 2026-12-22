@@ -2,7 +2,7 @@
 // Descarga de Firestore los productos (y las categorías, si hay) y las fotos subidas desde el panel,
 // y los deja en src/data/*.json y src/assets/productos/<slug>/ para que Astro genere la web estática.
 // Si Firebase no está configurado o la colección está vacía, no toca nada y se usa productos.json del repositorio.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Lee .env en local (en Vercel las variables ya vienen en process.env)
@@ -114,6 +114,10 @@ try {
         log(`AVISO ${p.slug}: falta la foto ${archivo} y no tiene url; se omite`);
         continue;
       }
+      // Dibujos de los personalizados con los colores de la marca: sustituyen a la foto del mismo nombre subida desde el panel.
+      // Si en el panel se sube otra foto, su nombre es distinto y se usa la nueva.
+      const dibujo = join('scripts', 'dibujos', archivo);
+      if (existsSync(dibujo)) copyFileSync(dibujo, destino);
       galeria.push({ archivo, alt: g.alt || p.nombre });
     }
     if (!galeria.length) { log(`AVISO ${p.slug}: sin fotos, no se publica`); continue; }
