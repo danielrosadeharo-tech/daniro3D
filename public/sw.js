@@ -13,7 +13,7 @@ self.addEventListener('push', (e) => {
   const titulo = d.titulo || n.title || 'Nuevo pedido';
   e.waitUntil(self.registration.showNotification(titulo, {
     body: d.cuerpo || n.body || 'Ábrelo en el panel para verlo.',
-    icon: '/iconos/icon-192.png',
+    icon: '/iconos/daniro-d-192.png',
     badge: '/iconos/badge-96.png',
     tag: d.id || undefined, // el mismo pedido no se repite si llega dos veces
     renotify: Boolean(d.id),
