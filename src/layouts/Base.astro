@@ -24,8 +24,12 @@ interface Props {
   activo?: string;
   /** Páginas que solo existen en español (el panel): sin selector de idioma ni versiones en otros idiomas. */
   soloEspanol?: boolean;
+  /** Página suelta (los enlaces de la bio): sin menú, pie ni cesta. */
+  suelta?: boolean;
+  /** Color de la barra del navegador en el móvil. */
+  colorBarra?: string;
 }
-const { title, description, image, imageUrl, jsonLd, noindex = false, activo, manifest = '/manifest.webmanifest', soloEspanol = false } = Astro.props;
+const { title, description, image, imageUrl, jsonLd, noindex = false, activo, manifest = '/manifest.webmanifest', soloEspanol = false, suelta = false, colorBarra = '#efe9e0' } = Astro.props;
 const l = idiomaDe(Astro.url);
 const C = catalogoEn(l);
 const t = C.t;
@@ -101,7 +105,7 @@ const año = new Date().getFullYear();
   {versiones.map((v) => <link rel="alternate" hreflang={v.i} href={new URL(v.href, Astro.site)} />)}
   {versiones.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(base, Astro.site)} />}
   {noindex && <meta name="robots" content="noindex" />}
-  <meta name="theme-color" content="#efe9e0" />
+  <meta name="theme-color" content={colorBarra} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href={manifest} />
@@ -141,6 +145,7 @@ const año = new Date().getFullYear();
 <body>
   <a class="skip-link" href="#contenido">{t('Saltar al contenido', 'Skip to content', 'Aller au contenu')}</a>
 
+  {!suelta && (<>
   <header class="nav" data-nav>
     <div class="wrap nav__bar">
       <a class="logo" href={C.ruta('/')} aria-label={t(`${sitio.marca}, inicio`, `${sitio.marca}, home`, `${sitio.marca}, accueil`)}><Logo />{sitio.marca}</a>
@@ -186,10 +191,13 @@ const año = new Date().getFullYear();
     )}
   </div>
 
+  </>)}
+
   <main id="contenido" tabindex="-1">
     <slot />
   </main>
 
+  {!suelta && (<>
   <footer class="footer">
     <div class="wrap">
       <div class="footer__grid">
@@ -328,5 +336,6 @@ const año = new Date().getFullYear();
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   </script>
+  </>)}
 </body>
 </html>

@@ -14,6 +14,7 @@ const PAGINAS = [
   { ruta: 'encargos.astro' },
   { ruta: 'makerworld.astro' },
   { ruta: 'redes.astro' },
+  { ruta: 'links.astro' },
   { ruta: 'sobre-nosotros.astro' },
   { ruta: 'envios.astro' },
   { ruta: 'devoluciones.astro' },
