@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CarruselEncargos from '../components/CarruselEncargos.astro';
+import MuralOpiniones from '../components/MuralOpiniones.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { foto, fotoAmbiente, enlaceWhatsApp, sitio, catalogoEn } from '../lib/catalogo';
@@ -135,6 +136,8 @@ const orgLd = {
       </ul>
     </div>
   </section>
+
+  <MuralOpiniones />
 
   <section class="section" id="como-funciona" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="como-h">
     <div class="wrap mo-pc__grid">

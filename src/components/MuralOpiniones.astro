@@ -1,0 +1,122 @@
+---
+// Mural con opiniones reales de Vinted y Wallapop (src/data/opiniones.json). Las que están en otro idioma salen
+// traducidas y lo dicen. Se ve un trozo y el botón enseña el resto; sin JavaScript se ven todas.
+import MarcaIcon from './MarcaIcon.astro';
+import datos from '../data/opiniones.json';
+import { sitio } from '../lib/catalogo';
+import { idiomaDe, traductor, LOCALE, type Idioma } from '../i18n';
+
+interface Opinion { sitio: 'vinted' | 'wallapop'; nombre: string; idioma: string; texto: string; pieza?: string[]; es?: string; en?: string; fr?: string }
+const l = idiomaDe(Astro.url);
+const t = traductor(l);
+const NOMBRE = { vinted: 'Vinted', wallapop: 'Wallapop' } as const;
+const IDIOMA: Record<string, string> = {
+  es: t('Traducida del español', 'Translated from Spanish', "Traduit de l'espagnol"),
+  fr: t('Traducida del francés', 'Translated from French', 'Traduit du français'),
+  it: t('Traducida del italiano', 'Translated from Italian', "Traduit de l'italien"),
+  nl: t('Traducida del neerlandés', 'Translated from Dutch', 'Traduit du néerlandais'),
+};
+const opiniones = (datos.opiniones as Opinion[]).map((o) => ({
+  ...o,
+  txt: o.idioma === l ? o.texto : (o[l as Idioma] ?? o.texto),
+  traducida: o.idioma !== l && o[l as Idioma] ? IDIOMA[o.idioma] : null,
+  que: o.pieza ? t(o.pieza[0], o.pieza[1], o.pieza[2]) : null,
+}));
+const perfiles = (['vinted', 'wallapop'] as const).map((s) => ({ s, url: sitio[s], ...datos.notas[s] }));
+const fecha = new Intl.DateTimeFormat(LOCALE[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(datos.fecha));
+---
+<section class="section granate op" id="opiniones" aria-labelledby="op-h">
+  <div class="wrap">
+    <div class="op__head">
+      <h2 id="op-h">{t('Lo que dicen quienes ya han comprado', 'What our buyers say', 'Ce que disent nos acheteurs')}</h2>
+      <ul class="op__notas">
+        {perfiles.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener">
+              <MarcaIcon name={p.s} size={p.s === 'wallapop' ? 40 : 26} />
+              <span>
+                <strong>{t(`${p.nota} de 5 en ${NOMBRE[p.s]}`, `${p.nota} out of 5 on ${NOMBRE[p.s]}`, `${p.nota} sur 5 sur ${NOMBRE[p.s]}`)}</strong>
+                <span class="num">{t(`${p.total} valoraciones`, `${p.total} ratings`, `${p.total} évaluations`)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="op__marco" id="op-mural" data-op>
+      <ul class="op__mural">
+        {opiniones.map((o) => (
+          <li class="op__card">
+            <svg class="op__estrellas" viewBox="0 0 120 24" width="90" height="18" role="img" aria-label={t('5 de 5 estrellas', '5 out of 5 stars', '5 étoiles sur 5')} fill="currentColor">
+              {[0, 1, 2, 3, 4].map((i) => <path transform={`translate(${i * 24} 0)`} d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z" />)}
+            </svg>
+            <blockquote>{o.txt}</blockquote>
+            <div class="op__pie">
+              <span class="op__quien">
+                <strong>{o.nombre}</strong>
+                {o.que && <span>{o.que}</span>}
+                {o.traducida && <span>{o.traducida}</span>}
+              </span>
+              <span class="op__sitio" title={NOMBRE[o.sitio]}><MarcaIcon name={o.sitio} size={o.sitio === 'wallapop' ? 32 : 20} /><span class="sr-only">{NOMBRE[o.sitio]}</span></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="op__fin">
+      <button type="button" class="btn btn--secondary op__mas" data-op-mas aria-expanded="false" aria-controls="op-mural">{t(`Ver las ${opiniones.length} opiniones`, `See all ${opiniones.length} reviews`, `Voir les ${opiniones.length} avis`)}</button>
+      <p>{t(
+        `Una selección de opiniones de compradores de nuestras piezas, copiadas de Vinted y Wallapop. La nota es la de cada perfil a ${fecha}.`,
+        `A selection of reviews from buyers of our pieces, copied from Vinted and Wallapop. Ratings are for each whole profile as of ${fecha}.`,
+        `Une sélection d'avis d'acheteurs de nos pièces, copiés de Vinted et Wallapop. La note est celle de chaque profil au ${fecha}.`,
+      )}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .op { background: var(--bg); color: var(--ink); }
+  .op__head { display: grid; gap: var(--s-5); margin-bottom: var(--s-6); }
+  .op__head h2 { max-width: 18ch; }
+  .op__notas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); }
+  .op__notas a { display: flex; align-items: center; gap: var(--s-3); min-height: 48px; text-decoration: none; }
+  .op__notas a > span { display: grid; line-height: 1.3; }
+  .op__notas strong { font-weight: 650; }
+  .op__notas .num { color: var(--muted); font-size: var(--t-small); }
+  @media (hover: hover) and (pointer: fine) { .op__notas a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; } }
+  @media (min-width: 1024px) { .op__head { grid-template-columns: 1fr auto; align-items: end; } }
+
+  .op__mural { list-style: none; padding: 0; columns: 1; column-gap: var(--s-4); }
+  @media (min-width: 640px) { .op__mural { columns: 2; } }
+  @media (min-width: 1024px) { .op__mural { columns: 3; } }
+  .op__card {
+    break-inside: avoid; margin-bottom: var(--s-4); padding: var(--s-5); display: grid; gap: var(--s-3);
+    background: var(--p-bg); color: var(--p-ink); border-radius: var(--r-lg);
+  }
+  .op__estrellas { color: var(--p-accent); }
+  .op__card blockquote { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+  .op__pie { display: flex; justify-content: space-between; align-items: end; gap: var(--s-3); }
+  .op__quien { display: grid; line-height: 1.35; font-size: var(--t-small); color: var(--p-muted); }
+  .op__quien strong { font-size: 1rem; font-weight: 650; color: var(--p-ink); }
+  .op__sitio { color: var(--p-accent); flex: none; }
+
+  /* Recogido: se ve un trozo del mural y se difumina. Solo con JavaScript, que es quien lo abre */
+  :global(html.mo-js) .op__marco:not(.is-abierto) { max-height: 860px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 160px), transparent); mask-image: linear-gradient(#000 calc(100% - 160px), transparent); }
+  @media (min-width: 640px) { :global(html.mo-js) .op__marco:not(.is-abierto) { max-height: 680px; } }
+  :global(html:not(.mo-js)) .op__mas { display: none; }
+
+  .op__fin { display: grid; gap: var(--s-4); justify-items: center; text-align: center; margin-top: var(--s-5); }
+  .op__fin p { color: var(--muted); font-size: var(--t-small); max-width: 62ch; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-op-mas]').forEach((b) => {
+    b.addEventListener('click', () => {
+      b.closest('section')!.querySelector('[data-op]')!.classList.add('is-abierto');
+      b.setAttribute('aria-expanded', 'true');
+      b.hidden = true;
+    });
+  });
+</script>
