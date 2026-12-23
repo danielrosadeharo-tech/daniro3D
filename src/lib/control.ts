@@ -94,7 +94,7 @@ export const escribirNumero = (v: number | null | undefined) => (v == null ? '' 
 /** Categoría de la web a partir del nombre escrito a mano. */
 export function tipoPorNombre(nombre: string): string {
   const n = normal(nombre);
-  if (/\blegos?\b/.test(n)) return 'legos';
+  if (/\blegos?\b|\bladrillos?\b/.test(n)) return 'legos';
   if (/\bcopas?\b|\bchampions\b|\bbalon\b|\btrofeo|\bcoupe\b/.test(n)) return 'copas';
   if (/\bfunkos?\b|\bcompi\b/.test(n)) return 'funkos';
   if (/\btarjetas?\b|\bnfc\b|\bqr\b/.test(n)) return 'tarjetas';

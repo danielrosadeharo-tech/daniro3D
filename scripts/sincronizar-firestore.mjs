@@ -56,14 +56,17 @@ function anuncio(u, dominio) {
   if (typeof u !== 'string') return false;
   try { const h = new URL(u.trim()); return h.protocol === 'https:' && h.hostname.includes(dominio); } catch { return false; }
 }
+// Norma de Daniel: la palabra «Lego» (marca registrada) no sale en la web aunque se escriba en el panel. Los slugs y enlaces no se tocan.
+const NOMBRES = [[/\blego personalizado\b/gi, 'figura de ladrillos personalizada'], [/\blegos\b/gi, 'figuras de ladrillos'], [/\blego\b/gi, 'figura de ladrillos']];
+const sinMarca = (t) => NOMBRES.reduce((s, [re, por]) => s.replace(re, (m) => (m[0] === 'L' ? 'F' + por.slice(1) : por)), t);
 function normalizar(p) {
   return {
     slug: p.slug || p.id,
-    nombre: String(p.nombre ?? p.id),
+    nombre: sinMarca(String(p.nombre ?? p.id)),
     categoria: String(p.categoria ?? 'otros'),
     etiquetas: arr(p.etiquetas),
-    descripcionCorta: String(p.descripcionCorta ?? ''),
-    descripcionLarga: String(p.descripcionLarga ?? p.descripcionCorta ?? ''),
+    descripcionCorta: sinMarca(String(p.descripcionCorta ?? '')),
+    descripcionLarga: sinMarca(String(p.descripcionLarga ?? p.descripcionCorta ?? '')),
     precio: p.precio?.tipo ? p.precio : { tipo: 'consultar' },
     variantes: arr(p.variantes),
     galeria: arr(p.galeria),
@@ -118,7 +121,7 @@ try {
       // Si en el panel se sube otra foto, su nombre es distinto y se usa la nueva.
       const dibujo = join('scripts', 'dibujos', archivo);
       if (existsSync(dibujo)) copyFileSync(dibujo, destino);
-      galeria.push({ archivo, alt: g.alt || p.nombre });
+      galeria.push({ archivo, alt: sinMarca(g.alt || p.nombre) });
     }
     if (!galeria.length) { log(`AVISO ${p.slug}: sin fotos, no se publica`); continue; }
     salida.push({ ...p, galeria });
@@ -128,7 +131,7 @@ try {
 
   const cats = await coleccion('categorias').catch(() => []);
   if (cats.length) {
-    const lista = cats.map(({ id, ...c }) => ({ slug: c.slug || id, ...c })).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
+    const lista = cats.map(({ id, ...c }) => ({ slug: c.slug || id, ...c, ...Object.fromEntries(['nombre', 'titulo', 'descripcion'].filter((k) => typeof c[k] === 'string').map((k) => [k, sinMarca(c[k])])) })).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
     writeFileSync(join('src', 'data', 'categorias.json'), JSON.stringify(lista, null, 2));
     log(`${lista.length} categorías desde Firestore`);
   }

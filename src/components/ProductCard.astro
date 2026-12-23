@@ -17,7 +17,7 @@ const p = C.loc(Astro.props.p);
 const dibujo = p.slug === 'funko-personalizado' ? 'funko' : p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : p.slug === 'bola-navidad-personalizada' ? 'bola' : p.slug === 'cajonera-huevos-aviario' && p.variantes.length > 1 ? 'cajonera' : null;
 const altDibujo = {
   funko: C.t('Dibujo de la caja a medida con un Funko normal', 'Drawing of the made-to-measure box with one regular Funko', 'Dessin de la boîte sur mesure avec un Funko normal'),
-  lego: C.t('Dibujo de las dos tallas del Lego personalizado: 30 cm y 15 cm', 'Drawing of both custom Lego sizes: 30 cm and 15 cm', 'Dessin des deux tailles du Lego personnalisé : 30 cm et 15 cm'),
+  lego: C.t('Dibujo de las dos tallas de la figura de ladrillos personalizada: 30 cm y 15 cm', 'Drawing of both custom block figure sizes: 30 cm and 15 cm', 'Dessin des deux tailles de la figurine en blocs personnalisée : 30 cm et 15 cm'),
   copa: C.t('Dibujo de las dos copas personalizadas: 30 cm y 20 cm', 'Drawing of both custom trophies: 30 cm and 20 cm', 'Dessin des deux coupes personnalisées : 30 cm et 20 cm'),
   bola: C.t('Dibujo de una bola de Navidad iluminada con una foto', 'Drawing of a lit Christmas bauble with a photo', 'Dessin d’une boule de Noël lumineuse avec une photo'),
   cajonera: C.t('Dibujo de una cajonera para aviario con 16 cajones numerados', 'Drawing of an aviary unit with 16 numbered drawers', 'Dessin d’un meuble pour volière à 16 tiroirs numérotés'),
