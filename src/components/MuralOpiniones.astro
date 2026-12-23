@@ -12,9 +12,12 @@ const t = traductor(l);
 const NOMBRE = { vinted: 'Vinted', wallapop: 'Wallapop' } as const;
 const IDIOMA: Record<string, string> = {
   es: t('Traducida del español', 'Translated from Spanish', "Traduit de l'espagnol"),
+  en: t('Traducida del inglés', 'Translated from English', "Traduit de l'anglais"),
   fr: t('Traducida del francés', 'Translated from French', 'Traduit du français'),
   it: t('Traducida del italiano', 'Translated from Italian', "Traduit de l'italien"),
   nl: t('Traducida del neerlandés', 'Translated from Dutch', 'Traduit du néerlandais'),
+  de: t('Traducida del alemán', 'Translated from German', "Traduit de l'allemand"),
+  pt: t('Traducida del portugués', 'Translated from Portuguese', 'Traduit du portugais'),
 };
 const opiniones = (datos.opiniones as Opinion[]).map((o) => ({
   ...o,
@@ -22,7 +25,7 @@ const opiniones = (datos.opiniones as Opinion[]).map((o) => ({
   traducida: o.idioma !== l && o[l as Idioma] ? IDIOMA[o.idioma] : null,
   que: o.pieza ? t(o.pieza[0], o.pieza[1], o.pieza[2]) : null,
 }));
-const perfiles = (['vinted', 'wallapop'] as const).map((s) => ({ s, url: sitio[s], ...datos.notas[s] }));
+const perfiles = (['vinted', 'wallapop'] as const).map((s) => ({ s, url: sitio[s], total: datos.notas[s].total, nota: datos.notas[s].nota.toLocaleString(LOCALE[l]) }));
 const fecha = new Intl.DateTimeFormat(LOCALE[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(datos.fecha));
 ---
 <section class="section granate op" id="opiniones" aria-labelledby="op-h">
