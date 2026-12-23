@@ -1,4 +1,4 @@
-import { sitio, urlProducto as urlProductoEs, textoPrecio as textoPrecioEs, type Producto } from './catalogo';
+import { sitio, dirDe, urlProducto as urlProductoEs, textoPrecio as textoPrecioEs, type Producto } from './catalogo';
 import { traductor, type Idioma } from '../i18n';
 
 const abs = (path: string) => new URL(path, sitio.dominio).toString();
@@ -32,7 +32,7 @@ export function productoLd(p: Producto, imagenes: string[], url: (p: Producto) =
     name: p.nombre,
     description: p.descripcionLarga,
     image: imagenes.map(abs),
-    sku: p.slug,
+    sku: dirDe(p.slug),
     brand: { '@type': 'Brand', name: sitio.marca },
     material: p.materiales.join(', '),
     ...(p.colores.length && p.colores[0] !== 'A elegir' ? { color: p.colores.join(', ') } : {}),

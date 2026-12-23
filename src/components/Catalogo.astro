@@ -1,7 +1,7 @@
 ---
 import ProductCard from './ProductCard.astro';
 import Icon from './Icon.astro';
-import { precioNumerico, catalogoEn, todos as todosEs, type Producto } from '../lib/catalogo';
+import { precioNumerico, catalogoEn, dirDe, todos as todosEs, type Producto } from '../lib/catalogo';
 import { colorHex } from '../lib/colores';
 import { idiomaDe } from '../i18n';
 
@@ -21,7 +21,7 @@ const precios = productos.map(precioNumerico).filter((n): n is number => n != nu
 const maxPrecio = Math.max(...precios);
 const ordenInicial = productos.toSorted((a, b) => Number(b.destacado) - Number(a.destacado) || b.fechaAlta.localeCompare(a.fechaAlta));
 ---
-<div class="cat" data-catalogo data-fija={categoriaFija ?? ''}>
+<div class="cat" data-catalogo data-fija={dirDe(categoriaFija ?? '')}>
   <div class="cat__toolbar">
     <label class="buscar">
       <span class="sr-only">{t('Buscar en el catálogo', 'Search the catalogue', 'Rechercher dans le catalogue')}</span>
@@ -64,7 +64,7 @@ const ordenInicial = productos.toSorted((a, b) => Number(b.destacado) - Number(a
               <div class="chips">
                 <label class="chip"><input type="radio" name="categoria" value="" checked /><span>{t('Todas', 'All', 'Toutes')} <small>{productos.length}</small></span></label>
                 {C.categoriasCatalogo.map((c) => (
-                  <label class="chip"><input type="radio" name="categoria" value={c.slug} /><span>{c.nombre} <small>{cuenta((p) => p.categoria === c.slug)}</small></span></label>
+                  <label class="chip"><input type="radio" name="categoria" value={dirDe(c.slug)} /><span>{c.nombre} <small>{cuenta((p) => p.categoria === c.slug)}</small></span></label>
                 ))}
               </div>
             </fieldset>
@@ -117,7 +117,7 @@ const ordenInicial = productos.toSorted((a, b) => Number(b.destacado) - Number(a
       <ul class="grid-productos" data-grid>
         {ordenInicial.map((p, i) => (
           <li
-            data-cat={p.categoria}
+            data-cat={dirDe(p.categoria)}
             data-mat={p.materiales.join('|')}
             data-col={p.colores.join('|')}
             data-precio={precioNumerico(p) ?? ''}
@@ -239,6 +239,7 @@ const ordenInicial = productos.toSorted((a, b) => Number(b.destacado) - Number(a
   // ---- Estado <-> URL ----
   function leerURL() {
     const u = new URLSearchParams(location.search);
+    if (u.get('categoria') === 'legos') u.set('categoria', 'figuras-de-ladrillos'); // enlaces antiguos
     const set = (name: string, val: string | null) => {
       // form.elements incluye también el buscador y el orden, que están fuera del <form> (form="filtros")
       const els = ([...form.elements] as (HTMLInputElement | HTMLSelectElement)[]).filter((el) => el.name === name);

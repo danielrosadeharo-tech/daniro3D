@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/catalogo/legos", "destination": "/catalogo/figuras-de-ladrillos", "permanent": true },
+    { "source": "/producto/lego-personalizado", "destination": "/producto/figura-de-ladrillos-personalizada", "permanent": true },
+    { "source": "/en/catalogo/legos", "destination": "/en/catalogo/figuras-de-ladrillos", "permanent": true },
+    { "source": "/en/producto/lego-personalizado", "destination": "/en/producto/figura-de-ladrillos-personalizada", "permanent": true },
+    { "source": "/fr/catalogo/legos", "destination": "/fr/catalogo/figuras-de-ladrillos", "permanent": true },
+    { "source": "/fr/producto/lego-personalizado", "destination": "/fr/producto/figura-de-ladrillos-personalizada", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/__/auth/:path*", "destination": "https://daniro3d.firebaseapp.com/__/auth/:path*" }
   ]

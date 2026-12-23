@@ -5,7 +5,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { sitio, foto, catalogoEn, enlaceWhatsApp } from '../lib/catalogo';
+import { sitio, foto, catalogoEn, dirDe, enlaceWhatsApp } from '../lib/catalogo';
 import { idiomaDe } from '../i18n';
 const l = idiomaDe(Astro.url);
 const C = catalogoEn(l);
@@ -39,13 +39,13 @@ const whatsapp = enlaceWhatsApp(t('¡Hola! Vengo de vuestras redes y quería pre
       <li><a class="btn btn--secondary" href={C.ruta('/encargos')}>{t('Encargo a medida', 'Custom order', 'Sur mesure')}</a></li>
     </ul>
     <nav class="rd-saltos" aria-label={t('Categorías', 'Categories', 'Catégories')}>
-      {grupos.map((g) => <a href={`#${g.c.slug}`}>{g.c.nombre} <span>{g.piezas.length}</span></a>)}
+      {grupos.map((g) => <a href={`#${dirDe(g.c.slug)}`}>{g.c.nombre} <span>{g.piezas.length}</span></a>)}
     </nav>
   </div>
 
   {grupos.map((g, gi) => (
-    <section class="wrap rd-grupo" id={g.c.slug} aria-labelledby={`${g.c.slug}-h`}>
-      <h2 id={`${g.c.slug}-h`}>{g.c.nombre}</h2>
+    <section class="wrap rd-grupo" id={dirDe(g.c.slug)} aria-labelledby={`${dirDe(g.c.slug)}-h`}>
+      <h2 id={`${dirDe(g.c.slug)}-h`}>{g.c.nombre}</h2>
       <ul class="grid-productos grid-productos--4">
         {g.piezas.map((p, i) => {
           const f = foto(p);

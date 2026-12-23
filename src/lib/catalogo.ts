@@ -69,8 +69,11 @@ export const categoria = (slug: string) => categorias.find((c) => c.slug === slu
 export const producto = (slug: string) => todos.find((p) => p.slug === slug);
 export const deCategoria = (slug: string) => productos.filter((p) => p.categoria === slug);
 
-export const urlCategoria = (c: Categoria) => c.enlace ?? `/catalogo/${c.slug}`;
-export const urlProducto = (p: Producto) => p.enlace ?? `/producto/${p.slug}`;
+/** El slug tal como sale en la dirección. La palabra «Lego» (marca registrada) no se enseña; el slug interno no cambia porque lo usan el panel y Firestore.
+ *  Las direcciones antiguas redirigen en vercel.json. */
+export const dirDe = (slug: string) => slug.replace(/\blego-personalizado\b/, 'figura-de-ladrillos-personalizada').replace(/\blegos\b/, 'figuras-de-ladrillos').replace(/\blego\b/, 'figura-de-ladrillos');
+export const urlCategoria = (c: Categoria) => c.enlace ?? `/catalogo/${dirDe(c.slug)}`;
+export const urlProducto = (p: Producto) => p.enlace ?? `/producto/${dirDe(p.slug)}`;
 
 // ---- Fotos ----------------------------------------------------------------
 // Las fotos viven en src/assets/productos/<slug>/01.jpg, 02.jpg…
@@ -194,8 +197,8 @@ function crearCatalogo(l: Idioma) {
   const ejemplosL = todosL.filter((p) => p.ejemplo);
   const categoriasL = categorias.map((c) => localizarCategoria(c, l));
   const deCategoriaL = (slug: string) => productosL.filter((p) => p.categoria === slug);
-  const urlCategoriaL = (c: Categoria) => c.enlace ?? ruta(l, `/catalogo/${c.slug}`);
-  const urlProductoL = (p: Producto) => p.enlace ?? ruta(l, `/producto/${p.slug}`);
+  const urlCategoriaL = (c: Categoria) => c.enlace ?? ruta(l, `/catalogo/${dirDe(c.slug)}`);
+  const urlProductoL = (p: Producto) => p.enlace ?? ruta(l, `/producto/${dirDe(p.slug)}`);
   function textoPrecioL(p: Producto): string {
     const pr = p.precio;
     if (pr.tipo === 'consultar') return t('Precio a consultar', 'Price on request', 'Prix sur demande');
