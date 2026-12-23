@@ -352,29 +352,41 @@
       }
     },
     "fernando-alonso-renault-2005": {
-      "huella": "d6iwy2",
+      "huella": "h06wnu",
       "en": {
         "nombre": "Fernando Alonso · Renault 2005",
         "descripcionCorta": "Blue Renault race suit with Hanjin / Team Spirit helmet.",
-        "descripcionLarga": "Large block figure of Fernando Alonso in the blue 2005 Renault race suit and the Hanjin / Team Spirit helmet. The visor lifts up and the helmet carries the Spanish flag.",
+        "descripcionLarga": "Large block figure of Fernando Alonso in the blue 2005 Renault race suit and the Hanjin / Team Spirit helmet. The visor lifts up and the helmet carries the Spanish flag. Available 15, 30 or 55 cm tall.",
         "alts": [
           "Fernando Alonso figure in the Renault suit, front view",
           "Fernando Alonso Renault figure with the visor up",
           "Fernando Alonso Renault figure, side view",
           "Helmet with the Spanish flag, seen from the side and behind",
-          "Mode / Team Spirit helmet seen from above"
+          "Mode / Team Spirit helmet seen from above",
+          "55 cm Fernando Alonso Renault figure, front view",
+          "55 cm Alonso figure with the visor up",
+          "55 cm Alonso figure from the side, with the signature on the helmet",
+          "55 cm Alonso figure from behind, with the Spanish flag on the helmet",
+          "55 cm Alonso figure next to a tape measure",
+          "Helmet of the 55 cm Alonso figure next to the tape measure"
         ]
       },
       "fr": {
         "nombre": "Fernando Alonso · Renault 2005",
         "descripcionCorta": "Combinaison bleue Renault et casque Hanjin / Team Spirit.",
-        "descripcionLarga": "Grande figurine en blocs de Fernando Alonso avec la combinaison bleue Renault de 2005 et le casque Hanjin / Team Spirit. La visière se relève et le casque porte le drapeau espagnol.",
+        "descripcionLarga": "Grande figurine en blocs de Fernando Alonso avec la combinaison bleue Renault de 2005 et le casque Hanjin / Team Spirit. La visière se relève et le casque porte le drapeau espagnol. En 15, 30 ou 55 cm de haut.",
         "alts": [
           "Figurine de Fernando Alonso en combinaison Renault, vue de face",
           "Figurine Fernando Alonso Renault avec la visière relevée",
           "Figurine Fernando Alonso Renault de profil",
           "Casque au drapeau espagnol, vu de côté et de dos",
-          "Casque Mode / Team Spirit vu de dessus"
+          "Casque Mode / Team Spirit vu de dessus",
+          "Figurine Fernando Alonso Renault de 55 cm, vue de face",
+          "Figurine Alonso de 55 cm avec la visière relevée",
+          "Figurine Alonso de 55 cm vue de côté, avec la signature sur le casque",
+          "Figurine Alonso de 55 cm de dos, avec le drapeau espagnol sur le casque",
+          "Figurine Alonso de 55 cm à côté d’un mètre ruban",
+          "Casque de la figurine Alonso de 55 cm à côté du mètre ruban"
         ]
       }
     },
@@ -1888,6 +1900,10 @@
       "en": "15 cm",
       "fr": "15 cm"
     },
+    "55 cm": {
+      "en": "55 cm",
+      "fr": "55 cm"
+    },
     "ud.": {
       "en": "unit",
       "fr": "unité"
@@ -1899,6 +1915,10 @@
     "30 cm de alto (también en 15 cm)": {
       "en": "30 cm tall (also in 15 cm)",
       "fr": "30 cm de haut (existe aussi en 15 cm)"
+    },
+    "30 cm de alto (también en 15 cm y 55 cm)": {
+      "en": "30 cm tall (also in 15 cm and 55 cm)",
+      "fr": "30 cm de haut (existe aussi en 15 cm et 55 cm)"
     },
     "25 cm de alto": {
       "en": "25 cm tall",
