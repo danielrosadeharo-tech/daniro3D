@@ -87,6 +87,17 @@ export function foto(p: Producto, i = 0): { src: ImageMetadata; alt: string } {
   return { src: mod.default, alt: f.alt };
 }
 export const fotosDe = (p: Producto) => p.galeria.map((_, i) => foto(p, i));
+/**
+ * Foto que enseña un tamaño: la primera cuya descripción lo nombra ("… de 55 cm …").
+ * Un tamaño sin foto propia usa la primera que no nombra ninguno. Si ninguna foto habla de tamaños, no hay cambio de foto.
+ */
+export function fotoDeTalla(p: Producto, talla: string): number | undefined {
+  const nombra = (alt: string, n: string) => new RegExp(`(^|[^\\d,.])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*')}(?!\\p{L})`, 'iu').test(alt);
+  const tallas = p.galeria.map((g) => p.variantes.filter((v) => nombra(g.alt, v.nombre)).map((v) => v.nombre));
+  if (!tallas.some((x) => x.length)) return undefined;
+  const propia = tallas.findIndex((x) => x.includes(talla));
+  return propia >= 0 ? propia : Math.max(0, tallas.findIndex((x) => !x.length));
+}
 export function fotoAmbiente(nombre: string): ImageMetadata {
   const mod = ambiente[`../assets/ambiente/${nombre}`];
   if (!mod) throw new Error(`Falta la foto de ambiente ${nombre}`);

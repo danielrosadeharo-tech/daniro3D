@@ -133,7 +133,13 @@ const t = traductor(idiomaDe(Astro.url));
       if (pos) pos.textContent = String(i + 1);
       if (prev) prev.disabled = i === 0;
       if (next) next.disabled = i === slides.length - 1;
-      thumbs[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      // Solo se mueve la tira de miniaturas, nunca la página
+      const tira = thumbs[i]?.closest('ul');
+      if (tira) {
+        const a = thumbs[i].getBoundingClientRect(), b = tira.getBoundingClientRect();
+        if (a.left < b.left) tira.scrollLeft -= b.left - a.left + 4;
+        else if (a.right > b.right) tira.scrollLeft += a.right - b.right + 4;
+      }
     };
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar(slides.indexOf(e.target as HTMLElement)); }), { root: track, threshold: 0.6 });
     slides.forEach((s) => io.observe(s));
@@ -145,6 +151,15 @@ const t = traductor(idiomaDe(Astro.url));
       if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1); }
     });
     marcar(0);
+    // La ficha pide una foto al elegir tamaño: se cambia de golpe con un fundido, sin pasar por las de en medio
+    g.addEventListener('galeria:ir', (e) => {
+      const i = (e as CustomEvent<number>).detail;
+      if (!slides[i] || i === actual) return;
+      slides[i].querySelector('img')!.loading = 'eager';
+      ir(i, false);
+      marcar(i);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) track.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+    });
 
     // ---- Zoom ----
     const dlg = g.querySelector<HTMLDialogElement>('[data-zoom-dlg]')!;

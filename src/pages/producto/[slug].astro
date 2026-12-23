@@ -1,5 +1,5 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Galeria from '../../components/Galeria.astro';
 import ProductCard from '../../components/ProductCard.astro';
@@ -8,7 +8,7 @@ import Migas from '../../components/Migas.astro';
 import Icon from '../../components/Icon.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import Tiendas from '../../components/Tiendas.astro';
-import { fotosDe, foto, enlaceWhatsApp, sitio, catalogoEn, urlProducto as urlProductoEs, type Producto } from '../../lib/catalogo';
+import { fotosDe, foto, fotoDeTalla, enlaceWhatsApp, sitio, catalogoEn, urlProducto as urlProductoEs, type Producto } from '../../lib/catalogo';
 import { colorHex } from '../../lib/colores';
 import { migasLd, productoLd, descripcionMeta } from '../../lib/seo';
 import { rutasProducto } from '../../lib/rutas';
@@ -25,6 +25,9 @@ const t = C.t;
 const p = C.loc((Astro.props as { p: Producto }).p);
 const cat = C.categoria(p.categoria)!;
 const fotos = fotosDe(p);
+// Foto de cada tamaño (se mira en español, que es donde se escribe en el panel)
+const original = (Astro.props as { p: Producto }).p;
+const fotoTalla = original.variantes.map((v) => fotoDeTalla(original, v.nombre));
 const rel = C.relacionados(p);
 // Las piezas personalizables enseñan los encargos ya hechos de su categoría (los Funkos tienen los suyos en /funkos)
 const hechos = p.personalizacion.disponible && p.categoria !== 'funkos' ? C.ejemplos.filter((e) => e.categoria === p.categoria) : [];
@@ -44,6 +47,8 @@ const esFunko = p.configurador === 'funko';
 // la cajonera de aviario, uno con los cajones elegidos y el anillero si se añade.
 const vista = variantes.length > 1 ? (p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : p.slug === 'cajonera-huevos-aviario' ? 'cajonera' : null) : null;
 const esCajonera = vista === 'cajonera';
+// En el móvil la galería queda arriba, fuera de la vista: junto a los tamaños sale en pequeño la foto del elegido
+const minisTalla = vista || variantes.length < 2 ? [] : [...new Set(fotoTalla)].filter((n) => n !== undefined);
 const figuraDe = (nombre: string) => (vista === 'copa' ? figuraDeTallaCopa(nombre) : figuraDeTalla(nombre));
 const figuraInicial = vista && !esCajonera ? figuraDe(variantes[0].nombre) : 'grande';
 const textoCajonera = {
@@ -138,10 +143,17 @@ const nombreOpcion = { tamano: esCajonera ? t('Número de cajones', 'Number of d
         {variantes.length > 0 && (
           <fieldset class="opcion">
             <legend>{nombreOpcion.tamano}</legend>
+            <div class:list={['tallas', minisTalla.length > 1 && 'tallas--foto']}>
+            {minisTalla.length > 1 && (
+              <button type="button" class="tallas__foto" data-ver-foto aria-label={t('Ver la foto de este tamaño en grande', 'See the photo of this size full size', 'Voir la photo de cette taille en grand')}>
+                {minisTalla.map((n) => <Picture src={fotos[n].src} alt="" formats={['webp']} widths={[96, 192]} sizes="84px" loading="lazy" pictureAttributes={{ 'data-mini': n, hidden: n !== fotoTalla[0] }} />)}
+              </button>
+            )}
             <div class="chips">
               {variantes.map((v, i) => (
-                <label class="chip"><input type="radio" name={nombreOpcion.tamano} value={C.voc(v.nombre)} data-precio={v.precio ?? ''} data-figura={vista && !esCajonera ? figuraDe(v.nombre) : undefined} data-cajones={esCajonera ? selDeCajones(v.nombre) : undefined} checked={i === 0} /><span>{C.voc(v.nombre)} <small>{v.precio != null ? C.euros(v.precio) : t('a consultar', 'on request', 'sur demande')}</small></span></label>
+                <label class="chip"><input type="radio" name={nombreOpcion.tamano} value={C.voc(v.nombre)} data-precio={v.precio ?? ''} data-foto={vista ? undefined : fotoTalla[i]} data-figura={vista && !esCajonera ? figuraDe(v.nombre) : undefined} data-cajones={esCajonera ? selDeCajones(v.nombre) : undefined} checked={i === 0} /><span>{C.voc(v.nombre)} <small>{v.precio != null ? C.euros(v.precio) : t('a consultar', 'on request', 'sur demande')}</small></span></label>
               ))}
+            </div>
             </div>
           </fieldset>
         )}
@@ -282,6 +294,14 @@ const nombreOpcion = { tamano: esCajonera ? t('Número de cajones', 'Number of d
   .opcion legend { margin-bottom: var(--s-3); }
   .opcion__hint { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
   .otro__n { max-width: 12rem; }
+  .tallas__foto { display: none; }
+  @media (max-width: 899px) {
+    .tallas--foto { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--s-4); align-items: center; }
+    .tallas__foto { display: block; width: 84px; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; background: var(--surface); cursor: zoom-in; }
+    .tallas__foto :global(picture) { display: block; height: 100%; }
+    .tallas__foto :global(picture[hidden]) { display: none; }
+    .tallas__foto :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
   .funko { display: grid; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--card); }
   .funko__resumen { font-weight: 560; }
   .comprar { display: flex; gap: var(--s-3); align-items: stretch; }
@@ -355,6 +375,16 @@ const nombreOpcion = { tamano: esCajonera ? t('Número de cajones', 'Number of d
     txt.textContent = txt.dataset[fig] ?? '';
   }
   form.addEventListener('change', pintarLego);
+
+  // Tamaños con foto propia: al elegir uno, la galería pasa a su foto
+  form.querySelectorAll<HTMLInputElement>('input[data-foto]').forEach((r) => r.addEventListener('change', () => {
+    document.querySelector('[data-galeria]')?.dispatchEvent(new CustomEvent('galeria:ir', { detail: Number(r.dataset.foto) }));
+    form.querySelectorAll<HTMLElement>('[data-mini]').forEach((m) => (m.hidden = m.dataset.mini !== r.dataset.foto));
+  }));
+  form.querySelector('[data-ver-foto]')?.addEventListener('click', () => {
+    const n = form.querySelector<HTMLInputElement>('input[data-foto]:checked')!.dataset.foto;
+    document.querySelector<HTMLButtonElement>(`[data-galeria] [data-zoom="${n}"]`)?.click();
+  });
 
   // Cajonera de aviario: el dibujo enseña los cajones elegidos y el anillero; con otro número de cajones manda pedir precio
   const cajonera = document.querySelector<HTMLElement>('[data-cajonera]');

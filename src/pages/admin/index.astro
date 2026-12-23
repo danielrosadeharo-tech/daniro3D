@@ -215,7 +215,7 @@ const cats = categorias.filter((c) => c.slug !== 'encargos').map((c) => ({ slug:
             <legend>Fotos</legend>
             <ul class="fotos__lista" data-fotos></ul>
             <label class="btn btn--secondary btn--sm subir"><Icon name="subir" size={18} />Subir fotos<input type="file" accept="image/*" multiple data-subir hidden /></label>
-            <p class="hint" data-subir-estado>La primera foto es la portada. JPG o PNG, mejor de 1500 px o más.</p>
+            <p class="hint" data-subir-estado>La primera foto es la portada. JPG o PNG, mejor de 1500 px o más. Si en la descripción de una foto pones su tamaño (por ejemplo «55 cm»), sale al elegir ese tamaño.</p>
           </fieldset>
           <p class="error" role="alert" data-ed-error></p>
         </div>
