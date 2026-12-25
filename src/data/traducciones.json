@@ -1687,6 +1687,33 @@
           "Tiroir numéro 6 ouvert (nom masqué)"
         ]
       }
+    },
+    "venom-estilo-funko-xxl": {
+      "huella": "n3l6zb",
+      "en": {
+        "nombre": "XXL Funko-style Venom",
+        "descripcionCorta": "Giant Funko-style Venom: 43 cm tall, with his toothy grin and the tentacles on his back.",
+        "descripcionLarga": "Venom in Funko style and XXL size: 43 cm tall. 3D printed in black, with the eyes, the teeth and the spider on his chest in white and in relief. The symbiote's tentacles come out of his back. It stands on its own and comes without a box. A big piece for a comic fan's shelf or desk.",
+        "alts": [
+          "XXL Funko-style Venom, front view",
+          "XXL Funko-style Venom from the side, with the tentacles on his back",
+          "XXL Funko-style Venom from behind, with the tentacles",
+          "XXL Funko-style Venom next to a tape measure",
+          "Close-up of Venom's teeth and eyes, next to a tape measure"
+        ]
+      },
+      "fr": {
+        "nombre": "Venom façon Funko XXL",
+        "descripcionCorta": "Venom géant façon Funko : 43 cm de haut, avec son sourire plein de dents et ses tentacules dans le dos.",
+        "descripcionLarga": "Venom façon Funko et en taille XXL : 43 cm de haut. Imprimé en 3D en noir, avec les yeux, les dents et l'araignée du torse en blanc et en relief. Les tentacules du symbiote sortent de son dos. Il tient debout tout seul et il est livré sans boîte. Une grande pièce pour l'étagère ou le bureau d'un fan de comics.",
+        "alts": [
+          "Venom façon Funko XXL, vue de face",
+          "Venom façon Funko XXL de côté, avec les tentacules dans le dos",
+          "Venom façon Funko XXL de dos, avec les tentacules",
+          "Venom façon Funko XXL à côté d'un mètre",
+          "Les dents et les yeux de Venom de près, à côté d'un mètre"
+        ]
+      }
     }
   },
   "categorias": {
@@ -2071,6 +2098,10 @@
     "Escribe el nombre de tu aviario tal como quieres que salga y los colores que prefieres.": {
       "en": "Write your aviary's name exactly as you want it to appear, and the colours you prefer.",
       "fr": "Écrivez le nom de votre volière tel que vous souhaitez le voir, ainsi que les couleurs que vous préférez."
+    },
+    "43 cm de alto": {
+      "en": "43 cm high",
+      "fr": "43 cm de haut"
     }
   }
 }
