@@ -10,8 +10,8 @@
     "descripcionCorta": "Mono rojo y casco amarillo, verde y azul.",
     "descripcionLarga": "Figura de bloques de Ayrton Senna con el mono rojo de McLaren Honda y su casco amarillo, verde y azul. Visera móvil.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 35
+      "importe": 35,
+      "tipo": "fijo"
     },
     "variantes": [
       {
@@ -79,8 +79,8 @@
     "descripcionCorta": "Caja + 1 normal. Veteranos Balonmano de Sevilla, con soporte trasero con chip NFC.",
     "descripcionLarga": "Ejemplo de Funko personalizado: veteranos Balonmano de Sevilla, con soporte trasero con chip NFC. Composición: caja + 1 normal. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 55
+      "importe": 55,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -174,9 +174,9 @@
     "descripcionCorta": "Bola iluminada con la foto de un conejo, un árbol de Navidad y copos de nieve.",
     "descripcionLarga": "Bola de Navidad con la foto de un conejo en relieve y su nombre debajo. Por los otros lados lleva un árbol con «Feliz Navidad» y un copo de nieve. Con la luz encendida se ven todos los detalles; apagada queda blanca.",
     "precio": {
-      "importe": 5,
       "tipo": "fijo",
-      "unidad": "ud."
+      "unidad": "ud.",
+      "importe": 5
     },
     "variantes": [],
     "galeria": [
@@ -263,8 +263,8 @@
     "descripcionCorta": "Bola iluminada con la foto de una pareja y sus nombres debajo.",
     "descripcionLarga": "Bola de Navidad con la foto de una pareja en relieve y sus nombres debajo, rodeada de lunares calados. Con la luz encendida la foto aparece con todos sus detalles; apagada queda blanca.",
     "precio": {
-      "tipo": "fijo",
       "importe": 5,
+      "tipo": "fijo",
       "unidad": "ud."
     },
     "variantes": [],
@@ -303,9 +303,9 @@
     "descripcionCorta": "Tu foto en relieve que se ilumina por dentro. 5 € la unidad.",
     "descripcionLarga": "Bola de Navidad impresa en 3D con la foto que nos mandes en relieve: apagada se ve blanca, con el relieve de la foto, y al encender la luz de dentro la imagen aparece con todos sus detalles. Alrededor lleva estrellas, lunares y copos de nieve, en el otro lado un árbol con «Feliz Navidad», y debajo de la foto puede ir un nombre. Tiene anilla para colgarla del árbol. Un regalo para estas fiestas con tu mascota, tu familia o quien tú quieras.",
     "precio": {
-      "tipo": "fijo",
       "importe": 5,
-      "unidad": "ud."
+      "unidad": "ud.",
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -328,6 +328,7 @@
     },
     "destacado": false,
     "fechaAlta": "2026-11-23",
+    "vinted": "https://www.vinted.es/items/11316868096-bola-de-navidad-personalizada-con-tu-foto-y-luz",
     "wallapop": "https://es.wallapop.com/item/bola-de-navidad-personalizada-con-luz-1327602850"
   },
   {
@@ -413,7 +414,9 @@
       "notas": "Mándanos tu logo, los colores y el texto de la placa (azúcar, sacarina…)."
     },
     "destacado": false,
-    "fechaAlta": "2026-11-23"
+    "fechaAlta": "2026-11-23",
+    "vinted": "https://www.vinted.es/items/11316877389-caja-dispensador-azucar-personalizada-hosteleria",
+    "wallapop": "https://es.wallapop.com/item/caja-dispensador-azucar-personalizada-hosteleria-1337607798"
   },
   {
     "slug": "cajas-azucar-sacarina-xsabor",
@@ -470,8 +473,8 @@
     "descripcionCorta": "16 cajones numerados, con el nombre del aviario y un pájaro calado en el respaldo.",
     "descripcionLarga": "Encargo para un aviario: cajonera verde de pared con 16 cajones numerados para separar los huevos de cada nido. Lleva el nombre del aviario en letras negras en relieve y una silueta de pájaro calada en el respaldo, con dos ranuras para colgarla. Arriba tiene una bandeja abierta para dejar notas o utensilios.",
     "precio": {
-      "importe": 60,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 60
     },
     "variantes": [],
     "galeria": [
@@ -588,8 +591,8 @@
     },
     "variantes": [
       {
-        "precio": 60,
-        "nombre": "16 cajones"
+        "nombre": "16 cajones",
+        "precio": 60
       },
       {
         "nombre": "32 cajones",
@@ -620,6 +623,7 @@
     },
     "destacado": false,
     "fechaAlta": "2026-11-19",
+    "vinted": "https://www.vinted.es/items/11316887286-cajonera-huevos-aviario-personalizada-16-cajones",
     "wallapop": "https://es.wallapop.com/item/cajonera-para-huevos-aviario-personalizado-1326297624"
   },
   {
@@ -633,8 +637,8 @@
     "descripcionCorta": "Casco de 10 cm de Ayrton Senna, amarillo con las franjas verde y azul.",
     "descripcionLarga": "Réplica de 10 cm del casco de Ayrton Senna en McLaren Honda. Amarillo con sus franjas verde y azul, Marlboro delante, Nacional en los lados y detrás, y la visera negra con Honda.",
     "precio": {
-      "importe": 10,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 10
     },
     "variantes": [],
     "galeria": [
@@ -670,7 +674,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-23"
+    "fechaAlta": "2026-11-23",
+    "vinted": "https://www.vinted.es/items/11316846367-casco-miniatura-ayrton-senna-mclaren-honda-10-cm",
+    "wallapop": "https://es.wallapop.com/item/casco-miniatura-ayrton-senna-mclaren-honda-10-cm-1338104410"
   },
   {
     "slug": "casco-fernando-alonso-aston-martin",
@@ -683,8 +689,8 @@
     "descripcionCorta": "Casco de 10 cm de Fernando Alonso, azul y dorado con Citi y Cognizant.",
     "descripcionLarga": "Réplica de 10 cm del casco de Fernando Alonso en Aston Martin. Azul y dorado con Citi Private Bank arriba, Cognizant, el 14 y las franjas rojas y doradas, y la visera negra con Aston Martin y Peroni.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 10
+      "importe": 10,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -716,7 +722,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-23"
+    "fechaAlta": "2026-11-23",
+    "vinted": "https://www.vinted.es/items/11316852095-casco-miniatura-fernando-alonso-aston-martin-10-cm",
+    "wallapop": "https://es.wallapop.com/item/casco-f1-aston-martin-cognizant-1312233375"
   },
   {
     "slug": "casco-fernando-alonso-japon",
@@ -771,6 +779,7 @@
     },
     "destacado": false,
     "fechaAlta": "2026-11-23",
+    "vinted": "https://www.vinted.es/items/11316857573-casco-miniatura-fernando-alonso-gp-japon-10-cm",
     "wallapop": "https://es.wallapop.com/item/casco-miniatura-fernando-alonso-gp-japon-2023-1323786777"
   },
   {
@@ -821,7 +830,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-23"
+    "fechaAlta": "2026-11-23",
+    "vinted": "https://www.vinted.es/items/11316835184-casco-miniatura-marc-marquez-ducati-motogp-10-cm",
+    "wallapop": "https://es.wallapop.com/item/casco-miniatura-marc-marquez-ducati-motogp-10-cm-1338103931"
   },
   {
     "slug": "casco-max-verstappen-red-bull",
@@ -834,8 +845,8 @@
     "descripcionCorta": "Casco de 10 cm de Max Verstappen, blanco con el león rojo y la visera Oracle.",
     "descripcionLarga": "Réplica de 10 cm del casco de Max Verstappen en Red Bull Racing. Blanco con el león rojo en la parte de arriba, el logo de Red Bull delante y a los lados, Heineken 0.0, Ford Racing y su nombre en el lateral. La visera negra lleva Oracle y Mobil 1, y por detrás tiene cuatro estrellas y verstappen.com.",
     "precio": {
-      "importe": 10,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 10
     },
     "variantes": [],
     "galeria": [
@@ -875,7 +886,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-23"
+    "fechaAlta": "2026-11-23",
+    "vinted": "https://www.vinted.es/items/11316841293-casco-miniatura-max-verstappen-red-bull-f1-10-cm",
+    "wallapop": "https://es.wallapop.com/item/casco-miniatura-max-verstappen-red-bull-f1-10-cm-1338104128"
   },
   {
     "slug": "chirigota-11",
@@ -969,17 +982,17 @@
     "descripcionCorta": "Réplica de la Copa Africana de Naciones en dorado con peana negra. En 20 o 25 cm.",
     "descripcionLarga": "Réplica del trofeo de la Copa Africana de Naciones. En dorado, con el globo terráqueo y el mapa de África en relieve, la corona de balones, el anillo con «CAF» y la peana negra con la inscripción «Coupe d’Afrique des Nations». En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 15
+      "importe": 15,
+      "tipo": "desde"
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
-        "nombre": "25 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -1006,7 +1019,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-30"
+    "fechaAlta": "2026-11-30",
+    "vinted": "https://www.vinted.es/items/11316862751-replica-copa-africa-de-naciones-20-cm",
+    "wallapop": "https://es.wallapop.com/item/replica-copa-africa-de-naciones-20-cm-1337606045"
   },
   {
     "slug": "copa-champions-league",
@@ -1019,17 +1034,17 @@
     "descripcionCorta": "La «orejona» en plata, con el escudo y la inscripción en relieve. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Copa de Europa, la «orejona». En plata, con sus asas grandes y la inscripción «Coupe des Clubs Champions Européens» y el logo de la UEFA en relieve. El regalo para el aficionado de tu equipo o el trofeo de un torneo entre amigos. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "importe": 15,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 15
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
-        "nombre": "25 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -1071,12 +1086,12 @@
     },
     "variantes": [
       {
-        "precio": 15,
-        "nombre": "20 cm"
+        "nombre": "20 cm",
+        "precio": 15
       },
       {
-        "nombre": "25 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -1126,8 +1141,8 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 15
+        "precio": 15,
+        "nombre": "20 cm"
       },
       {
         "nombre": "25 cm",
@@ -1172,8 +1187,8 @@
     "descripcionCorta": "Réplica de la Europa League, en plata con la base dorada. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Copa de la Europa League. El cuerpo es plateado, con el logo de la UEFA en relieve y la base calada con un anillo dorado. Para la estantería de un aficionado o para premiar al ganador de un torneo entre amigos. En 20 cm (16 €) o 25 cm (21 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 16
+      "importe": 16,
+      "tipo": "desde"
     },
     "variantes": [
       {
@@ -1181,8 +1196,8 @@
         "precio": 16
       },
       {
-        "precio": 21,
-        "nombre": "25 cm"
+        "nombre": "25 cm",
+        "precio": 21
       }
     ],
     "galeria": [
@@ -1224,8 +1239,8 @@
     "descripcionCorta": "Réplica de la Copa Intercontinental, en dorado. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Copa Intercontinental, en dorado. El balón con el mapa del mundo en relieve descansa sobre varillas que bajan curvándose hasta una base cónica con la inscripción FIFA Club World Cup. Para la colección de un aficionado o como trofeo de un torneo entre amigos. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 15
+      "importe": 15,
+      "tipo": "desde"
     },
     "variantes": [
       {
@@ -1233,8 +1248,8 @@
         "nombre": "20 cm"
       },
       {
-        "precio": 20,
-        "nombre": "25 cm"
+        "nombre": "25 cm",
+        "precio": 20
       }
     ],
     "galeria": [
@@ -1261,7 +1276,8 @@
     },
     "destacado": false,
     "fechaAlta": "2026-11-26",
-    "vinted": "https://www.vinted.es/items/11094659541-replica-copa-intercontinental-20-cm"
+    "vinted": "https://www.vinted.es/items/11094659541-replica-copa-intercontinental-20-cm",
+    "wallapop": "https://es.wallapop.com/item/replica-copa-intercontinental-20-cm-1337605377"
   },
   {
     "slug": "copa-intertoto",
@@ -1279,12 +1295,12 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "20 cm"
       },
       {
-        "nombre": "25 cm",
-        "precio": 25
+        "precio": 25,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -1335,8 +1351,8 @@
     },
     "variantes": [
       {
-        "nombre": "20 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "20 cm"
       },
       {
         "nombre": "25 cm",
@@ -1372,7 +1388,8 @@
     },
     "destacado": false,
     "fechaAlta": "2026-12-01",
-    "vinted": "https://www.vinted.es/items/11053193865"
+    "vinted": "https://www.vinted.es/items/11053193865",
+    "wallapop": "https://es.wallapop.com/item/replica-copa-del-mundial-20-cm-1337605706"
   },
   {
     "slug": "copa-nations-league",
@@ -1385,8 +1402,8 @@
     "descripcionCorta": "Réplica del trofeo de la Nations League, en plata. En 20 o 25 cm.",
     "descripcionLarga": "Réplica del trofeo de la UEFA Nations League, en plata, con sus láminas superpuestas y el logo de la UEFA en relieve. Para la colección de un aficionado a la selección o como premio de un torneo. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 15
+      "importe": 15,
+      "tipo": "desde"
     },
     "variantes": [
       {
@@ -1394,8 +1411,8 @@
         "nombre": "20 cm"
       },
       {
-        "nombre": "25 cm",
-        "precio": 20
+        "precio": 20,
+        "nombre": "25 cm"
       }
     ],
     "galeria": [
@@ -1489,8 +1506,8 @@
     },
     "variantes": [
       {
-        "precio": 15,
-        "nombre": "20 cm"
+        "nombre": "20 cm",
+        "precio": 15
       },
       {
         "precio": 20,
@@ -1535,8 +1552,8 @@
     "descripcionCorta": "Réplica de la Coupe de la Ligue, dorada. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Coupe de la Ligue francesa. Toda dorada, con la copa de anillos escalonados sobre una media esfera y «Coupe de la Ligue» en relieve en la base. Para la estantería de un aficionado o para premiar al ganador de un torneo entre amigos. En 20 cm (16 €) o 25 cm (21 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 16
+      "importe": 16,
+      "tipo": "desde"
     },
     "variantes": [
       {
@@ -1586,13 +1603,13 @@
     "descripcionCorta": "Réplica de la Coupe des Coupes (Recopa de Europa), en plata con peana marrón. En 20 o 25 cm.",
     "descripcionLarga": "Réplica de la Coupe des Coupes, el trofeo de la antigua Recopa de Europa. La copa es de plata, con la boca acanalada y dos asas curvas, y va sobre una peana marrón con la placa negra del nombre. Para la colección de un aficionado o como trofeo de un torneo entre amigos. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "tipo": "desde",
-      "importe": 15
+      "importe": 15,
+      "tipo": "desde"
     },
     "variantes": [
       {
-        "precio": 15,
-        "nombre": "20 cm"
+        "nombre": "20 cm",
+        "precio": 15
       },
       {
         "precio": 20,
@@ -1639,8 +1656,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko con su gatito.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con su gatito. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 75,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 75
     },
     "variantes": [],
     "galeria": [
@@ -1725,8 +1742,8 @@
     "descripcionCorta": "Caja + 2 normales. Limited Edition.",
     "descripcionLarga": "Ejemplo de Funko personalizado: limited Edition. Composición: caja + 2 normales. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 85,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 85
     },
     "variantes": [],
     "galeria": [
@@ -1771,8 +1788,8 @@
     "descripcionCorta": "Mono verde Aston Martin Aramco con casco Cognizant.",
     "descripcionLarga": "Figura de bloques de Fernando Alonso con el mono verde de Aston Martin Aramco y el casco Cognizant. La visera sube y baja. Solo se hace en 30 cm.",
     "precio": {
-      "importe": 40,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 40
     },
     "variantes": [
       {
@@ -1843,8 +1860,8 @@
     "descripcionCorta": "Edición especial con casco blanco de temática japonesa.",
     "descripcionLarga": "La figura de Aston Martin con el casco blanco especial de temática japonesa. Visera móvil y decoración del casco en todo su contorno. Solo se hace en 30 cm.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 40
+      "importe": 40,
+      "tipo": "fijo"
     },
     "variantes": [
       {
@@ -1912,8 +1929,8 @@
         "precio": 30
       },
       {
-        "precio": 20,
-        "nombre": "15 cm"
+        "nombre": "15 cm",
+        "precio": 20
       },
       {
         "precio": 85,
@@ -1995,8 +2012,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Funko con mascota y caja personalizada.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con mascota y caja personalizada. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 75,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 75
     },
     "variantes": [],
     "galeria": [
@@ -2042,8 +2059,8 @@
     "descripcionCorta": "Caja + 1 normal. Piloto con uniforme, gorra de galones y maletín, en caja de aviación edición limitada.",
     "descripcionLarga": "Ejemplo de Funko personalizado: un piloto con su uniforme azul marino, la gorra con galones dorados y el emblema, y el maletín en la mano. Caja a medida de temática «Aviación», con el número 82 y el texto «Edición limitada». Composición: caja + 1 normal. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 55,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 55
     },
     "variantes": [],
     "galeria": [
@@ -2157,8 +2174,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño (caballo). Funko de una amazona con su caballo blanco.",
     "descripcionLarga": "Ejemplo de Funko personalizado: una amazona con chaleco y botas marrones, junto a su caballo blanco con la cabezada negra. Caja a medida en verde con el número 10, la silueta de un caballo y el texto «Edición especial 2027». Composición: caja + 1 normal + 1 pequeño (caballo). Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 55,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 55
     },
     "variantes": [],
     "galeria": [
@@ -2246,8 +2263,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño (piano). Funko de una pianista con su piano de cola.",
     "descripcionLarga": "Ejemplo de Funko personalizado: una pianista con sombrero gris, vaqueros y bolso cruzado, junto a su piano de cola negro. Caja a medida en azul con el número 51, una clave de sol y el texto «Premio Pianista 2027». Composición: caja + 1 normal + 1 pequeño (piano). Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 55,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 55
     },
     "variantes": [],
     "galeria": [
@@ -2324,8 +2341,8 @@
     "descripcionCorta": "Caja + 1 normal. Funko con gorro de Papá Noel y NFC en la parte trasera.",
     "descripcionLarga": "Ejemplo de Funko personalizado: funko con gorro de Papá Noel y NFC en la parte trasera. Composición: caja + 1 normal. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 55,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 55
     },
     "variantes": [],
     "galeria": [
@@ -2505,8 +2522,8 @@
     "descripcionCorta": "Tu figura de bloques hecha a partir de tus fotos, en 30 cm o 15 cm.",
     "descripcionLarga": "Hacemos tu figura de bloques a partir de las fotos que nos mandes: la persona, su ropa, el casco o el uniforme, los colores y los logos que quieras, impresa en 3D a todo color. La de 30 cm sale desde 50 € y la de 15 cm desde 30 €. El precio final depende de los detalles y te lo confirmamos antes de empezar.",
     "precio": {
-      "tipo": "desde",
-      "importe": 30
+      "importe": 30,
+      "tipo": "desde"
     },
     "variantes": [
       {
@@ -2675,8 +2692,8 @@
     "descripcionCorta": "Caja + 1 normal + 1 pequeño. Limited Edition.",
     "descripcionLarga": "Ejemplo de Funko personalizado: limited Edition. Composición: caja + 1 normal + 1 pequeño. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 75,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 75
     },
     "variantes": [],
     "galeria": [
@@ -2778,8 +2795,8 @@
     "descripcionCorta": "Mono rojo de Ducati con casco 93 y visera móvil.",
     "descripcionLarga": "Figura de bloques de Marc Márquez con el mono rojo del equipo Ducati de MotoGP. El casco lleva el 93 y la araña en la parte de arriba, y la visera negra se levanta para ver la cara.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 35
+      "importe": 35,
+      "tipo": "fijo"
     },
     "variantes": [
       {
@@ -2846,12 +2863,12 @@
     },
     "variantes": [
       {
-        "precio": 35,
-        "nombre": "30 cm"
+        "nombre": "30 cm",
+        "precio": 35
       },
       {
-        "precio": null,
-        "nombre": "15 cm"
+        "nombre": "15 cm",
+        "precio": null
       }
     ],
     "galeria": [
@@ -2909,8 +2926,8 @@
     "descripcionCorta": "Ocho bolas para el árbol con la cara de un Pokémon cada una.",
     "descripcionLarga": "Pack de 8 bolas de Navidad impresas en 3D, cada una con la cara de un Pokémon en relieve: Pikachu, Charmander, Charizard, Squirtle, Bulbasaur, Gengar, Umbreon y Mewtwo. Cada bola va en el color de su Pokémon y lleva anilla para colgarla del árbol.",
     "precio": {
-      "tipo": "fijo",
-      "importe": 24
+      "importe": 24,
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -2944,7 +2961,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2026-11-28"
+    "fechaAlta": "2026-11-28",
+    "vinted": "https://www.vinted.es/items/11316895900-pack-8-bolas-de-navidad-pokemon",
+    "wallapop": "https://es.wallapop.com/item/pack-8-bolas-de-navidad-pokemon-1337606781"
   },
   {
     "slug": "perruno-17",
@@ -2957,8 +2976,8 @@
     "descripcionCorta": "Caja + 1 normal + 3 pequeños. Edición limitada con tres perritos.",
     "descripcionLarga": "Ejemplo de Funko personalizado: edición limitada con tres perritos. Composición: caja + 1 normal + 3 pequeños. Lo hacemos igual con tus fotos y tu texto en la caja.",
     "precio": {
-      "importe": 115,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 115
     },
     "variantes": [],
     "galeria": [
@@ -3045,7 +3064,8 @@
     },
     "destacado": false,
     "fechaAlta": "2025-02-20",
-    "vinted": "https://www.vinted.es/items/10769781101"
+    "vinted": "https://www.vinted.es/items/10769781101",
+    "wallapop": "https://es.wallapop.com/item/replica-trofeo-piston-cup-cars-20-cm-1338104609"
   },
   {
     "slug": "poke-ball-expositor-carta",
@@ -3093,7 +3113,9 @@
       "notas": "Dinos si la quieres de Mewtwo o de Riolu."
     },
     "destacado": false,
-    "fechaAlta": "2026-12-21"
+    "fechaAlta": "2026-12-21",
+    "vinted": "https://www.vinted.es/items/11316905108-poke-ball-con-expositor-para-carta-pokemon",
+    "wallapop": "https://es.wallapop.com/item/poke-ball-con-expositor-para-carta-pokemon-1337606511"
   },
   {
     "slug": "posavasos-formula-1",
@@ -3106,9 +3128,9 @@
     "descripcionCorta": "Pilotos y monoplazas míticos. Precio por posavasos.",
     "descripcionLarga": "Posavasos de pilotos y monoplazas míticos: El Nano, Senna con el McLaren Marlboro y M. Antoine. Precio por unidad.",
     "precio": {
+      "importe": 2,
       "unidad": "ud.",
-      "tipo": "fijo",
-      "importe": 2
+      "tipo": "fijo"
     },
     "variantes": [],
     "galeria": [
@@ -3155,8 +3177,8 @@
     "descripcionLarga": "Posavasos con la ilustración a color de tu mascota y su nombre, con acabado brillante. Mándanos una foto y el nombre. Precio por unidad.",
     "precio": {
       "tipo": "fijo",
-      "unidad": "ud.",
-      "importe": 5
+      "importe": 5,
+      "unidad": "ud."
     },
     "variantes": [],
     "galeria": [
@@ -3209,8 +3231,8 @@
     "descripcionCorta": "Con soporte inspirado en una Poké Ball. Precio por posavasos.",
     "descripcionLarga": "Posavasos con diseño estilo vidriera de Gengar y Rayquaza, con un soporte inspirado en una Poké Ball. Precio por unidad.",
     "precio": {
-      "tipo": "fijo",
       "unidad": "ud.",
+      "tipo": "fijo",
       "importe": 2
     },
     "variantes": [],
@@ -3245,7 +3267,9 @@
       "notas": null
     },
     "destacado": false,
-    "fechaAlta": "2025-07-12"
+    "fechaAlta": "2025-07-12",
+    "vinted": "https://www.vinted.es/items/8964915885-posvasos-personalizados-con-efecto",
+    "wallapop": "https://es.wallapop.com/item/posavasos-pokeball-con-diseno-1253489321"
   },
   {
     "slug": "posavasos-regalo",
@@ -3258,9 +3282,9 @@
     "descripcionCorta": "Diseños a medida para ocasiones especiales. Precio por posavasos.",
     "descripcionLarga": "Posavasos con un diseño a medida para cumpleaños, el día del padre o cualquier ocasión: un texto, un nombre o un dibujo. Precio por unidad.",
     "precio": {
-      "unidad": "ud.",
+      "tipo": "fijo",
       "importe": 5,
-      "tipo": "fijo"
+      "unidad": "ud."
     },
     "variantes": [],
     "galeria": [
@@ -3286,7 +3310,9 @@
       "notas": "Texto, nombre o idea del diseño."
     },
     "destacado": false,
-    "fechaAlta": "2025-09-01"
+    "fechaAlta": "2025-09-01",
+    "vinted": "https://www.vinted.es/items/11316910754-posavasos-personalizado-de-regalo",
+    "wallapop": "https://es.wallapop.com/item/posavasos-personalizado-de-regalo-1337607509"
   },
   {
     "slug": "rayquaza-escultura",
@@ -3546,17 +3572,17 @@
     "descripcionCorta": "Réplica del trofeo de la Supercopa de Francia, en plata con peana negra. En 20 o 25 cm.",
     "descripcionLarga": "Réplica del Trophée des Champions, el trofeo de la Supercopa de Francia. La copa es de ocho caras, en plata, con un anillo en el cuello, y va sobre una peana negra octogonal con la placa dorada del nombre. Para la colección de un aficionado o como trofeo de un torneo entre amigos. En 20 cm (15 €) o 25 cm (20 €).",
     "precio": {
-      "importe": 15,
-      "tipo": "desde"
+      "tipo": "desde",
+      "importe": 15
     },
     "variantes": [
       {
-        "precio": 15,
-        "nombre": "20 cm"
+        "nombre": "20 cm",
+        "precio": 15
       },
       {
-        "precio": 20,
-        "nombre": "25 cm"
+        "nombre": "25 cm",
+        "precio": 20
       }
     ],
     "galeria": [
@@ -3599,8 +3625,8 @@
     "descripcionCorta": "Venom gigante en estilo Funko: 43 cm de alto, con su sonrisa de dientes y los tentáculos en la espalda.",
     "descripcionLarga": "Venom en estilo Funko y en tamaño XXL: 43 cm de alto. Va impreso en 3D en negro, con los ojos, los dientes y la araña del pecho en blanco y en relieve. Por detrás le salen los tentáculos del simbionte. Se sostiene de pie y se entrega sin caja. Una pieza grande para la estantería o el escritorio de un fan de los cómics.",
     "precio": {
-      "importe": 65,
-      "tipo": "fijo"
+      "tipo": "fijo",
+      "importe": 65
     },
     "variantes": [],
     "galeria": [
