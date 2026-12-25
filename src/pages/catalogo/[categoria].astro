@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Catalogo from '../../components/Catalogo.astro';
 import Migas from '../../components/Migas.astro';
 import EncargosHechos from '../../components/EncargosHechos.astro';
-import { foto, catalogoEn, dirDe, type Categoria } from '../../lib/catalogo';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { foto, catalogoEn, dirDe, estaEn, enlaceWhatsApp, type Categoria } from '../../lib/catalogo';
 import { migasLd, listaLd } from '../../lib/seo';
 import { rutasCategoria } from '../../lib/rutas';
 import { idiomaDe } from '../../i18n';
@@ -19,7 +20,7 @@ const f = foto(portada);
 const desde = C.desdeCategoria(c.slug);
 const migas = [{ nombre: t('Inicio', 'Home', 'Accueil'), url: C.ruta('/') }, { nombre: t('Catálogo', 'Catalogue', 'Catalogue'), url: C.ruta('/catalogo') }, { nombre: c.nombre, url: C.urlCategoria(c) }];
 const desdeTxt = t('desde', 'from', 'dès');
-const hechos = C.ejemplos.filter((e) => e.categoria === c.slug);
+const hechos = C.ejemplos.filter((e) => estaEn(e, c.slug));
 ---
 <Base
   title={`${c.titulo}${desde != null ? ` ${desdeTxt} ${C.euros(desde)}` : ''}`}
@@ -34,6 +35,12 @@ const hechos = C.ejemplos.filter((e) => e.categoria === c.slug);
       <h1>{c.titulo}</h1>
       <p class="lead">{c.descripcion}</p>
       <p class="cat-head__facts"><span class="num">{ps.length}</span> {ps.length === 1 ? t('pieza', 'item', 'pièce') : t('piezas', 'items', 'pièces')}{desde != null && <> · {desdeTxt} <span class="num">{C.euros(desde)}</span></>}</p>
+      {c.slug === 'bares' && (
+        <div class="cat-head__pedir">
+          <a class="btn" href={enlaceWhatsApp(t('¡Hola! Tengo un bar y quería preguntar por piezas con mi logo.', 'Hi! I run a bar and wanted to ask about pieces with my logo.', "Bonjour ! J'ai un bar et je voulais me renseigner sur des pièces avec mon logo."))} target="_blank" rel="noopener"><WhatsAppIcon />{t('Pedir precio para mi bar', 'Get a price for my bar', 'Demander un prix pour mon bar')}</a>
+          <p>{t('Mándanos tu logo y dinos qué piezas quieres y cuántas.', 'Send us your logo and tell us which pieces you want and how many.', 'Envoyez-nous votre logo et dites-nous quelles pièces vous voulez et combien.')}</p>
+        </div>
+      )}
     </div>
   </header>
   <div class="wrap" style="padding-bottom: var(--s-9)">
@@ -46,4 +53,6 @@ const hechos = C.ejemplos.filter((e) => e.categoria === c.slug);
   .cat-head__text { display: grid; gap: var(--s-4); }
   .cat-head h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem); max-width: 14ch; }
   .cat-head__facts { font-weight: 560; }
+  .cat-head__pedir { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+  .cat-head__pedir p { color: var(--muted); max-width: 36ch; }
 </style>

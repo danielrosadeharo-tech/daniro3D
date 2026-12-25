@@ -1,7 +1,7 @@
 ---
 import ProductCard from './ProductCard.astro';
 import Icon from './Icon.astro';
-import { precioNumerico, catalogoEn, dirDe, todos as todosEs, type Producto } from '../lib/catalogo';
+import { precioNumerico, catalogoEn, dirDe, estaEn, todos as todosEs, type Producto } from '../lib/catalogo';
 import { colorHex } from '../lib/colores';
 import { idiomaDe } from '../i18n';
 
@@ -64,7 +64,7 @@ const ordenInicial = productos.toSorted((a, b) => Number(b.destacado) - Number(a
               <div class="chips">
                 <label class="chip"><input type="radio" name="categoria" value="" checked /><span>{t('Todas', 'All', 'Toutes')} <small>{productos.length}</small></span></label>
                 {C.categoriasCatalogo.map((c) => (
-                  <label class="chip"><input type="radio" name="categoria" value={dirDe(c.slug)} /><span>{c.nombre} <small>{cuenta((p) => p.categoria === c.slug)}</small></span></label>
+                  <label class="chip"><input type="radio" name="categoria" value={dirDe(c.slug)} /><span>{c.nombre} <small>{cuenta((p) => estaEn(p, c.slug))}</small></span></label>
                 ))}
               </div>
             </fieldset>
@@ -117,7 +117,7 @@ const ordenInicial = productos.toSorted((a, b) => Number(b.destacado) - Number(a
       <ul class="grid-productos" data-grid>
         {ordenInicial.map((p, i) => (
           <li
-            data-cat={dirDe(p.categoria)}
+            data-cat={C.categoriasCatalogo.filter((c) => estaEn(p, c.slug)).map((c) => dirDe(c.slug)).join(' ')}
             data-mat={p.materiales.join('|')}
             data-col={p.colores.join('|')}
             data-precio={precioNumerico(p) ?? ''}
@@ -290,7 +290,7 @@ const ordenInicial = productos.toSorted((a, b) => Number(b.destacado) - Number(a
       const precio = d.precio === '' ? null : Number(d.precio);
       let ok = true;
       if (e.q && !e.q.split(/\s+/).every((w) => d.texto!.includes(w))) ok = false;
-      if (ok && e.categoria && d.cat !== e.categoria) ok = false;
+      if (ok && e.categoria && !d.cat!.split(' ').includes(e.categoria)) ok = false;
       if (ok && e.material.length && !e.material.some((m) => d.mat!.split('|').includes(m))) ok = false;
       if (ok && e.color.length && !e.color.some((c) => d.col!.split('|').includes(c))) ok = false;
       if (ok && (e.min != null || e.max != null)) {

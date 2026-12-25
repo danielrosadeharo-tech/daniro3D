@@ -102,6 +102,7 @@ export function tipoPorNombre(nombre: string): string {
   if (/\baviario\b|\bcajoneras?\b/.test(n)) return 'cajoneras';
   if (/\bllaveros?\b/.test(n)) return 'llaveros';
   if (/\bposavasos\b/.test(n)) return 'posavasos';
+  if (/\bazucar\b|\bsacarina\b|\bhosteleria\b/.test(n)) return 'bares';
   return 'otros';
 }
 

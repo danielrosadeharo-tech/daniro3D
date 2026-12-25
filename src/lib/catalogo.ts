@@ -61,13 +61,18 @@ export const productos = todos.filter((p) => !p.ejemplo);
 /** Encargos ya entregados que se enseñan como ejemplo (galería de Funkos hechos). */
 export const ejemplos = todos.filter((p) => p.ejemplo);
 export const categorias = (categoriasJson as Categoria[]).toSorted((a, b) => a.orden - b.orden);
+/** Secciones que además reúnen piezas de otras categorías por su etiqueta: una tarjeta NFC sale en Tarjetas y en Para bares.
+ *  Para meter una pieza en «Para bares» basta con ponerle la etiqueta «hosteleria» en el panel. */
+const ETIQUETA_DE: Record<string, string> = { bares: 'hosteleria' };
+/** ¿Sale esta pieza en la categoría? Por ser la suya o por etiqueta. */
+export const estaEn = (p: Producto, slug: string) => p.categoria === slug || (slug in ETIQUETA_DE && p.etiquetas.includes(ETIQUETA_DE[slug]));
 /** Categorías que tienen piezas a la venta (salen en los filtros del catálogo). */
-export const categoriasCatalogo = categorias.filter((c) => productos.some((p) => p.categoria === c.slug));
+export const categoriasCatalogo = categorias.filter((c) => productos.some((p) => estaEn(p, c.slug)));
 
 export const categoria = (slug: string) => categorias.find((c) => c.slug === slug);
 /** Busca también entre los ejemplos (para usar sus fotos). */
 export const producto = (slug: string) => todos.find((p) => p.slug === slug);
-export const deCategoria = (slug: string) => productos.filter((p) => p.categoria === slug);
+export const deCategoria = (slug: string) => productos.filter((p) => estaEn(p, slug));
 
 /** El slug tal como sale en la dirección. La palabra «Lego» (marca registrada) no se enseña; el slug interno no cambia porque lo usan el panel y Firestore.
  *  Las direcciones antiguas redirigen en vercel.json. */
@@ -196,7 +201,7 @@ function crearCatalogo(l: Idioma) {
   const productosL = todosL.filter((p) => !p.ejemplo);
   const ejemplosL = todosL.filter((p) => p.ejemplo);
   const categoriasL = categorias.map((c) => localizarCategoria(c, l));
-  const deCategoriaL = (slug: string) => productosL.filter((p) => p.categoria === slug);
+  const deCategoriaL = (slug: string) => productosL.filter((p) => estaEn(p, slug));
   const urlCategoriaL = (c: Categoria) => c.enlace ?? ruta(l, `/catalogo/${dirDe(c.slug)}`);
   const urlProductoL = (p: Producto) => p.enlace ?? ruta(l, `/producto/${dirDe(p.slug)}`);
   function textoPrecioL(p: Producto): string {
@@ -221,7 +226,7 @@ function crearCatalogo(l: Idioma) {
     productos: productosL,
     ejemplos: ejemplosL,
     categorias: categoriasL,
-    categoriasCatalogo: categoriasL.filter((c) => productosL.some((p) => p.categoria === c.slug)),
+    categoriasCatalogo: categoriasL.filter((c) => productosL.some((p) => estaEn(p, c.slug))),
     categoria: (slug: string) => categoriasL.find((c) => c.slug === slug),
     producto: (slug: string) => todosL.find((p) => p.slug === slug),
     /** Un producto (p. ej. el que llega en los props de la página) traducido a este idioma. */

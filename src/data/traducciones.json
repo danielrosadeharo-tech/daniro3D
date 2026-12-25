@@ -1836,6 +1836,18 @@
         "titulo": "Boules de Noël personnalisées et lumineuses",
         "descripcion": "Des boules de Noël avec votre photo en relief qui s’illumine de l’intérieur, avec étoiles et flocons de neige. 5 € pièce."
       }
+    },
+    "bares": {
+      "en": {
+        "nombre": "For bars",
+        "titulo": "Pieces for bars and restaurants",
+        "descripcion": "With your logo and colours: sugar and sweetener dispensers for the bar, NFC and QR cards that open your menu or your reviews page, and coasters with your design."
+      },
+      "fr": {
+        "nombre": "Pour les bars",
+        "titulo": "Pièces pour bars et restaurants",
+        "descripcion": "Avec votre logo et vos couleurs : distributeurs de sucre et d’édulcorant pour le comptoir, cartes NFC et QR qui ouvrent votre carte ou vos avis, et sous-verres avec votre design."
+      }
     }
   },
   "vocabulario": {
