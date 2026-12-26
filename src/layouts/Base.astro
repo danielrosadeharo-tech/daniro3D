@@ -44,6 +44,7 @@ const ogUrl = new URL(imageUrl ?? og!.src, Astro.site);
 const tituloCompleto = title.includes(sitio.marca) ? title : `${title} · ${sitio.marca}`;
 const ogLocale = { es: 'es_ES', en: 'en_GB', fr: 'fr_FR' }[l];
 
+// Las tarjetas NFC van dentro de Bares y los encargos a medida están en la portada y el pie: no salen en el menú de arriba ni en el del móvil
 const nav = [
   { href: '/catalogo', txt: t('Catálogo', 'Catalogue', 'Catalogue') },
   { href: '/funkos', txt: 'Funkos' },
@@ -51,8 +52,6 @@ const nav = [
   { href: '/catalogo/figuras-de-ladrillos', txt: t('Figuras', 'Block figures', 'Figurines') },
   { href: '/catalogo/cajoneras', txt: t('Aviario', 'Aviary', 'Volière') },
   { href: '/catalogo/bares', txt: t('Bares', 'Bars', 'Bars') },
-  { href: '/catalogo/tarjetas', txt: t('Tarjetas NFC', 'NFC cards', 'Cartes NFC') },
-  { href: '/encargos', txt: t('Encargos', 'Custom orders', 'Sur mesure') },
   { href: '/makerworld', txt: t('¿No lo encuentras?', "Can't find it?", 'Introuvable ?') },
   { href: '/sobre-nosotros', txt: t('Sobre nosotros', 'About us', 'À propos') },
 ];
@@ -179,8 +178,7 @@ const año = new Date().getFullYear();
   <div class="menu" id="menu" data-menu inert>
     <ul>
       <li><a href={C.ruta('/catalogo')}>{t('Todo el catálogo', 'Full catalogue', 'Tout le catalogue')} <Icon name="flecha" /></a></li>
-      {C.categoriasCatalogo.map((c) => <li><a href={C.urlCategoria(c)}>{c.nombre} <Icon name="flecha" /></a></li>)}
-      <li><a href={C.ruta('/encargos')}>{t('Encargos a medida', 'Custom orders', 'Commandes sur mesure')} <Icon name="flecha" /></a></li>
+      {C.categoriasCatalogo.filter((c) => c.slug !== 'tarjetas').map((c) => <li><a href={C.urlCategoria(c)}>{c.nombre} <Icon name="flecha" /></a></li>)}
       <li><a href={C.ruta('/makerworld')}>{t('¿No lo encuentras?', "Can't find it?", 'Introuvable ?')} <Icon name="flecha" /></a></li>
     </ul>
     <ul class="menu__small">
@@ -306,7 +304,7 @@ const año = new Date().getFullYear();
     };
     toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.hasAttribute('data-open')) { setMenu(false); toggle.focus(); } });
-    matchMedia('(min-width: 1280px)').addEventListener('change', (m) => m.matches && setMenu(false));
+    matchMedia('(min-width: 1200px)').addEventListener('change', (m) => m.matches && setMenu(false));
 
     // Cesta
     const dlg = document.getElementById('cesta') as HTMLDialogElement;
