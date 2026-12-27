@@ -1689,13 +1689,14 @@
       }
     },
     "venom-estilo-funko-xxl": {
-      "huella": "n3l6zb",
+      "huella": "1yq9670",
       "en": {
         "nombre": "XXL Funko-style Venom",
-        "descripcionCorta": "Giant Funko-style Venom: 43 cm tall, with his toothy grin and the tentacles on his back.",
-        "descripcionLarga": "Venom in Funko style and XXL size: 43 cm tall. 3D printed in black, with the eyes, the teeth and the spider on his chest in white and in relief. The symbiote's tentacles come out of his back. It stands on its own and comes without a box. A big piece for a comic fan's shelf or desk.",
+        "descripcionCorta": "Giant Funko-style Venom: 43 cm tall, with or without his tongue out, and the tentacles on his back.",
+        "descripcionLarga": "Venom in Funko style and XXL size: 43 cm tall. Order him with his tongue out, in pink (€70), or without it, showing his toothy grin (€65). 3D printed in black, with the eyes, the teeth and the spider on his chest in white and in relief. The symbiote's tentacles come out of his back. It stands on its own and comes without a box. A big piece for a comic fan's shelf or desk.",
         "alts": [
-          "XXL Funko-style Venom, front view",
+          "XXL Funko-style Venom with his tongue out, next to a tape measure",
+          "XXL Funko-style Venom without the tongue, front view",
           "XXL Funko-style Venom from the side, with the tentacles on his back",
           "XXL Funko-style Venom from behind, with the tentacles",
           "XXL Funko-style Venom next to a tape measure",
@@ -1704,10 +1705,11 @@
       },
       "fr": {
         "nombre": "Venom façon Funko XXL",
-        "descripcionCorta": "Venom géant façon Funko : 43 cm de haut, avec son sourire plein de dents et ses tentacules dans le dos.",
-        "descripcionLarga": "Venom façon Funko et en taille XXL : 43 cm de haut. Imprimé en 3D en noir, avec les yeux, les dents et l'araignée du torse en blanc et en relief. Les tentacules du symbiote sortent de son dos. Il tient debout tout seul et il est livré sans boîte. Une grande pièce pour l'étagère ou le bureau d'un fan de comics.",
+        "descripcionCorta": "Venom géant façon Funko : 43 cm de haut, avec ou sans la langue sortie, et ses tentacules dans le dos.",
+        "descripcionLarga": "Venom façon Funko et en taille XXL : 43 cm de haut. Vous pouvez le commander avec la langue sortie, en rose (70 €), ou sans, avec son sourire plein de dents (65 €). Imprimé en 3D en noir, avec les yeux, les dents et l'araignée du torse en blanc et en relief. Les tentacules du symbiote sortent de son dos. Il tient debout tout seul et il est livré sans boîte. Une grande pièce pour l'étagère ou le bureau d'un fan de comics.",
         "alts": [
-          "Venom façon Funko XXL, vue de face",
+          "Venom façon Funko XXL avec la langue sortie, à côté d'un mètre",
+          "Venom façon Funko XXL sans la langue, vue de face",
           "Venom façon Funko XXL de côté, avec les tentacules dans le dos",
           "Venom façon Funko XXL de dos, avec les tentacules",
           "Venom façon Funko XXL à côté d'un mètre",
@@ -2114,6 +2116,14 @@
     "43 cm de alto": {
       "en": "43 cm high",
       "fr": "43 cm de haut"
+    },
+    "Con lengua": {
+      "en": "With tongue",
+      "fr": "Avec langue"
+    },
+    "Sin lengua": {
+      "en": "Without tongue",
+      "fr": "Sans langue"
     }
   }
 }

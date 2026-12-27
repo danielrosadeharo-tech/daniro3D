@@ -90,7 +90,9 @@ const msgCajonera = t(
 // La línea de la cesta guarda la ruta española (la cesta la enseña con el prefijo del idioma de cada página)
 const datos = { slug: p.slug, nombre: p.nombre, url: urlProductoEs(p), imagen: miniatura, precio: precioBase, funko: esFunko };
 // Las opciones del pedido se guardan con nombres legibles en el idioma del cliente
-const nombreOpcion = { tamano: esCajonera ? t('Número de cajones', 'Number of drawers', 'Nombre de tiroirs') : t('Tamaño', 'Size', 'Taille'), color: t('Color', 'Colour', 'Couleur'), material: t('Material', 'Material', 'Matière') };
+// Opciones sin medidas (Venom con o sin lengua) no son tamaños
+const sonVersiones = variantes.length > 1 && variantes.every((v) => !/\d/.test(v.nombre));
+const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version') : esCajonera ? t('Número de cajones', 'Number of drawers', 'Nombre de tiroirs') : t('Tamaño', 'Size', 'Taille'), color: t('Color', 'Colour', 'Couleur'), material: t('Material', 'Material', 'Matière') };
 ---
 <Base title={`${p.nombre} · ${C.textoPrecio(p)}`} description={descripcionMeta(p, l, C.textoPrecio)} image={foto(p).src} jsonLd={[productoLd(p, ldImgs, C.urlProducto), migasLd(migas)]}>
   <div class="wrap ficha-top"><Migas items={migas} /></div>
@@ -145,7 +147,7 @@ const nombreOpcion = { tamano: esCajonera ? t('Número de cajones', 'Number of d
             <legend>{nombreOpcion.tamano}</legend>
             <div class:list={['tallas', minisTalla.length > 1 && 'tallas--foto']}>
             {minisTalla.length > 1 && (
-              <button type="button" class="tallas__foto" data-ver-foto aria-label={t('Ver la foto de este tamaño en grande', 'See the photo of this size full size', 'Voir la photo de cette taille en grand')}>
+              <button type="button" class="tallas__foto" data-ver-foto aria-label={t('Ver en grande la foto de lo que has elegido', 'See the photo of your choice full size', 'Voir en grand la photo de votre choix')}>
                 {minisTalla.map((n) => <Picture src={fotos[n].src} alt="" formats={['webp']} widths={[96, 192]} sizes="84px" loading="lazy" pictureAttributes={{ 'data-mini': n, hidden: n !== fotoTalla[0] }} />)}
               </button>
             )}
