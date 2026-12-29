@@ -5,8 +5,8 @@ export const FUNKO = {
   base: 45, // caja + 1 Funko normal
   normalExtra: 20, // cada Funko normal añadido
   pequeno: 10, // cada Funko pequeño
-  /** Máximo de pequeños según los normales: 1 normal + 3 pequeños, o 2 normales + 1 pequeño. */
-  maxPequenos: (normales: number) => (normales >= 2 ? 1 : 3),
+  /** Máximo de pequeños según los normales: 1 normal + 3 pequeños, o 2 normales + 2 pequeños. */
+  maxPequenos: (normales: number) => (normales >= 2 ? 2 : 3),
   maxNormales: 2,
 };
 
@@ -83,7 +83,7 @@ export function svgCaja(n: number, s: number, opts: { titulo?: string; nuevasN?:
   </svg>`;
 }
 
-/** Todas las composiciones válidas (1 normal + 0-3 pequeños, 2 normales + 0-1 pequeño). */
+/** Todas las composiciones válidas (1 normal + 0-3 pequeños, 2 normales + 0-2 pequeños). */
 export const composiciones = (): { n: number; s: number }[] =>
   Array.from({ length: FUNKO.maxNormales }, (_, i) => i + 1)
     .flatMap((n) => Array.from({ length: FUNKO.maxPequenos(n) + 1 }, (_, s) => ({ n, s })));

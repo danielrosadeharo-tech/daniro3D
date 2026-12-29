@@ -25,12 +25,20 @@
     "orden": 3
   },
   {
+    "slug": "relieve",
+    "nombre": "Fotos en relieve",
+    "titulo": "Fotos personalizadas en relieve",
+    "descripcion": "Tu foto favorita en una placa de 23 × 24 cm, impresa en relieve por capas y con el nombre que quieras. 15 € la foto y 5 € más con peana.",
+    "portada": "foto-relieve-personalizada",
+    "orden": 4
+  },
+  {
     "slug": "posavasos",
     "nombre": "Posavasos",
     "titulo": "Posavasos ilustrados",
     "descripcion": "Posavasos con ilustración a color y acabado brillante: tu mascota, Pokémon, Fórmula 1 o un diseño para regalar.",
     "portada": "posavasos-pokemon-vidriera",
-    "orden": 4
+    "orden": 5
   },
   {
     "slug": "llaveros",
@@ -38,7 +46,7 @@
     "titulo": "Llaveros y colgadores",
     "descripcion": "Llaveros y colgadores con diseños divertidos, ligeros y resistentes.",
     "portada": "colgador-llaves-ferrari-f40",
-    "orden": 5
+    "orden": 6
   },
   {
     "slug": "cajoneras",
@@ -46,7 +54,7 @@
     "titulo": "Cajoneras de huevos para aviario",
     "descripcion": "Cajoneras de pared con 16, 32 o los cajones que necesites, numerados para guardar los huevos, con el nombre de tu aviario y anillero opcional. Desde 60 €.",
     "portada": "cajonera-huevos-aviario",
-    "orden": 6
+    "orden": 7
   },
   {
     "slug": "tarjetas",
@@ -54,7 +62,7 @@
     "titulo": "Tarjetas NFC y QR personalizadas",
     "descripcion": "Tarjetas con tu logo, un código QR y un chip NFC: al acercar el móvil abren tu web, tu carta o la página de reseñas.",
     "portada": "tarjeta-nfc-qr-personalizada",
-    "orden": 7
+    "orden": 8
   },
   {
     "slug": "bares",
@@ -62,7 +70,7 @@
     "titulo": "Piezas para bares y restaurantes",
     "descripcion": "Con el logo y los colores de tu local: cajas de azúcar y sacarina para la barra, tarjetas NFC y QR que abren tu carta o tus reseñas, y posavasos con tu diseño.",
     "portada": "cajas-azucar-sacarina-xsabor",
-    "orden": 8
+    "orden": 9
   },
   {
     "slug": "bolas",
@@ -70,7 +78,7 @@
     "titulo": "Bolas de Navidad personalizadas e iluminadas",
     "descripcion": "Bolas de Navidad con tu foto en relieve que se ilumina por dentro, con estrellas y copos de nieve. 5 € la unidad.",
     "portada": "bola-navidad-personalizada",
-    "orden": 9
+    "orden": 10
   },
   {
     "slug": "otros",
@@ -78,7 +86,7 @@
     "titulo": "Esculturas, estanterías y piezas especiales",
     "descripcion": "Esculturas, estanterías, tarjetas NFC y otras piezas especiales.",
     "portada": "lagarto-verde",
-    "orden": 10
+    "orden": 11
   },
   {
     "slug": "encargos",
@@ -87,6 +95,6 @@
     "descripcion": "¿Tienes una idea o un archivo STL? Cuéntanos qué necesitas y te damos precio.",
     "enlace": "/encargos",
     "portada": "tarjetas-nfc-qr",
-    "orden": 11
+    "orden": 12
   }
 ]

@@ -99,6 +99,7 @@ export function tipoPorNombre(nombre: string): string {
   if (/\bfunkos?\b|\bcompi\b/.test(n)) return 'funkos';
   if (/\btarjetas?\b|\bnfc\b|\bqr\b/.test(n)) return 'tarjetas';
   if (/\bbolas?\b/.test(n)) return 'bolas';
+  if (/\brelieve\b|\bpeanas?\b/.test(n)) return 'relieve';
   if (/\baviario\b|\bcajoneras?\b/.test(n)) return 'cajoneras';
   if (/\bllaveros?\b/.test(n)) return 'llaveros';
   if (/\bposavasos\b/.test(n)) return 'posavasos';

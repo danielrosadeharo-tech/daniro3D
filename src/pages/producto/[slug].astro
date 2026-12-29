@@ -16,6 +16,7 @@ import { FUNKO } from '../../lib/funko';
 import { svgLegos, figuraDeTalla } from '../../lib/lego';
 import { svgCopas, figuraDeTallaCopa } from '../../lib/copa';
 import { svgCajonera, selDeCajones, PRECIO_ANILLERO } from '../../lib/cajonera';
+import { svgRelieve, textosRelieve, llevaPeana } from '../../lib/relieve';
 import { idiomaDe } from '../../i18n';
 
 export const getStaticPaths = rutasProducto;
@@ -44,18 +45,24 @@ const materiales = p.materiales;
 const precioBase = consultar ? null : (p.variantes[0]?.precio ?? p.precio.importe);
 const esFunko = p.configurador === 'funko';
 // El Lego y la copa personalizados enseñan un dibujo con las dos tallas a escala que resalta la elegida;
-// la cajonera de aviario, uno con los cajones elegidos y el anillero si se añade.
-const vista = variantes.length > 1 ? (p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : p.slug === 'cajonera-huevos-aviario' ? 'cajonera' : null) : null;
+// la cajonera de aviario, uno con los cajones elegidos y el anillero si se añade;
+// la foto en relieve, cómo pasa la foto a la placa y la peana si se elige.
+const vista = variantes.length > 1 ? (p.slug === 'lego-personalizado' ? 'lego' : p.slug === 'copa-personalizada' ? 'copa' : p.slug === 'cajonera-huevos-aviario' ? 'cajonera' : p.slug === 'foto-relieve-personalizada' ? 'relieve' : null) : null;
 const esCajonera = vista === 'cajonera';
+const esRelieve = vista === 'relieve';
 // En el móvil la galería queda arriba, fuera de la vista: junto a los tamaños sale en pequeño la foto del elegido
 const minisTalla = vista || variantes.length < 2 ? [] : [...new Set(fotoTalla)].filter((n) => n !== undefined);
 const figuraDe = (nombre: string) => (vista === 'copa' ? figuraDeTallaCopa(nombre) : figuraDeTalla(nombre));
-const figuraInicial = vista && !esCajonera ? figuraDe(variantes[0].nombre) : 'grande';
+const figuraInicial = vista && !esCajonera && !esRelieve ? figuraDe(variantes[0].nombre) : 'grande';
 const textoCajonera = {
   '16': t('Cajonera de 16 cajones', '16-drawer unit', 'Meuble à 16 tiroirs'),
   '32': t('Cajonera de 32 cajones', '32-drawer unit', 'Meuble à 32 tiroirs'),
   otro: t('Cajonera con otro número de cajones', 'Unit with a different number of drawers', 'Meuble avec un autre nombre de tiroirs'),
   anillero: t('con anillero', 'with ring holder', 'avec porte-bagues'),
+};
+const textoRelieve = {
+  no: t('Placa con la foto en relieve, sin peana', 'Plaque with the photo in relief, without stand', 'Plaque avec la photo en relief, sans socle'),
+  si: t('Placa con la foto en relieve, en su peana', 'Plaque with the photo in relief, on its stand', 'Plaque avec la photo en relief, sur son socle'),
 };
 const textoVista = vista === 'copa'
   ? { titulo: t('Dibujo de las dos copas a escala: 30 cm y 20 cm', 'Drawing of both trophies to scale: 30 cm and 20 cm', 'Dessin des deux coupes à l’échelle : 30 cm et 20 cm'), grande: t('Copa de 30 cm', '30 cm trophy', 'Coupe de 30 cm'), peque: t('Copa de 20 cm', '20 cm trophy', 'Coupe de 20 cm') }
@@ -104,6 +111,11 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
           <Fragment set:html={svgCajonera(selDeCajones(variantes[0].nombre), false, t('Dibujo de la cajonera con los cajones elegidos', 'Drawing of the unit with the chosen drawers', 'Dessin du meuble avec les tiroirs choisis'), t('TU AVIARIO', 'YOUR AVIARY', 'VOTRE VOLIÈRE'))} />
           <figcaption class="sr-only" aria-live="polite" data-cajonera-txt={JSON.stringify(textoCajonera)}>{textoCajonera[selDeCajones(variantes[0].nombre)]}</figcaption>
         </figure>
+      ) : esRelieve ? (
+        <figure class="lego-vista" data-relieve>
+          <Fragment set:html={svgRelieve(llevaPeana(original.variantes[0].nombre), t('Dibujo de tu foto pasada a una placa en relieve', 'Drawing of your photo turned into a relief plaque', 'Dessin de votre photo transformée en plaque en relief'), textosRelieve(t))} />
+          <figcaption class="sr-only" aria-live="polite" data-relieve-txt data-si={textoRelieve.si} data-no={textoRelieve.no}>{textoRelieve[llevaPeana(original.variantes[0].nombre) ? 'si' : 'no']}</figcaption>
+        </figure>
       ) : vista ? (
         <figure class="lego-vista" data-lego>
           <Fragment set:html={vista === 'copa' ? svgCopas(figuraInicial, textoVista.titulo) : svgLegos(figuraInicial, textoVista.titulo)} />
@@ -116,7 +128,7 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
       <header class="ficha__head">
         <a class="ficha__cat" href={C.urlCategoria(cat)}>{cat.nombre}</a>
         <h1>{p.nombre}</h1>
-        <p class="ficha__precio precio" data-precio-txt aria-live="polite" data-consultar={t('Precio a consultar', 'Price on request', 'Prix sur demande')} data-desde={p.precio.tipo === 'desde' && !esFunko && !esCajonera ? t('Desde', 'From', 'À partir de') : undefined}>{C.textoPrecio(p)}</p>
+        <p class="ficha__precio precio" data-precio-txt aria-live="polite" data-consultar={t('Precio a consultar', 'Price on request', 'Prix sur demande')} data-desde={p.precio.tipo === 'desde' && p.personalizacion.disponible && !esFunko && !esCajonera && !esRelieve ? t('Desde', 'From', 'À partir de') : undefined}>{C.textoPrecio(p)}</p>
         <p class="ficha__corta">{p.descripcionCorta}</p>
       </header>
 
@@ -138,7 +150,7 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
               </div>
             </fieldset>
             <p class="funko__resumen" data-funko-resumen></p>
-            <p class="opcion__hint">{t(`Máximo por caja: 1 normal + 3 pequeños, o 2 normales + 1 pequeño. El segundo normal suma ${C.euros(FUNKO.normalExtra)}.`, `Maximum per box: 1 regular + 3 small, or 2 regular + 1 small. The second regular adds ${C.euros(FUNKO.normalExtra)}.`, `Maximum par boîte : 1 normal + 3 petits, ou 2 normaux + 1 petit. Le deuxième normal ajoute ${C.euros(FUNKO.normalExtra)}.`)}</p>
+            <p class="opcion__hint">{t(`Máximo por caja: 1 normal + 3 pequeños, o 2 normales + 2 pequeños. El segundo normal suma ${C.euros(FUNKO.normalExtra)}.`, `Maximum per box: 1 regular + 3 small, or 2 regular + 2 small. The second regular adds ${C.euros(FUNKO.normalExtra)}.`, `Maximum par boîte : 1 normal + 3 petits, ou 2 normaux + 2 petits. Le deuxième normal ajoute ${C.euros(FUNKO.normalExtra)}.`)}</p>
           </div>
         )}
 
@@ -153,7 +165,7 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
             )}
             <div class="chips">
               {variantes.map((v, i) => (
-                <label class="chip"><input type="radio" name={nombreOpcion.tamano} value={C.voc(v.nombre)} data-precio={v.precio ?? ''} data-foto={vista ? undefined : fotoTalla[i]} data-figura={vista && !esCajonera ? figuraDe(v.nombre) : undefined} data-cajones={esCajonera ? selDeCajones(v.nombre) : undefined} checked={i === 0} /><span>{C.voc(v.nombre)} <small>{v.precio != null ? C.euros(v.precio) : t('a consultar', 'on request', 'sur demande')}</small></span></label>
+                <label class="chip"><input type="radio" name={nombreOpcion.tamano} value={C.voc(v.nombre)} data-precio={v.precio ?? ''} data-foto={vista ? undefined : fotoTalla[i]} data-peana={esRelieve ? (llevaPeana(original.variantes[i].nombre) ? 'si' : 'no') : undefined} data-figura={vista && !esCajonera && !esRelieve ? figuraDe(v.nombre) : undefined} data-cajones={esCajonera ? selDeCajones(v.nombre) : undefined} checked={i === 0} /><span>{C.voc(v.nombre)} <small>{v.precio != null ? C.euros(v.precio) : t('a consultar', 'on request', 'sur demande')}</small></span></label>
               ))}
             </div>
             </div>
@@ -198,7 +210,7 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
         {p.personalizacion.disponible && (
           <div class="field">
             <label for="pers">{t('Tu personalización', 'Your personalisation', 'Votre personnalisation')} <span class="opcion__hint">{t('(opcional)', '(optional)', '(facultatif)')}</span></label>
-            <textarea class="textarea" id="pers" name="personalizacion" maxlength="400" rows="3" aria-describedby="pers-hint" placeholder={esFunko ? t('Ej.: mi hermana con gafas y su gato gris; en la caja «Laura #30»', 'E.g.: my sister with glasses and her grey cat; "Laura #30" on the box', 'Ex. : ma sœur avec des lunettes et son chat gris ; « Laura #30 » sur la boîte') : t('Escribe aquí lo que quieres', 'Tell us what you would like', 'Écrivez ici ce que vous souhaitez')}></textarea>
+            <textarea class="textarea" id="pers" name="personalizacion" maxlength="400" rows="3" aria-describedby="pers-hint" placeholder={esRelieve ? t('Ej.: el nombre «Coco», arriba a la izquierda', 'E.g.: the name "Coco", top left', 'Ex. : le nom « Coco », en haut à gauche') : esFunko ? t('Ej.: mi hermana con gafas y su gato gris; en la caja «Laura #30»', 'E.g.: my sister with glasses and her grey cat; "Laura #30" on the box', 'Ex. : ma sœur avec des lunettes et son chat gris ; « Laura #30 » sur la boîte') : t('Escribe aquí lo que quieres', 'Tell us what you would like', 'Écrivez ici ce que vous souhaitez')}></textarea>
             <p class="hint" id="pers-hint">{p.personalizacion.notas} {/foto|logo/i.test(p.personalizacion.notas ?? 'foto') && t('Las fotos nos las mandas por WhatsApp al confirmar.', 'Send us the photos on WhatsApp when we confirm.', 'Vous nous enverrez les photos sur WhatsApp à la confirmation.')}</p>
           </div>
         )}
@@ -269,7 +281,7 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
   /* En una columna, más bajo: así el selector de tamaño queda cerca del dibujo */
   @media (max-width: 899px) { .lego-vista { aspect-ratio: 4 / 3; } }
   @media (max-width: 767px) { .lego-vista { border-radius: 0; } }
-  .lego-vista :global(svg.lg), .lego-vista :global(svg.caj) { display: block; width: 100%; height: 100%; }
+  .lego-vista :global(svg.lg), .lego-vista :global(svg.caj), .lego-vista :global(svg.rel) { display: block; width: 100%; height: 100%; }
   .lego-vista :global(.lg-fig) { fill: #fbf4f2; transition: opacity 260ms var(--ease-out); }
   .lego-vista :global(.lg-hueco) { fill: var(--accent); }
   .lego-vista :global(.lg-boca) { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
@@ -324,7 +336,7 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
 
 <script>
   import { cesta, avisar, euros } from '../../scripts/cesta';
-  import { resumenFunko, precioFunko } from '../../lib/funko';
+  import { FUNKO, resumenFunko, precioFunko } from '../../lib/funko';
   import { idiomaDocumento, traductor } from '../../i18n';
   const idioma = idiomaDocumento();
   const t = traductor(idioma);
@@ -340,10 +352,11 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
     const fd = new FormData(form);
     const n = Number(fd.get('normales') ?? 1);
     const pequenos = form.querySelectorAll<HTMLInputElement>('input[name="pequenos"]');
-    // 2 normales solo admite 1 pequeño
-    pequenos.forEach((r) => (r.disabled = n === 2 && Number(r.value) > 1));
+    // Con 2 normales caben menos pequeños
+    const max = FUNKO.maxPequenos(n);
+    pequenos.forEach((r) => (r.disabled = Number(r.value) > max));
     let s = Number(fd.get('pequenos') ?? 0);
-    if (n === 2 && s > 1) { s = 1; pequenos.forEach((r) => (r.checked = Number(r.value) === 1)); }
+    if (s > max) { s = max; pequenos.forEach((r) => (r.checked = Number(r.value) === max)); }
     const precio = precioFunko(n, s);
     const resumen = resumenFunko(n, s, idioma);
     form.querySelector('[data-funko-resumen]')!.textContent = `${resumen}: ${euros(precio)}`;
@@ -377,6 +390,25 @@ const nombreOpcion = { tamano: sonVersiones ? t('Versión', 'Version', 'Version'
     txt.textContent = txt.dataset[fig] ?? '';
   }
   form.addEventListener('change', pintarLego);
+
+  // Foto en relieve: al abrir la ficha el dibujo enseña cómo pasa la foto a la placa; al elegir la peana, la placa se pone en ella
+  const relieve = document.querySelector<HTMLElement>('[data-relieve]');
+  if (relieve) {
+    const svg = relieve.querySelector('svg')!;
+    const pintarRelieve = () => {
+      const peana = form.querySelector<HTMLInputElement>('input[data-peana]:checked')?.dataset.peana ?? 'no';
+      svg.dataset.peana = peana;
+      const txt = relieve.querySelector<HTMLElement>('[data-relieve-txt]')!;
+      txt.textContent = txt.dataset[peana] ?? '';
+    };
+    form.addEventListener('change', pintarRelieve);
+    pintarRelieve();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      svg.dataset.paso = 'foto';
+      setTimeout(() => (svg.dataset.paso = 'capa1'), 1300);
+      setTimeout(() => (svg.dataset.paso = 'capa2'), 2300);
+    }
+  }
 
   // Tamaños con foto propia: al elegir uno, la galería pasa a su foto
   form.querySelectorAll<HTMLInputElement>('input[data-foto]').forEach((r) => r.addEventListener('change', () => {

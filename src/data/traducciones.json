@@ -139,25 +139,29 @@
       }
     },
     "copa-conference-league": {
-      "huella": "1i3d5od",
+      "huella": "p2p57z",
       "en": {
         "nombre": "UEFA Europa Conference League",
-        "descripcionCorta": "Replica of the Conference League trophy, in silver. In 20 or 25 cm.",
-        "descripcionLarga": "Replica of the UEFA Conference League trophy, in silver. The rods spiral upward from the base to the mouth of the cup, with the UEFA logo embossed and the inscription on the base. For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€15) or 25 cm (€20).",
+        "descripcionCorta": "Replica of the Conference League trophy, in silver. In 20, 25 or 34 cm.",
+        "descripcionLarga": "Replica of the UEFA Conference League trophy, in silver. The rods spiral upward from the base to the mouth of the cup, with the UEFA logo embossed and the inscription on the base. For a fan's collection or as a trophy for a tournament among friends. In 20 cm (€15), 25 cm (€20) or 34 cm (€40).",
         "alts": [
-          "UEFA Conference League trophy, front view with the UEFA logo",
-          "UEFA Conference League trophy, rear view with inscription on the base",
-          "UEFA Conference League trophy in dim light, front view"
+          "Conference League trophy, front view with the embossed UEFA badge",
+          "34 cm Conference League trophy next to a tape measure",
+          "Conference League trophy from the side, with the inscription on the base",
+          "Conference League trophy from behind, with its spiralling rods",
+          "Close-up of the mouth of the 34 cm trophy next to a tape measure"
         ]
       },
       "fr": {
         "nombre": "Coupe de la Conference League",
-        "descripcionCorta": "Réplique du trophée de la Conference League, en argent. En 20 ou 25 cm.",
-        "descripcionLarga": "Réplique du trophée de l’UEFA Conference League, en argent. Les tiges montent en tournant de la base jusqu’au bord de la coupe, avec le logo de l’UEFA en relief et l’inscription sur la base. Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis. En 20 cm (15 €) ou 25 cm (20 €).",
+        "descripcionCorta": "Réplique du trophée de la Conference League, en argent. En 20, 25 ou 34 cm.",
+        "descripcionLarga": "Réplique du trophée de l’UEFA Conference League, en argent. Les tiges montent en tournant de la base jusqu’au bord de la coupe, avec le logo de l’UEFA en relief et l’inscription sur la base. Pour la collection d’un supporter ou comme trophée d’un tournoi entre amis. En 20 cm (15 €), 25 cm (20 €) ou 34 cm (40 €).",
         "alts": [
-          "Coupe de la Conference League, vue de face avec le logo de l’UEFA",
-          "Coupe de la Conference League, vue arrière avec l’inscription sur la base",
-          "Trophée de la Conference League avec un éclairage tamisé, vue de face"
+          "Coupe de la Conference League de face, avec l’écusson de l’UEFA en relief",
+          "Coupe de la Conference League de 34 cm, à côté d’un mètre ruban",
+          "Coupe de la Conference League de côté, avec l’inscription sur la base",
+          "Coupe de la Conference League de dos, avec ses tiges en spirale",
+          "Le bord de la coupe de 34 cm de près, à côté d’un mètre ruban"
         ]
       }
     },
@@ -1716,6 +1720,113 @@
           "Les dents et les yeux de Venom de près, à côté d'un mètre"
         ]
       }
+    },
+    "funko-la-pandilla-27": {
+      "huella": "i749qh",
+      "en": {
+        "nombre": "La Pandilla Funko #27",
+        "descripcionCorta": "Box + 2 regular + 2 small. A couple with their two dogs in the same box.",
+        "descripcionLarga": "Example of a custom Funko: a couple in matching white football shirts, him with curly hair and her with shoulder-length hair, green shorts and a crossbody bag, next to their two dogs. Made-to-measure blue box reading “La Pandilla” with the number 27, a heart with two paw prints and the words “Siempre juntos”. Contents: box + 2 regular + 2 small. We can make yours the same way with your photos and your text on the box.",
+        "alts": [
+          "La Pandilla Funko #27: a couple and their two dogs in the box (names covered)",
+          "La Pandilla Funko #27: her with a crossbody bag, next to one of the dogs",
+          "La Pandilla Funko #27: him with curly hair, next to both dogs"
+        ]
+      },
+      "fr": {
+        "nombre": "Funko La Pandilla #27",
+        "descripcionCorta": "Boîte + 2 normales + 2 petites. Un couple avec ses deux chiens dans la même boîte.",
+        "descripcionLarga": "Exemple de Funko personnalisé : un couple avec le même maillot de football blanc, lui aux cheveux bouclés et elle aux cheveux mi-longs, short vert et sac en bandoulière, à côté de leurs deux chiens. Boîte sur mesure bleue « La Pandilla » avec le numéro 27, un cœur avec deux empreintes et le texte « Siempre juntos ». Composition : boîte + 2 normales + 2 petites. Nous faisons le vôtre de la même façon, avec vos photos et votre texte sur la boîte.",
+        "alts": [
+          "Funko La Pandilla #27 : un couple et ses deux chiens dans la boîte (noms masqués)",
+          "Funko La Pandilla #27 : elle avec un sac en bandoulière, à côté de l’un des chiens",
+          "Funko La Pandilla #27 : lui aux cheveux bouclés, à côté des deux chiens"
+        ]
+      }
+    },
+    "foto-relieve-personalizada": {
+      "huella": "sii0r7",
+      "en": {
+        "nombre": "Custom photo in relief",
+        "descripcionCorta": "Your photo on a 23 × 24 cm plaque, printed in relief with the name you want. With or without a stand.",
+        "descripcionLarga": "Send us a photo and we turn it into relief: a 23 × 24 cm plaque printed in layers of black, grey and white, with details you can feel to the touch and the name you want in one corner. It works especially well with pets. You can order just the plaque or add the stand, which holds it upright on a shelf or a piece of furniture.",
+        "alts": [
+          "Drawing of a plaque with a dog’s photo in relief, on its stand"
+        ]
+      },
+      "fr": {
+        "nombre": "Photo personnalisée en relief",
+        "descripcionCorta": "Votre photo sur une plaque de 23 × 24 cm, imprimée en relief avec le nom de votre choix. Avec ou sans socle.",
+        "descripcionLarga": "Envoyez-nous une photo et nous la transformons en relief : une plaque de 23 × 24 cm imprimée par couches en noir, gris et blanc, avec des détails que l’on sent au toucher et le nom de votre choix dans un coin. Le résultat est très réussi avec les animaux. Vous pouvez commander la plaque seule ou ajouter le socle, qui la tient debout sur un meuble ou une étagère.",
+        "alts": [
+          "Dessin d’une plaque avec la photo d’un chien en relief, sur son socle"
+        ]
+      }
+    },
+    "foto-relieve-budy": {
+      "huella": "hcohrt",
+      "en": {
+        "nombre": "Budy in relief",
+        "descripcionCorta": "A Yorkshire terrier’s photo turned into relief, with its name and on its stand.",
+        "descripcionLarga": "Example of a custom photo in relief: a sitting Yorkshire terrier, with the coat brought out lock by lock in grey and white on a black 23 × 24 cm plaque. The name is in one corner and it sits on the stand with paw prints.",
+        "alts": [
+          "Plaque with a Yorkshire terrier’s photo in relief and its name, on the stand",
+          "The plaque’s stand, with five paw prints along the edge"
+        ]
+      },
+      "fr": {
+        "nombre": "Budy en relief",
+        "descripcionCorta": "La photo d’un yorkshire transformée en relief, avec son nom et sur son socle.",
+        "descripcionLarga": "Exemple de photo personnalisée en relief : un yorkshire assis, au pelage rendu mèche par mèche en gris et blanc sur une plaque noire de 23 × 24 cm. Son nom figure dans un coin et la plaque est posée sur le socle à empreintes.",
+        "alts": [
+          "Plaque avec la photo d’un yorkshire en relief et son nom, posée sur le socle",
+          "Le socle de la plaque, avec cinq empreintes sur le bord"
+        ]
+      }
+    },
+    "foto-relieve-luna": {
+      "huella": "od2lxe",
+      "en": {
+        "nombre": "Luna in relief",
+        "descripcionCorta": "A long-haired dog’s photo in relief, with her name and on its stand.",
+        "descripcionLarga": "Example of a custom photo in relief: Luna, with her fringe falling over her eyes, in grey and white on a black 23 × 24 cm plaque. Her name is in one corner and it sits on the stand with paw prints.",
+        "alts": [
+          "Plaque with a long-haired dog’s photo in relief and her name, on the stand",
+          "The stand from the side, with the back that holds the plaque"
+        ]
+      },
+      "fr": {
+        "nombre": "Luna en relief",
+        "descripcionCorta": "La photo d’une petite chienne à poil long en relief, avec son nom et sur son socle.",
+        "descripcionLarga": "Exemple de photo personnalisée en relief : Luna, la frange tombant sur les yeux, en gris et blanc sur une plaque noire de 23 × 24 cm. Son nom figure dans un coin et la plaque est posée sur le socle à empreintes.",
+        "alts": [
+          "Plaque avec la photo d’une petite chienne à poil long en relief et son nom, posée sur le socle",
+          "Le socle vu de côté, avec le dossier qui tient la plaque"
+        ]
+      }
+    },
+    "peana-foto-relieve": {
+      "huella": "1hlhwex",
+      "en": {
+        "nombre": "Stand for relief photo",
+        "descripcionCorta": "Stand to hold the 23 × 24 cm plaque upright, with five paw prints along the edge.",
+        "descripcionLarga": "3D-printed stand for our 23 × 24 cm relief photos. The plaque leans on the back and is held by two front stops. The edge has five dog paw prints in relief. If you don’t have the photo yet, you can order it together with its stand in “Custom photo in relief”.",
+        "alts": [
+          "Black plaque stand with five paw prints along the edge",
+          "The stand from the side, with the back that holds the plaque",
+          "The stand with a relief photo on it (the photo is sold separately)"
+        ]
+      },
+      "fr": {
+        "nombre": "Socle pour photo en relief",
+        "descripcionCorta": "Socle pour poser debout la plaque de 23 × 24 cm, avec cinq empreintes sur le bord.",
+        "descripcionLarga": "Socle imprimé en 3D pour nos photos en relief de 23 × 24 cm. La plaque s’appuie sur le dossier et deux butées la maintiennent à l’avant. Le bord porte cinq empreintes de chien en relief. Si vous n’avez pas encore la photo, vous pouvez la commander directement avec son socle dans « Photo personnalisée en relief ».",
+        "alts": [
+          "Socle noir pour plaque, avec cinq empreintes sur le bord",
+          "Le socle vu de côté, avec le dossier qui tient la plaque",
+          "Le socle avec une photo en relief (photo vendue séparément)"
+        ]
+      }
     }
   },
   "categorias": {
@@ -1849,6 +1960,18 @@
         "nombre": "Pour les bars",
         "titulo": "Pièces pour bars et restaurants",
         "descripcion": "Avec votre logo et vos couleurs : distributeurs de sucre et d’édulcorant pour le comptoir, cartes NFC et QR qui ouvrent votre carte ou vos avis, et sous-verres avec votre design."
+      }
+    },
+    "relieve": {
+      "en": {
+        "nombre": "Relief photos",
+        "titulo": "Custom photos in relief",
+        "descripcion": "Your favourite photo on a 23 × 24 cm plaque, printed in relief layer by layer with the name you want. €15 for the photo and €5 more with a stand."
+      },
+      "fr": {
+        "nombre": "Photos en relief",
+        "titulo": "Photos personnalisées en relief",
+        "descripcion": "Votre photo préférée sur une plaque de 23 × 24 cm, imprimée en relief couche par couche avec le nom de votre choix. 15 € la photo et 5 € de plus avec le socle."
       }
     }
   },
@@ -2124,6 +2247,34 @@
     "Sin lengua": {
       "en": "Without tongue",
       "fr": "Sans langue"
+    },
+    "Caja + 2 normales + 2 pequeños": {
+      "en": "Box + 2 regular + 2 small",
+      "fr": "Boîte + 2 normales + 2 petites"
+    },
+    "34 cm": {
+      "en": "34 cm",
+      "fr": "34 cm"
+    },
+    "20, 25 o 34 cm de alto": {
+      "en": "20, 25 or 34 cm tall",
+      "fr": "20, 25 ou 34 cm de haut"
+    },
+    "23 × 24 cm": {
+      "en": "23 × 24 cm",
+      "fr": "23 × 24 cm"
+    },
+    "Solo la foto": {
+      "en": "Photo only",
+      "fr": "Photo seule"
+    },
+    "Con peana": {
+      "en": "With stand",
+      "fr": "Avec socle"
+    },
+    "Dinos el nombre o el texto que quieres en la placa. Cuanto más nítida sea la foto, mejor sale el relieve.": {
+      "en": "Tell us the name or text you want on the plaque. The sharper the photo, the better the relief turns out.",
+      "fr": "Dites-nous le nom ou le texte que vous voulez sur la plaque. Plus la photo est nette, plus le relief est réussi."
     }
   }
 }

@@ -36,7 +36,7 @@ const hechos = await Promise.all(hechosFunko.map(async (e) => {
   return { e, comp, fotos, portada: foto(e) };
 }));
 
-const opciones = [{ n: 1, s: 3 }, { n: 2, s: 1 }];
+const opciones = [{ n: 1, s: 3 }, { n: 2, s: 2 }];
 const datos = { slug: p.slug, nombre: p.nombre, url: '/funkos', imagen: miniatura };
 const caja = t('Caja', 'Box', 'Boîte');
 const normal = t('Funko normal', 'Regular Funko', 'Funko normal');
@@ -97,7 +97,7 @@ const pequeno = t('Funko pequeño', 'Small Funko', 'Petit Funko');
           <div class="chips">
             {[0, 1, 2, 3].map((n) => <label class="chip"><input type="radio" name="pequenos" value={n} checked={n === 0} /><span>{n}</span></label>)}
           </div>
-          <p class="opcion__hint" data-aviso-max hidden>{t('Con 2 normales cabe 1 pequeño como máximo.', 'With 2 regular Funkos, only 1 small one fits.', 'Avec 2 Funkos normaux, la boîte accueille 1 petit au maximum.')}</p>
+          <p class="opcion__hint" data-aviso-max hidden>{t('Con 2 normales caben 2 pequeños como máximo.', 'With 2 regular Funkos, up to 2 small ones fit.', 'Avec 2 Funkos normaux, la boîte accueille 2 petits au maximum.')}</p>
         </fieldset>
 
         <div class="field">
