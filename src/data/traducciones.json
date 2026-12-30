@@ -1827,6 +1827,75 @@
           "Le socle avec une photo en relief (photo vendue séparément)"
         ]
       }
+    },
+    "caja-escurridora-cucharillas": {
+      "huella": "ykqzat",
+      "en": {
+        "nombre": "Teaspoon draining box",
+        "descripcionCorta": "For bars: teaspoons drain and the water drops into a pull-out tray with a magnetic close.",
+        "descripcionLarga": "A box for draining coffee teaspoons on the bar or next to the sink. The basket has openwork sides and base, so the water runs through to the tray underneath. The tray pulls out from the front to be emptied, and a magnet holds it closed when you push it back in. The front of the basket is cut lower so you can pick up the teaspoons by hand.",
+        "alts": [
+          "Black teaspoon draining box from the front, with the tray closed",
+          "Draining box from the side, with its openwork walls",
+          "The bottom tray pulled out, which collects the water",
+          "The magnet on the tray that holds it closed"
+        ]
+      },
+      "fr": {
+        "nombre": "Boîte égouttoir pour petites cuillères",
+        "descripcionCorta": "Pour les bars : les petites cuillères s’égouttent et l’eau tombe dans un bac amovible à fermeture aimantée.",
+        "descripcionLarga": "Boîte pour laisser égoutter les petites cuillères à café sur le comptoir ou près de l’évier. Les côtés et le fond du panier sont ajourés, si bien que l’eau passe dans le bac du dessous. Le bac se tire par l’avant pour le vider et, une fois remis en place, un aimant le maintient fermé. L’avant du panier est plus bas pour prendre les petites cuillères à la main.",
+        "alts": [
+          "Boîte égouttoir noire pour petites cuillères, de face, bac fermé",
+          "Boîte égouttoir de côté, avec ses parois ajourées",
+          "Le bac du dessous ouvert, qui recueille l’eau",
+          "L’aimant du bac, qui le maintient fermé"
+        ]
+      }
+    },
+    "funko-los-futboleros-16": {
+      "huella": "1qdj7dh",
+      "en": {
+        "nombre": "Los Futboleros Funko #16",
+        "descripcionCorta": "Box + 1 regular. A Sevilla fan with his shirt, scarf and number.",
+        "descripcionLarga": "Example of a custom Funko: a Sevilla fan in a white shirt and shorts, with the number 6 on the back, a red scarf in one hand and making the victory sign. Made-to-measure red box reading “Los futboleros” with the number 16 and the words “sevillista hasta la muerte”. Contents: box + 1 regular. We can make yours the same way with your photos, your team and your text on the box.",
+        "alts": [
+          "Los Futboleros Funko #16: a Sevilla fan in his red box (name covered)",
+          "Los Futboleros Funko #16: from the front, scarf in hand",
+          "Los Futboleros Funko #16: from behind, with the number 6 (name covered)",
+          "Los Futboleros Funko #16: close-up of the shirt and scarf"
+        ]
+      },
+      "fr": {
+        "nombre": "Funko Los Futboleros #16",
+        "descripcionCorta": "Boîte + 1 normale. Un supporter du Séville avec son maillot, son écharpe et son numéro.",
+        "descripcionLarga": "Exemple de Funko personnalisé : un supporter du Séville en maillot et short blancs, le numéro 6 dans le dos, l’écharpe rouge à la main et faisant le signe de la victoire. Boîte sur mesure rouge « Los futboleros » avec le numéro 16 et le texte « sevillista hasta la muerte ». Composition : boîte + 1 normale. Nous faisons le vôtre de la même façon, avec vos photos, votre équipe et votre texte sur la boîte.",
+        "alts": [
+          "Funko Los Futboleros #16 : un supporter du Séville dans sa boîte rouge (nom masqué)",
+          "Funko Los Futboleros #16 : de face, l’écharpe à la main",
+          "Funko Los Futboleros #16 : de dos, avec le numéro 6 (nom masqué)",
+          "Funko Los Futboleros #16 : le maillot et l’écharpe de près"
+        ]
+      }
+    },
+    "bola-navidad-feliz-navidad": {
+      "huella": "14b818g",
+      "en": {
+        "nombre": "Christmas bauble with a photo and “Feliz Navidad”",
+        "descripcionCorta": "Light-up bauble with a photo in relief and “Feliz Navidad” underneath.",
+        "descripcionLarga": "Christmas bauble with a framed photo in relief and “Feliz Navidad” underneath, with stars at the top and cut-out dots around it. With the light on, the photo appears in full detail.",
+        "alts": [
+          "Lit Christmas bauble with a photo in relief and “Feliz Navidad” underneath"
+        ]
+      },
+      "fr": {
+        "nombre": "Boule de Noël avec photo et « Feliz Navidad »",
+        "descripcionCorta": "Boule lumineuse avec une photo en relief et « Feliz Navidad » en dessous.",
+        "descripcionLarga": "Boule de Noël avec une photo en relief dans un cadre et « Feliz Navidad » en dessous, avec des étoiles en haut et des pois ajourés autour. Lumière allumée, la photo apparaît dans tous ses détails.",
+        "alts": [
+          "Boule de Noël lumineuse avec une photo en relief et « Feliz Navidad » en dessous"
+        ]
+      }
     }
   },
   "categorias": {
